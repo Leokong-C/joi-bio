@@ -177,7 +177,11 @@ jobs:
         with:
           name: prepared
           path: targets/
-          retention-days: 7
+          # 90일. 7일이었다: 2026-11-18 양팔 측정의 docked 샤드가 그래서
+          # 사라졌고, 대조군 구조만 바꿔 다시 비교하려 했을 때 치료군
+          # 점수가 남아 있지 않아 양 팔을 통째로 다시 돌려야 했다.
+          # 비교의 입력은 판정보다 오래 살아 있어야 한다.
+          retention-days: 90
           if-no-files-found: warn
 
   dock:
@@ -255,7 +259,11 @@ jobs:
           path: |
             targets/${{ matrix.gene }}/docked_shard*.jsonl
             targets/${{ matrix.gene }}/partial_shard*.jsonl
-          retention-days: 7
+          # 90일. 7일이었다: 2026-11-18 양팔 측정의 docked 샤드가 그래서
+          # 사라졌고, 대조군 구조만 바꿔 다시 비교하려 했을 때 치료군
+          # 점수가 남아 있지 않아 양 팔을 통째로 다시 돌려야 했다.
+          # 비교의 입력은 판정보다 오래 살아 있어야 한다.
+          retention-days: 90
           if-no-files-found: warn
 
   report:
