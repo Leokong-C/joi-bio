@@ -1,0 +1,55 @@
+{
+  "gene": "HCRTR1",
+  "treatment": {
+    "n": 4999,
+    "n_active": 140,
+    "auc": 0.617,
+    "ef1": 2.857,
+    "ef5": 2.428,
+    "bedroc": 0.1371,
+    "best_score": -13.395,
+    "median_active": -9.009,
+    "median_decoy": -8.559,
+    "benchmarks": {}
+  },
+  "control": {
+    "n": 4999,
+    "n_active": 140,
+    "auc": 0.6469,
+    "ef1": 3.571,
+    "ef5": 2.0,
+    "bedroc": 0.1364,
+    "best_score": -13.442,
+    "median_active": -9.154,
+    "median_decoy": -8.66,
+    "benchmarks": {}
+  },
+  "auc_delta": -0.0299,
+  "ef1_ratio": 0.8,
+  "bedroc_ratio": 1.005,
+  "benchmark_ratio_median": null,
+  "benchmark_comparison": [],
+  "structures": {
+    "treatment": {
+      "pdb_id": "6TOT",
+      "resolution": 2.22,
+      "similarity": 1.0,
+      "selection": "forced",
+      "ligand": "NRK"
+    },
+    "control": {
+      "pdb_id": "6TQ4",
+      "resolution": 2.3,
+      "similarity": 0.2353,
+      "selection": "forced",
+      "ligand": "NV8"
+    }
+  },
+  "early_recognition_ratios": {
+    "ef1": 0.8,
+    "bedroc": 1.005,
+    "benchmark_percentile": null
+  },
+  "verdict": "BIAS_LOW",
+  "verdict_reason": "조기 인식 지표 차이가 최대 1.0배에 그친다. 구조 선택이 순위를 거의 바꾸지 않았다."
+}
