@@ -102,6 +102,36 @@ def compare(treat: dict, ctrl: dict) -> dict:
         round(sorted(bench_ratios)[len(bench_ratios) // 2], 3) if bench_ratios else None
     )
 
+    # 벤치마크 백분위 대조 — 승인약이 어느 쪽에서 더 잘 잡히는가
+    #
+    # 판정보다 **앞**에서 채운다. 예전에는 아래 INCOMPARABLE 조기 return 뒤에
+    # 있었고, 그래서 비교 지표가 하나도 없는 팔(활성이 적은 타깃의 정상
+    # 판정값)에서 `structures`·`benchmark_comparison` 키가 아예 빠진 채
+    # 반환됐다. main() 이 그 키를 읽으므로 compare 단계가 KeyError 로 통째로
+    # 죽었다 — 타깃을 넓히면 바로 걸리는 자리다 (DEC-31).
+    rows = []
+    for name in sorted(set(treat["metrics"]["benchmarks"]) | set(ctrl["metrics"]["benchmarks"])):
+        tp = treat["metrics"]["benchmarks"].get(name)
+        cp = ctrl["metrics"]["benchmarks"].get(name)
+        rows.append(
+            {
+                "name": name,
+                "treatment_percentile": tp,
+                "control_percentile": cp,
+                "improvement": round(cp - tp, 3) if (tp is not None and cp is not None) else None,
+            }
+        )
+    out["benchmark_comparison"] = rows
+    out["structures"] = {
+        "treatment": treat["structure"],
+        "control": ctrl["structure"],
+    }
+    out["early_recognition_ratios"] = {
+        "ef1": out["ef1_ratio"],
+        "bedroc": out["bedroc_ratio"],
+        "benchmark_percentile": out["benchmark_ratio_median"],
+    }
+
     signals = [x for x in (out["ef1_ratio"], out["bedroc_ratio"], out["benchmark_ratio_median"])
                if x is not None]
     if not signals:
@@ -110,11 +140,6 @@ def compare(treat: dict, ctrl: dict) -> dict:
         return out
 
     worst = max(signals)  # 가장 크게 벌어진 지표로 판정한다
-    out["early_recognition_ratios"] = {
-        "ef1": out["ef1_ratio"],
-        "bedroc": out["bedroc_ratio"],
-        "benchmark_percentile": out["benchmark_ratio_median"],
-    }
 
     if worst >= 3.0:
         out["verdict"] = "BIAS_LIKELY"
@@ -142,24 +167,6 @@ def compare(treat: dict, ctrl: dict) -> dict:
             "대조군이 오히려 낫다. 유사도 기반 구조 선택이 역효과를 냈다."
         )
 
-    # 벤치마크 백분위 대조 — 승인약이 어느 쪽에서 더 잘 잡히는가
-    rows = []
-    for name in sorted(set(treat["metrics"]["benchmarks"]) | set(ctrl["metrics"]["benchmarks"])):
-        t = treat["metrics"]["benchmarks"].get(name)
-        c = ctrl["metrics"]["benchmarks"].get(name)
-        rows.append(
-            {
-                "name": name,
-                "treatment_percentile": t,
-                "control_percentile": c,
-                "improvement": round(c - t, 3) if (t is not None and c is not None) else None,
-            }
-        )
-    out["benchmark_comparison"] = rows
-    out["structures"] = {
-        "treatment": treat["structure"],
-        "control": ctrl["structure"],
-    }
     return out
 
 
