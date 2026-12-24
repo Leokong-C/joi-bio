@@ -1,0 +1,55 @@
+{
+  "library": "exp/HCRTR1/library_eval_verified.jsonl",
+  "label": "HCRTR1 검증 활성 + 같은 어세이 약한 화합물",
+  "n": 357,
+  "n_active": 51,
+  "max_similarity_baseline": {
+    "ef1": 0.0,
+    "ef5": 0.0,
+    "auc": 0.5103,
+    "bedroc": 0.006,
+    "nef1": 0.0,
+    "gate_thresholds": {
+      "nef1": 0.4,
+      "auc": 0.7,
+      "bedroc": 0.3
+    },
+    "gate_passed": [],
+    "would_pass_gate": false
+  },
+  "max_similarity_scaffold_split": {
+    "ef1": 0.0,
+    "auc": 0.5095,
+    "bedroc": 0.0062,
+    "n_active_scaffolds": 50,
+    "nef1": 0.0,
+    "gate_passed": [],
+    "would_pass_gate": false
+  },
+  "duplicates": {
+    "n_unique": 357,
+    "n_duplicate_structures": 0,
+    "n_rows_involved": 0,
+    "n_cross_label": 0,
+    "cross_label_examples": []
+  },
+  "analog_leakage": {
+    "threshold": 0.6,
+    "n_active_decoy_pairs_over_threshold": 25,
+    "decoy_cap": 0.35,
+    "n_pairs_over_decoy_cap": 403,
+    "cap_applies": null,
+    "max_active_decoy_tanimoto": 0.8704,
+    "max_pair": [
+      "BDB50029044",
+      "CHEMBL3343253"
+    ]
+  },
+  "active_self_similarity": {
+    "n_actives": 51,
+    "median_nearest_neighbour": 0.4,
+    "mean_nearest_neighbour": 0.3797,
+    "frac_with_analog_over_0.6": 0.0,
+    "frac_with_analog_over_0.8": 0.0
+  }
+}
