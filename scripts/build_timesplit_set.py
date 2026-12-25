@@ -89,7 +89,8 @@ def search_entries(cutoff: str, until: str, max_res: float, rows: int,
     return out or {"total_count": 0, "result_set": []}
 
 
-def earlier_homolog_identity(seq: str, cutoff: str) -> float | None | bool:
+def earlier_homolog_identity(seq: str, cutoff: str,
+                             identity_cutoff: float = 0.95) -> float | None | bool:
     """컷오프 **이전** entry 중 가장 닮은 단백질의 서열 동일성.
 
     0.95 이상이면 '거의 같은 것을 이미 본' 경우라 평가 집합에서 뺀다. 그 아래는
@@ -109,7 +110,7 @@ def earlier_homolog_identity(seq: str, cutoff: str) -> float | None | bool:
         "query": {"type": "group", "logical_operator": "and", "nodes": [
             {"type": "terminal", "service": "sequence", "parameters": {
                 "sequence_type": "protein", "value": seq,
-                "identity_cutoff": 0.30, "evalue_cutoff": 1}},
+                "identity_cutoff": identity_cutoff, "evalue_cutoff": 1}},
             {"type": "terminal", "service": "text", "parameters": {
                 "attribute": "rcsb_accession_info.initial_release_date",
                 "operator": "less", "value": cutoff}},
@@ -117,13 +118,17 @@ def earlier_homolog_identity(seq: str, cutoff: str) -> float | None | bool:
         "return_type": "entry",
         "request_options": {"paginate": {"start": 0, "rows": 1},
                             "results_content_type": ["experimental"],
-                            "return_all_hits": False},
+                            # verbose 가 없으면 result_set 에 services·nodes 가
+                            # 실리지 않아 동일성을 읽을 수 없다 — 실행
+                            # 51797981852 에서 전부 '동일성 미상'이 되어
+                            # 1.0 으로 취급되는 바람에 250 중 211 이 탈락했다.
+                            "results_verbosity": "verbose"},
     }
     out = _post(RCSB_SEARCH, payload)
     if out is None:
         return None
     if not int(out.get("total_count", 0)):
-        return False  # 컷오프 이전에 닮은 구조 없음
+        return False  # 이 문턱 이상 닮은 이전 구조가 없음
     # 가장 닮은 이전 구조의 동일성. 구간 보고(30~50/50~70/70~95%)에 쓴다.
     best = 0.0
     for row in out.get("result_set", [])[:5]:
@@ -133,7 +138,7 @@ def earlier_homolog_identity(seq: str, cutoff: str) -> float | None | bool:
                     v = mc.get("sequence_identity")
                     if isinstance(v, (int, float)):
                         best = max(best, float(v))
-    return best or True
+    return best if best else True  # True = 닮은 건 있는데 동일성을 못 읽음
 
 
 # 보조인자·기질·당·펩타이드 등 "결합을 재는 리간드"가 아닌 흔한 성분.
@@ -271,6 +276,7 @@ def main() -> int:
         # 컷오프 이전에 95% 이상 같은 단백질이 있으면 뺀다.
         earlier = None
         best_identity = 0.0
+        seqs: list[str] = []
         for eid in (ident.get("polymer_entity_ids") or [])[:4]:
             er = _get(DATA_ENTITY.format(pdb_id=pid, entity_id=eid))
             if er is None:
@@ -278,15 +284,16 @@ def main() -> int:
             poly = (er.json().get("entity_poly") or {})
             seq = (poly.get("pdbx_seq_one_letter_code_can")
                    or poly.get("pdbx_seq_one_letter_code") or "")
-            res = earlier_homolog_identity(seq, cutoff)
+            # 제외 판정은 문턱 0.95 질의로 한다(동일성 값을 못 읽어도 참/거짓은
+            # 확실하다). 구간은 남은 것에 대해서만 따로 묻는다.
+            res = earlier_homolog_identity(seq, cutoff, identity_cutoff=0.95)
             if res is None:
                 continue
-            ident_val = 0.0 if res is False else (1.0 if res is True else float(res))
-            best_identity = max(best_identity, ident_val)
-            earlier = (earlier or 0.0) if earlier is not None else 0.0
-            earlier = max(earlier, ident_val)
-            if ident_val >= 0.95:
+            earlier = max(earlier or 0.0, 0.0)
+            if res is not False:
+                earlier = 1.0
                 break
+            seqs.append(seq)
         if earlier is None:
             unknown += 1
             continue
@@ -294,7 +301,15 @@ def main() -> int:
             dropped_identity += 1
             continue
 
-        band = ("<30%" if best_identity < 0.30 else
+        # 남은 구조에 대해서만 "가장 닮은 이전 구조의 동일성"을 묻는다.
+        for seq in seqs[:2]:
+            got = earlier_homolog_identity(seq, cutoff, identity_cutoff=0.30)
+            if isinstance(got, float):
+                best_identity = max(best_identity, got)
+            elif got is True:
+                best_identity = max(best_identity, 0.94)  # 값 미상(0.30~0.95)
+        band = ("미상" if not seqs else
+                "<30%" if best_identity < 0.30 else
                 "30-50%" if best_identity < 0.50 else
                 "50-70%" if best_identity < 0.70 else "70-95%")
         bands[band] = bands.get(band, 0) + 1
