@@ -170,6 +170,23 @@ def main() -> int:
         # 이름이나 값 표기가 틀려도 조용히 0 이 된다(204).
         nodes = _nodes(cutoff, args.until, args.max_res)
         labels = ["공개일 ≥ 컷오프", "+X선", "+해상도", "+비고분자 ≥1", "+단백질만"]
+        # 마지막 절의 값 표기를 추측하지 말고 RCSB 가 쓰는 값을 직접 받는다.
+        facet = {
+            "query": {"type": "group", "logical_operator": "and",
+                      "nodes": nodes[:4]},
+            "return_type": "entry",
+            "request_options": {
+                "paginate": {"start": 0, "rows": 1},
+                "results_content_type": ["experimental"],
+                "facets": [{"name": "comp", "aggregation_type": "terms",
+                            "attribute": "rcsb_entry_info.polymer_composition",
+                            "max_num_intervals": 20}],
+            },
+        }
+        got = _post(RCSB_SEARCH, facet) or {}
+        for f in got.get("facets", []):
+            for b in f.get("buckets", []):
+                print(f"    [값] polymer_composition={b.get('label')!r}: {b.get('population')}")
         for i, label in enumerate(labels, 1):
             try:
                 n = int(search_entries(cutoff, args.until, args.max_res, 1,
