@@ -1,0 +1,55 @@
+{
+  "gene": "REN",
+  "uniprot": "P00797",
+  "declared_pocket_mode": "cavity",
+  "benchmark_smiles_found": [
+    "aliskiren",
+    "remikiren",
+    "zankiren"
+  ],
+  "source": "RCSB",
+  "pdb_id": "2FS4",
+  "resolution": 2.2,
+  "ligand_match": {
+    "similarity": 0.127,
+    "ligand_smiles": "COc1ccccc1COCCCOc2ccc(cc2)N3[C@H](CNCC3=O)COC4=C[C@H]5N(CCCO)C=CC=C5C=C4",
+    "matched_benchmark": 0
+  },
+  "structure_selection": "forced",
+  "receptor": {
+    "chain": "B",
+    "n_atoms": 2539,
+    "cofactors": [],
+    "cocrystal_ligand": {
+      "resname": "PZ1",
+      "n_heavy": 43,
+      "center": [
+        127.694,
+        18.561,
+        41.533
+      ]
+    }
+  },
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "PZ1",
+    "center": [
+      127.694,
+      18.561,
+      41.533
+    ],
+    "size": [
+      23.6,
+      20.0,
+      24.2
+    ],
+    "confidence": "high",
+    "note": "PZ1 (43 heavy atoms) 기준"
+  },
+  "benchmark_ligands": [
+    "aliskiren",
+    "remikiren",
+    "zankiren"
+  ],
+  "declared_risk": "활성 매칭 후 평가셋이 작다(활성 30 / 210종)."
+}
