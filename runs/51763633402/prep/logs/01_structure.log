@@ -1,0 +1,9 @@
+===== REN =====
+[*] REN (P00797) 구조 준비
+    벤치마크 SMILES 3개 확보 → 구조 선택 기준으로 사용
+    RCSB 검색 25건 (쿼리 형태 1)
+      3K1W: BFX (38 heavy) res=1.5 유사도=0.145
+      1HRN: 03D (36 heavy) res=1.8 유사도=0.523
+    source=RCSB pdb=1HRN res=1.8 chain=A atoms=2576
+    pocket=cocrystal_ligand (high) center=[35.601, 60.021, 43.75] size=[20.0, 20.0, 22.4]
+    03D (36 heavy atoms) 기준
