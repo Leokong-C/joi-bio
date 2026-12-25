@@ -144,6 +144,11 @@ targets:
     pocket_mode: metal_site
     risk: "활성이 Fe2+ 를 킬레이트한다. Vina 계열은 금속 배위 채점이 약하다."
     benchmark_ligands: [roxadustat, vadadustat, daprodustat, molidustat]
+    # ChEMBL ID — 평가셋 빌더의 --force-active 에 그대로 넣는다. 네 약은 모두
+    # EGLN1 활성 기록에 있고 최선 측정이 27~120 nM 이라 활성 조건은 통과하지만,
+    # 서로·주변 시리즈와 닮아 다양성 필터에 먼저 걸린다. 2026-12-25 첫 평가셋
+    # 에서 넷이 전부 빠져 파이프라인 벤치마크 회수 검사가 0/4 로 비었다.
+    benchmark_chembl_ids: [CHEMBL2338329, CHEMBL3646221, CHEMBL3544988, CHEMBL3646118]
     priority: 1
 
   - gene: REN

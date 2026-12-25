@@ -137,6 +137,12 @@ def main() -> int:
     ap.add_argument("--mw-min", type=float, default=200.0)
     ap.add_argument("--mw-max", type=float, default=600.0)
     ap.add_argument("--max-amide", type=int, default=6, help="펩타이드 걸러내기")
+    ap.add_argument("--force-active", default="",
+                    help="다양성 필터와 무관하게 반드시 활성으로 넣을 ChEMBL ID "
+                         "(쉼표 구분). 벤치마크 회수 검사용 승인약을 넣는다 — "
+                         "2026-12-25 EGLN1 평가셋에서 록사두스타트 등 4종이 "
+                         "다양성 필터에 걸려 전부 빠졌고, 그 탓에 파이프라인의 "
+                         "벤치마크 회수 검사가 0/4 로 비었다.")
     ap.add_argument("--seed", type=int, default=1023)
     args = ap.parse_args()
 
@@ -196,14 +202,31 @@ def main() -> int:
     print(f"[2] 활성 후보 {len(actives)}종 · 실측 약한 화합물 {len(pool)}종")
 
     # 활성 다양성 필터 — 센 것부터 보며 서로 div 미만인 것만 남긴다.
+    # 강제 포함(--force-active)은 필터 전에 먼저 넣는다. 벤치마크 회수 검사는
+    # 승인약이 라이브러리에 있어야 성립하는데, 승인약은 대개 medchem 시리즈의
+    # 한가운데라 다양성 필터에 가장 먼저 걸린다.
+    forced_ids = [i.strip().upper() for i in args.force_active.split(",") if i.strip()]
     actives.sort(key=lambda d: d["affinity_nm"])
-    keep = []
+    by_id = {d["chembl_id"].upper(): d for d in actives}
+    keep, forced_in, forced_missing = [], [], []
+    for fid in forced_ids:
+        if fid in by_id:
+            keep.append(by_id[fid])
+            forced_in.append(fid)
+        else:
+            forced_missing.append(fid)
     for a in actives:
+        if a["chembl_id"].upper() in forced_in:
+            continue
         if all(DataStructs.TanimotoSimilarity(a["fp"], b["fp"]) < args.div for b in keep):
             keep.append(a)
         if len(keep) >= args.cap:
             break
     print(f"[3] 다양성 필터 후 활성 {len(keep)}종 (상한 {args.div})")
+    if forced_ids:
+        print(f"    강제 포함 {len(forced_in)}/{len(forced_ids)}종"
+              + (f" · 활성 조건 미달이라 못 넣음: {', '.join(forced_missing)}"
+                 if forced_missing else ""))
 
     # 분자량 짝짓기 — 큰 쪽과 작은 쪽을 반씩. 한쪽으로만 뽑으면 분자량이 라벨을 가른다.
     used: set[str] = set()
@@ -266,6 +289,8 @@ def main() -> int:
         "thresholds_nm": {"potent_max": args.potent_max, "weak_min": args.weak_min},
         "matching": {"k": args.k, "mw_tol": args.mw_tol, "rotb_tol": args.rotb_tol,
                      "diversity_cap": args.div, "leak_cap": None},
+        "forced_actives": {"requested": forced_ids, "included": forced_in,
+                           "missing": forced_missing},
         "property_only_auc": prop_auc,
         "eval": {"n_total": len(rows_all), "n_active": len(A),
                  "active_fraction": round(len(A) / len(rows_all), 5),
