@@ -42,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.structure.fetch import RCSB_SEARCH, _get, _post
 
 RCSB_FILE = "https://files.rcsb.org/download/{pdb_id}.pdb"
+RCSB_CIF = "https://files.rcsb.org/download/{pdb_id}.cif"
 RCSB_LIGAND_SDF = "https://files.rcsb.org/ligands/download/{comp_id}_ideal.sdf"
 DATA_ENTITY = "https://data.rcsb.org/rest/v1/core/polymer_entity/{pdb_id}/{entity_id}"
 DATA_ENTRY = "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
@@ -117,13 +118,71 @@ def find_template(seq: str, comp_id: str | None, cutoff: str,
 
 
 def read_pdb(pdb_id: str, cache: Path) -> list[str] | None:
+    """PDB 형식 좌표. 없으면 mmCIF 를 받아 PDB 줄로 바꾼다.
+
+    2023 이후 entry 와 큰 구조는 PDB 형식이 없다 — 1·2판에서 그 때문에
+    4건이 '좌표 없음'으로 버려졌다(실행 51801545776).
+    """
     f = cache / f"{pdb_id}.pdb"
-    if not f.exists():
-        r = _get(RCSB_FILE.format(pdb_id=pdb_id))
-        if r is None:
-            return None
+    if f.exists():
+        return f.read_text().splitlines()
+    r = _get(RCSB_FILE.format(pdb_id=pdb_id))
+    if r is not None and "ATOM" in r.text[:200000]:
         f.write_text(r.text)
-    return f.read_text().splitlines()
+        return r.text.splitlines()
+    c = _get(RCSB_CIF.format(pdb_id=pdb_id))
+    if c is None:
+        return None
+    lines = cif_to_pdb_lines(c.text)
+    if not lines:
+        return None
+    f.write_text("\n".join(lines) + "\n")
+    return lines
+
+
+def cif_to_pdb_lines(text: str) -> list[str]:
+    """mmCIF 의 atom_site 루프만 PDB 줄 모양으로 옮긴다(우리가 읽는 칸만)."""
+    out: list[str] = []
+    cols: dict[str, int] = {}
+    in_loop = False
+    for ln in text.splitlines():
+        t = ln.strip()
+        if t.startswith("_atom_site."):
+            cols[t.split(".", 1)[1].split()[0]] = len(cols)
+            in_loop = True
+            continue
+        if not in_loop:
+            continue
+        if not t or t.startswith(("#", "loop_", "_")):
+            if out:
+                break
+            in_loop = bool(cols)
+            continue
+        p = t.split()
+        if len(p) < len(cols):
+            continue
+        def g(name, default=""):
+            i = cols.get(name)
+            return p[i] if i is not None and i < len(p) else default
+        if g("pdbx_PDB_model_num", "1") not in ("1", "."):
+            continue
+        rec = "HETATM" if g("group_PDB") == "HETATM" else "ATOM  "
+        name = g("label_atom_id").strip('"')
+        res = (g("auth_comp_id") or g("label_comp_id"))[:3]
+        chain = (g("auth_asym_id") or g("label_asym_id"))[:1]
+        num = (g("auth_seq_id") or g("label_seq_id"))
+        alt = g("label_alt_id")
+        alt = " " if alt in (".", "?") else alt[:1]
+        el = (g("type_symbol") or "")[:2]
+        try:
+            x, y, z = float(g("Cartn_x")), float(g("Cartn_y")), float(g("Cartn_z"))
+            n = int(num)
+        except ValueError:
+            continue
+        out.append(f"{rec}{len(out)+1:5d} {name:<4s}{alt}{res:>3s} {chain}"
+                   f"{n:4d}    {x:8.3f}{y:8.3f}{z:8.3f}  1.00  0.00"
+                   f"          {el:>2s}")
+    return out
 
 
 def chains_ca(lines: list[str]) -> dict[str, list[tuple[int, str, np.ndarray]]]:
@@ -256,10 +315,36 @@ def superpose(tgt_lines, tpl_lines, min_pairs: int):
             pa, pb = aligned_ca(cb, ca)  # 템플릿 → 대상
             if len(pa) < min_pairs:
                 continue
-            rot, cm, cr, r = kabsch(pa, pb)
+            fit = kabsch_trimmed(pa, pb)
+            if fit is None:
+                continue
+            rot, cm, cr, r, used = fit
             if best is None or r < best[0]:
-                best = (r, rot, cm, cr, len(pa))
+                best = (r, rot, cm, cr, used)
     return best
+
+
+def kabsch_trimmed(mob: np.ndarray, ref: np.ndarray, cycles: int = 5,
+                   cut: float = 3.0, keep_min: int = 30):
+    """이상치를 빼 가며 다시 맞춘다.
+
+    여러 도메인이 움직인 단백질을 전체로 맞추면 RMSD 가 10 Å 을 넘고(실행
+    51801545776 에서 13~15 Å) 포켓 중첩이 망가진다. 멀리 떨어진 짝을 빼고
+    다시 맞추는 것이 구조 생물학에서 쓰는 보통 방법이다.
+    """
+    idx = np.arange(len(mob))
+    rot = cm = cr = None
+    r = float("inf")
+    for _ in range(cycles):
+        if len(idx) < keep_min:
+            return None
+        rot, cm, cr, r = kabsch(mob[idx], ref[idx])
+        d = np.linalg.norm((mob[idx] - cm) @ rot.T + cr - ref[idx], axis=1)
+        keep = d <= cut
+        if keep.all() or keep.sum() < keep_min:
+            break
+        idx = idx[keep]
+    return rot, cm, cr, r, int(len(idx))
 
 
 def _apply(xyz: np.ndarray, rot, cm, cr) -> np.ndarray:
@@ -378,7 +463,8 @@ def main() -> int:
             continue
         truth_block = ligand_block(tgt_lines, comp)
         truth = ligand_mol(truth_block, comp, cache) if truth_block else None
-        if truth is None:
+        truth_named = ligand_atoms(tgt_lines, comp)
+        if truth is None and len(truth_named) < 5:
             for k in ("same", "mcs"):
                 rec[k]["reason"] = "정답 리간드를 못 읽음"
             results.append(rec)
@@ -444,7 +530,17 @@ def main() -> int:
                     slot["reason"] = "공통 부분구조가 6원자 미만"
                     continue
 
-            r = symm_rmsd(pred, truth)
+            r = symm_rmsd(pred, truth) if truth is not None else None
+            if r is None and mode == "same":
+                # 폴백: 같은 comp_id 면 PDB 원자 이름이 같다. 대칭은 보정되지
+                # 않으므로 널에 불리한(=예측에 유리한) 값이다.
+                tb_named = ligand_atoms(tpl_lines, comp)
+                common = sorted(set(tb_named) & set(truth_named))
+                if len(common) >= 5:
+                    moved = np.array([_apply(tb_named[a], rot, cm, cr) for a in common])
+                    true_xyz = np.array([truth_named[a] for a in common])
+                    r = float(np.sqrt(((moved - true_xyz) ** 2).sum() / len(common)))
+                    slot["rmsd_method"] = "원자 이름 대응(대칭 미보정)"
             if r is None:
                 slot["reason"] = "RMSD 계산 실패(원자 대응 불일치)"
                 continue
