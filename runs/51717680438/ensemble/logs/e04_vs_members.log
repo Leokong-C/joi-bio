@@ -1,0 +1,55 @@
+[*] HCRTR1 구조 선택 편향 측정
+    treatment 6TOT+6TOD+6TOS+6TQ4+6TP6 (NRK, 유사도 1.0, 2.22 Å)
+    control   6TOT (NRK, 유사도 1.0, 2.22 Å)
+
+    AUC  treatment=0.4794  control=0.4057
+    차이 0.0737
+
+
+    판정: CONTROL_BETTER
+    대조군이 오히려 낫다. 유사도 기반 구조 선택이 역효과를 냈다.
+[+] results/ensemble_vs_6TOT.json
+[*] HCRTR1 구조 선택 편향 측정
+    treatment 6TOT+6TOD+6TOS+6TQ4+6TP6 (NRK, 유사도 1.0, 2.22 Å)
+    control   6TOD (7MA, 유사도 0.1471, 2.11 Å)
+
+    AUC  treatment=0.4794  control=0.4397
+    차이 0.0397
+
+
+    판정: BIAS_LOW
+    조기 인식 지표 차이가 최대 1.2배에 그친다. 구조 선택이 순위를 거의 바꾸지 않았다.
+[+] results/ensemble_vs_6TOD.json
+[*] HCRTR1 구조 선택 편향 측정
+    treatment 6TOT+6TOD+6TOS+6TQ4+6TP6 (NRK, 유사도 1.0, 2.22 Å)
+    control   6TOS (NRE, 유사도 0.2316, 2.13 Å)
+
+    AUC  treatment=0.4794  control=0.5315
+    차이 -0.0521
+
+
+    판정: CONTROL_BETTER
+    대조군이 오히려 낫다. 유사도 기반 구조 선택이 역효과를 냈다.
+[+] results/ensemble_vs_6TOS.json
+[*] HCRTR1 구조 선택 편향 측정
+    treatment 6TOT+6TOD+6TOS+6TQ4+6TP6 (NRK, 유사도 1.0, 2.22 Å)
+    control   6TQ4 (NV8, 유사도 0.2353, 2.3 Å)
+
+    AUC  treatment=0.4794  control=0.4572
+    차이 0.0222
+
+
+    판정: BIAS_MODERATE
+    조기 인식 지표가 최대 1.6배 차이난다. 편향이 있으나 지배적이지는 않다.
+[+] results/ensemble_vs_6TQ4.json
+[*] HCRTR1 구조 선택 편향 측정
+    treatment 6TOT+6TOD+6TOS+6TQ4+6TP6 (NRK, 유사도 1.0, 2.22 Å)
+    control   6TP6 (NT5, 유사도 0.2796, 2.34 Å)
+
+    AUC  treatment=0.4794  control=0.5026
+    차이 -0.0232
+
+
+    판정: CONTROL_BETTER
+    대조군이 오히려 낫다. 유사도 기반 구조 선택이 역효과를 냈다.
+[+] results/ensemble_vs_6TP6.json

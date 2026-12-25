@@ -1,0 +1,108 @@
+{
+  "gene": "HCRTR1",
+  "uniprot": "O43613",
+  "declared_pocket_mode": "cavity",
+  "benchmark_smiles_found": [
+    "suvorexant",
+    "lemborexant",
+    "daridorexant"
+  ],
+  "source": "RCSB",
+  "pdb_id": "6TOT+6TOD+6TOS+6TQ4+6TP6",
+  "resolution": 2.22,
+  "ligand_match": {
+    "similarity": 1.0,
+    "ligand_smiles": "Cc1ncc(OC[C@]2(C[C@H]2C(=O)Nc3ccc(F)cn3)c4cccc(F)c4)c(C)n1",
+    "matched_benchmark": 1
+  },
+  "structure_selection": "ensemble",
+  "receptor": {
+    "chain": "A",
+    "n_atoms": 2422,
+    "cofactors": [],
+    "cocrystal_ligand": {
+      "resname": "NRK",
+      "n_heavy": 30,
+      "center": [
+        24.527,
+        0.498,
+        95.04
+      ]
+    }
+  },
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "NRK",
+    "center": [
+      24.527,
+      0.498,
+      95.04
+    ],
+    "size": [
+      20.0,
+      20.8,
+      20.0
+    ],
+    "confidence": "high",
+    "note": "NRK (30 heavy atoms) 기준"
+  },
+  "benchmark_ligands": [
+    "suvorexant",
+    "lemborexant",
+    "daridorexant"
+  ],
+  "ensemble": {
+    "n_ligands": 357,
+    "n_arms": 5,
+    "arm_sizes": {
+      "6TOT": 357,
+      "6TOD": 357,
+      "6TOS": 357,
+      "6TQ4": 357,
+      "6TP6": 357
+    },
+    "best_receptor_share": {
+      "6TQ4": 52.7,
+      "6TOT": 19.6,
+      "6TOS": 12.6,
+      "6TOD": 9.0,
+      "6TP6": 6.2
+    },
+    "dominant_receptor": "6TQ4",
+    "dominant_share": 52.7,
+    "effective": true,
+    "effectiveness_note": "6TQ4 가 52.7% 의 리간드에서 최고 스코어를 냈다. 앙상블이 실질적으로 작동했다 — 리간드마다 다른 수용체가 선택됐다.",
+    "receptors": {
+      "6TOT": {
+        "pdb_id": "6TOT",
+        "resolution": 2.22,
+        "ligand": "NRK",
+        "similarity": 1.0
+      },
+      "6TOD": {
+        "pdb_id": "6TOD",
+        "resolution": 2.11,
+        "ligand": "7MA",
+        "similarity": 0.1471
+      },
+      "6TOS": {
+        "pdb_id": "6TOS",
+        "resolution": 2.13,
+        "ligand": "NRE",
+        "similarity": 0.2316
+      },
+      "6TQ4": {
+        "pdb_id": "6TQ4",
+        "resolution": 2.3,
+        "ligand": "NV8",
+        "similarity": 0.2353
+      },
+      "6TP6": {
+        "pdb_id": "6TP6",
+        "resolution": 2.34,
+        "ligand": "NT5",
+        "similarity": 0.2796
+      }
+    }
+  }
+}

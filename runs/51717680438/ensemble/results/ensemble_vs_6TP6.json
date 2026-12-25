@@ -1,0 +1,55 @@
+{
+  "gene": "HCRTR1",
+  "treatment": {
+    "n": 357,
+    "n_active": 51,
+    "auc": 0.4794,
+    "ef1": 0.0,
+    "ef5": 0.0,
+    "bedroc": 0.0318,
+    "best_score": -12.311,
+    "median_active": -10.186,
+    "median_decoy": -10.186,
+    "benchmarks": {}
+  },
+  "control": {
+    "n": 357,
+    "n_active": 51,
+    "auc": 0.5026,
+    "ef1": 0.0,
+    "ef5": 0.389,
+    "bedroc": 0.0762,
+    "best_score": -12.122,
+    "median_active": -9.741,
+    "median_decoy": -9.666,
+    "benchmarks": {}
+  },
+  "auc_delta": -0.0232,
+  "ef1_ratio": null,
+  "bedroc_ratio": 0.417,
+  "benchmark_ratio_median": null,
+  "early_recognition_ratios": {
+    "ef1": null,
+    "bedroc": 0.417,
+    "benchmark_percentile": null
+  },
+  "verdict": "CONTROL_BETTER",
+  "verdict_reason": "대조군이 오히려 낫다. 유사도 기반 구조 선택이 역효과를 냈다.",
+  "benchmark_comparison": [],
+  "structures": {
+    "treatment": {
+      "pdb_id": "6TOT+6TOD+6TOS+6TQ4+6TP6",
+      "resolution": 2.22,
+      "similarity": 1.0,
+      "selection": "ensemble",
+      "ligand": "NRK"
+    },
+    "control": {
+      "pdb_id": "6TP6",
+      "resolution": 2.34,
+      "similarity": 0.2796,
+      "selection": "forced",
+      "ligand": "NT5"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "gene": "HCRTR1",
+  "treatment": {
+    "n": 357,
+    "n_active": 51,
+    "auc": 0.4794,
+    "ef1": 0.0,
+    "ef5": 0.0,
+    "bedroc": 0.0318,
+    "best_score": -12.311,
+    "median_active": -10.186,
+    "median_decoy": -10.186,
+    "benchmarks": {}
+  },
+  "control": {
+    "n": 357,
+    "n_active": 51,
+    "auc": 0.4572,
+    "ef1": 0.0,
+    "ef5": 0.0,
+    "bedroc": 0.0205,
+    "best_score": -12.311,
+    "median_active": -10.08,
+    "median_decoy": -10.012,
+    "benchmarks": {}
+  },
+  "auc_delta": 0.0222,
+  "ef1_ratio": null,
+  "bedroc_ratio": 1.551,
+  "benchmark_ratio_median": null,
+  "early_recognition_ratios": {
+    "ef1": null,
+    "bedroc": 1.551,
+    "benchmark_percentile": null
+  },
+  "verdict": "BIAS_MODERATE",
+  "verdict_reason": "조기 인식 지표가 최대 1.6배 차이난다. 편향이 있으나 지배적이지는 않다.",
+  "benchmark_comparison": [],
+  "structures": {
+    "treatment": {
+      "pdb_id": "6TOT+6TOD+6TOS+6TQ4+6TP6",
+      "resolution": 2.22,
+      "similarity": 1.0,
+      "selection": "ensemble",
+      "ligand": "NRK"
+    },
+    "control": {
+      "pdb_id": "6TQ4",
+      "resolution": 2.3,
+      "similarity": 0.2353,
+      "selection": "forced",
+      "ligand": "NV8"
+    }
+  }
+}

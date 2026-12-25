@@ -1,0 +1,16 @@
+ensemble  --arm 6TOT=arms/m1/HCRTR1 --arm 6TOD=arms/m2/HCRTR1 --arm 6TOS=arms/m3/HCRTR1 --arm 6TQ4=arms/m4/HCRTR1 --arm 6TP6=arms/m5/HCRTR1
+  6TOT: 357 리간드  (6TOT, 리간드 NRK, 유사도 1.0)
+  6TOD: 357 리간드  (6TOD, 리간드 7MA, 유사도 0.1471)
+  6TOS: 357 리간드  (6TOS, 리간드 NRE, 유사도 0.2316)
+  6TQ4: 357 리간드  (6TQ4, 리간드 NV8, 유사도 0.2353)
+  6TP6: 357 리간드  (6TP6, 리간드 NT5, 유사도 0.2796)
+
+[*] HCRTR1 앙상블 5개 구조, 리간드 357개
+    최고 스코어를 낸 수용체 분포:
+      6TQ4        52.7%
+      6TOT        19.6%
+      6TOS        12.6%
+      6TOD         9.0%
+      6TP6         6.2%
+    6TQ4 가 52.7% 의 리간드에서 최고 스코어를 냈다. 앙상블이 실질적으로 작동했다 — 리간드마다 다른 수용체가 선택됐다.
+[+] arms/ensemble/HCRTR1
