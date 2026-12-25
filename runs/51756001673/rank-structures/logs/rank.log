@@ -1,0 +1,68 @@
+[1] 벤치마크 리간드 ['aliskiren', 'remikiren', 'zankiren']
+    [+] 벤치마크 확보: aliskiren → CHEMBL1639
+    [+] 벤치마크 확보: remikiren → CHEMBL31601
+    [+] 벤치마크 확보: zankiren → CHEMBL113841
+    aliskiren        → CHEMBL1639  COCCCOc1cc(C[C@@H](C[C@H](N)[C@@H](O)C[C@H](C(=O)NCC(C)(C)C(
+    remikiren        → CHEMBL31601  CC(C)(C)S(=O)(=O)C[C@@H](Cc1ccccc1)C(=O)N[C@@H](Cc1c[nH]cn1)
+    zankiren         → CHEMBL113841  CC(C)C[C@H](O)[C@H](O)[C@H](CC1CCCCC1)NC(=O)[C@H](Cc1cscn1)N
+
+[2] P00797 구조 전수 평가 (최대 30개)
+    RCSB 검색 25건 (쿼리 형태 1)
+    RCSB 후보 25개
+      3K1W  BFX   heavy  38  res 1.5  유사도 0.145
+      1HRN  03D   heavy  36  res 1.8  유사도 0.523
+      2G24  7IG   heavy  26  res 1.9  유사도 0.105
+      2IKO  7IG   heavy  26  res 1.9  유사도 0.105
+      3G72  A6T   heavy  43  res 1.9  유사도 0.125
+      3KM4  22X   heavy  36  res 1.9  유사도 0.198
+      3G6Z  A7T   heavy  43  res 2.0  유사도 0.119
+      3G70  A5T   heavy  43  res 2.0  유사도 0.125
+      3GW5  72X   heavy  35  res 2.0  유사도 0.198
+      3OWN  3OX   heavy  49  res 2.0  유사도 0.179
+      4Q1N  2Y9   heavy  34  res 2.09  유사도 0.192
+      2G26  3LG   heavy  42  res 2.1  유사도 0.151
+      3SFC  S53   heavy  39  res 2.1  유사도 0.162
+      4S1G  43T   heavy  31  res 2.1  유사도 0.171
+      5KOT  6VU   heavy  36  res 2.1  유사도 0.168
+      5SXN  74U   heavy  23  res 2.1  유사도 0.115
+      3Q5H  RX6   heavy  36  res 2.16  유사도 0.177
+      3OAD  LPO   heavy  44  res 2.17  유사도 0.161
+      3Q4B  RX5   heavy  36  res 2.19  유사도 0.169
+      2BKS  PZ1   heavy  43  res 2.2  유사도 0.127
+      2FS4  PZ1   heavy  43  res 2.2  유사도 0.127
+      2G21  L1B   heavy  25  res 2.2  유사도 0.143
+      2V0Z  C41   heavy  39  res 2.2  유사도 1.000
+      3D91  REM   heavy  44  res 2.2  유사도 0.762
+
+[3] 순위 — 파이프라인 선택 기준 (유사도 구간 → 해상도 → 유사도)
+      순위 PDB    리간드        해상도     유사도    구간
+       1 1HRN   03D        1.8   0.523     0  ← 치료군
+       2 2V0Z   C41        2.2   1.000     0
+       3 3D91   REM        2.2   0.762     0
+       4 3K1W   BFX        1.5   0.145     2
+       5 3KM4   22X        1.9   0.198     2
+       6 3G72   A6T        1.9   0.125     2
+       7 2G24   7IG        1.9   0.105     2
+       8 2IKO   7IG        1.9   0.105     2
+       9 3GW5   72X        2.0   0.198     2
+      10 3OWN   3OX        2.0   0.179     2
+      11 3G70   A5T        2.0   0.125     2
+      12 3G6Z   A7T        2.0   0.119     2
+      13 4Q1N   2Y9       2.09   0.192     2
+      14 4S1G   43T        2.1   0.171     2
+      15 5KOT   6VU        2.1   0.168     2
+      16 3SFC   S53        2.1   0.162     2
+      17 2G26   3LG        2.1   0.151     2
+      18 5SXN   74U        2.1   0.115     2
+      19 3Q5H   RX6       2.16   0.177     2
+      20 3Q4B   RX5       2.19   0.169     2
+      21 3OAD   LPO       2.17   0.161     2
+      22 2G21   L1B        2.2   0.143     2
+      23 2BKS   PZ1        2.2   0.127     2
+      24 2FS4   PZ1        2.2   0.127     2  ← 대조군 후보
+
+[4] 양팔 제안
+    치료군  1HRN  03D  res 1.8  유사도 0.523
+    대조군  2FS4  PZ1  res 2.2  유사도 0.127
+    유사도 차이 0.396
+    → out/structure_ranking_REN.json
