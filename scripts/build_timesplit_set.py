@@ -33,6 +33,7 @@ from core.structure.fetch import COFACTOR_KEEP, RCSB_SEARCH, SOLVENT, _get, _pos
 DATA_ENTRY = "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
 DATA_ENTITY = "https://data.rcsb.org/rest/v1/core/polymer_entity/{pdb_id}/{entity_id}"
 DATA_NONPOLY = "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/{pdb_id}/{entity_id}"
+_SHOWN_ROW = False
 DATA_COMP = "https://data.rcsb.org/rest/v1/core/chemcomp/{comp_id}"
 
 # 모델별 학습 컷오프. 측정 대상 모델을 바꾸면 여기만 바꾼다.
@@ -130,6 +131,12 @@ def earlier_homolog_identity(seq: str, cutoff: str,
     if not int(out.get("total_count", 0)):
         return False  # 이 문턱 이상 닮은 이전 구조가 없음
     # 가장 닮은 이전 구조의 동일성. 구간 보고(30~50/50~70/70~95%)에 쓴다.
+    global _SHOWN_ROW
+    if identity_cutoff < 0.9 and not _SHOWN_ROW and out.get("result_set"):
+        _SHOWN_ROW = True
+        print("    [응답 예시] "
+              + json.dumps(out["result_set"][0], ensure_ascii=False)[:700],
+              flush=True)
     best = 0.0
     for row in out.get("result_set", [])[:5]:
         for svc in row.get("services", []):
