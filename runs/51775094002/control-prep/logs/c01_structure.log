@@ -1,0 +1,7 @@
+[*] REN (P00797) 구조 준비
+    벤치마크 SMILES 3개 확보 → 구조 선택 기준으로 사용
+    구조 강제 지정: 2FS4
+      유사도=0.127 res=2.2
+    source=RCSB pdb=2FS4 res=2.2 chain=B atoms=2539
+    pocket=cocrystal_ligand (high) center=[127.694, 18.561, 41.533] size=[23.6, 20.0, 24.2]
+    PZ1 (43 heavy atoms) 기준

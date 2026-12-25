@@ -1,0 +1,8 @@
+[*] exp/REN/library_eval_chembl.jsonl 에서 210행
+    묵은 도킹 필드 제거 0행
+    rotb 재계산 0행
+[+] /home/runner/work/joi-bio/joi-bio/targets/REN/library.jsonl
+    총 210 (활성 30, decoy 180, screen 0)
+    활성비율 0.1429  EF1 천장 7.0
+    rotb 최대 18 중위 12
+    sha256 ebb1c0fdf482d66543b5b7308af41d6bd41c825fc9972077e994990877a50f95
