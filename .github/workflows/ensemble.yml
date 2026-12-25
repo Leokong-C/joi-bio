@@ -52,7 +52,7 @@ jobs:
           G="$GENE"
           mkdir -p logs
           i=0
-          # 입력은 env 로 받는다. ${{ }} 를 셸에 직접 펴면 주입 통로가 된다.
+          # 입력은 env 로 받는다. 표현식을 셸에 직접 펴면 주입 통로가 된다.
           for m in $MEMBERS; do
             LABEL=${m%%:*}; RID=${m##*:}
             if [ "$LABEL" = "$m" ] || [ -z "$RID" ]; then
