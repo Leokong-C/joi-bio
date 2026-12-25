@@ -1,7 +1,10 @@
 name: Joi_bio ensemble
 
-# 앙상블 도킹. 이미 끝난 두 실행(서로 다른 수용체 구조)의 결과를 합쳐
+# 앙상블 도킹. 이미 끝난 여러 실행(서로 다른 수용체 구조)의 결과를 합쳐
 # 리간드별 최고 스코어를 취한다. 재도킹하지 않으므로 몇 분이면 끝난다.
+# 구성원은 2~8개, `members` 에 "LABEL:RUN_ID" 를 공백으로 구분해 넣는다.
+# pipeline.yml(prepared/docked-*) 과 control.yml(control-prepared/control-docked-*)
+# 산출물을 모두 받는다.
 #
 # 왜: 리지드 도킹은 측쇄 재배열을 모델링하지 못한다. EPAS1 에서 belzutifan 이
 # 상위 1% 를 놓친 것도 이 때문으로 보인다 — Ren et al. 2022 은 belzutifan 결합 시
@@ -18,20 +21,9 @@ on:
         description: "타깃 유전자"
         required: true
         default: EPAS1
-      run_a:
-        description: "구성원 A 실행 ID (prepared + docked-* 아티팩트)"
+      members:
+        description: "구성원 목록. 공백으로 구분한 LABEL:RUN_ID (2~8개). 예: 6CZW:123 3H82:456"
         required: true
-      label_a:
-        description: "구성원 A 라벨 (예: 6CZW)"
-        required: true
-        default: "6CZW"
-      run_b:
-        description: "구성원 B 실행 ID (control-prepared + control-docked-*)"
-        required: true
-      label_b:
-        description: "구성원 B 라벨 (예: 3H82)"
-        required: true
-        default: "3H82"
 
 permissions:
   contents: write
@@ -49,54 +41,60 @@ jobs:
           environment-file: environment.yml
           cache-environment: true
 
-      - name: 구성원 A 내려받기
-        uses: actions/download-artifact@v4
-        with:
-          path: /tmp/a
-          run-id: ${{ inputs.run_a }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 구성원 B 내려받기
-        uses: actions/download-artifact@v4
-        with:
-          path: /tmp/b
-          run-id: ${{ inputs.run_b }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: 두 구성원 재구성
-        shell: bash -el {0}
+      - name: 구성원 내려받기·재구성
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEMBERS: ${{ inputs.members }}
+          GENE: ${{ inputs.gene }}
         run: |
-          G=${{ inputs.gene }}
-          mkdir -p arms/a/$G arms/b/$G logs
-          # A 는 pipeline.yml 산출물 (prepared / docked-<gene>-<shard>)
-          cp -r /tmp/a/prepared/$G/* arms/a/$G/ 2>/dev/null || true
-          for d in /tmp/a/docked-*; do
-            [ -d "$d" ] && cp "$d"/*.jsonl arms/a/$G/ 2>/dev/null || true
+          set -e
+          G="$GENE"
+          mkdir -p logs
+          i=0
+          # 입력은 env 로 받는다. ${{ }} 를 셸에 직접 펴면 주입 통로가 된다.
+          for m in $MEMBERS; do
+            LABEL=${m%%:*}; RID=${m##*:}
+            if [ "$LABEL" = "$m" ] || [ -z "$RID" ]; then
+              echo "[!] 형식 오류: $m (LABEL:RUN_ID 이어야 함)"; exit 1
+            fi
+            i=$((i+1))
+            mkdir -p "/tmp/m$i" "arms/m$i/$G"
+            gh run download "$RID" -D "/tmp/m$i" -R "$GITHUB_REPOSITORY"
+            # pipeline.yml 산출물(prepared / docked-*) 과 control.yml 산출물
+            # (control-prepared / control-docked-*) 을 모두 받는다.
+            for pre in prepared control-prepared; do
+              [ -d "/tmp/m$i/$pre/$G" ] && cp -r "/tmp/m$i/$pre/$G"/* "arms/m$i/$G/" || true
+            done
+            for d in /tmp/m$i/docked-* /tmp/m$i/control-docked-*; do
+              [ -d "$d" ] && cp "$d"/*.jsonl "arms/m$i/$G/" 2>/dev/null || true
+            done
+            n=$(ls "arms/m$i/$G" | wc -l)
+            echo "m$i  $LABEL  run $RID  파일 $n" | tee -a logs/e01_collect.log
+            if [ "$n" -eq 0 ]; then echo "[!] $LABEL: 산출물이 없다"; exit 1; fi
+            echo "$LABEL" > "arms/m$i/label"
           done
-          # B 는 control.yml 산출물 (control-prepared / control-docked-<shard>)
-          cp -r /tmp/b/control-prepared/$G/* arms/b/$G/ 2>/dev/null || true
-          for d in /tmp/b/control-docked-*; do
-            [ -d "$d" ] && cp "$d"/*.jsonl arms/b/$G/ 2>/dev/null || true
-          done
-          echo "A:"; ls arms/a/$G | tee -a logs/e01_collect.log
-          echo "B:"; ls arms/b/$G | tee -a logs/e01_collect.log
+          echo "$i" > arms/n_members
 
       - name: 앙상블 합성
         shell: bash -el {0}
         run: |
           set -o pipefail
           G=${{ inputs.gene }}
-          python -m modules.small_molecule.ensemble --gene $G \
-            --arm "${{ inputs.label_a }}=arms/a/$G" \
-            --arm "${{ inputs.label_b }}=arms/b/$G" \
-            --outdir arms/ensemble/$G 2>&1 | tee logs/e02_ensemble.log
+          ARGS=""
+          for i in $(seq 1 $(cat arms/n_members)); do
+            ARGS="$ARGS --arm $(cat arms/m$i/label)=arms/m$i/$G"
+          done
+          echo "ensemble $ARGS" | tee -a logs/e02_ensemble.log
+          python -m modules.small_molecule.ensemble --gene $G $ARGS \
+            --outdir arms/ensemble/$G 2>&1 | tee -a logs/e02_ensemble.log
 
-      - name: 세 팔 모두 검증
+      - name: 각 구성원과 앙상블 검증
         shell: bash -el {0}
         run: |
           set +e
           G=${{ inputs.gene }}
-          for a in a b ensemble; do
+          for a in $(seq 1 $(cat arms/n_members) | sed 's/^/m/') ensemble; do
             echo "===== $a =====" | tee -a logs/e03_gate.log
             python -m core.validation.gate --gene $G --targetdir arms/$a/$G 2>&1 | tee -a logs/e03_gate.log
           done
@@ -107,12 +105,13 @@ jobs:
         run: |
           set +e
           G=${{ inputs.gene }}
-          python -m core.validation.bias --gene $G \
-            --treatment arms/ensemble/$G --control arms/b/$G \
-            --out results/ensemble_vs_${{ inputs.label_b }}.json 2>&1 | tee logs/e04_vs_b.log
-          python -m core.validation.bias --gene $G \
-            --treatment arms/ensemble/$G --control arms/a/$G \
-            --out results/ensemble_vs_${{ inputs.label_a }}.json 2>&1 | tee logs/e04_vs_a.log
+          mkdir -p results
+          for i in $(seq 1 $(cat arms/n_members)); do
+            L=$(cat arms/m$i/label)
+            python -m core.validation.bias --gene $G \
+              --treatment arms/ensemble/$G --control arms/m$i/$G \
+              --out "results/ensemble_vs_${L}.json" 2>&1 | tee -a logs/e04_vs_members.log
+          done
           exit 0
 
       - name: 결과를 ci-results 로
@@ -131,7 +130,7 @@ jobs:
           find arms -name '*.json' -exec cp --parents {} "$OUT/" \; 2>/dev/null || true
           cd "$DEST" && git add -A
           git -c user.name=joi-bio-ci -c user.email=ci@joi-bio \
-            commit -q -m "ensemble: ${{ inputs.gene }} = ${{ inputs.label_a }} + ${{ inputs.label_b }}" || exit 0
+            commit -q -m "ensemble: ${{ inputs.gene }} = ${{ inputs.members }}" || exit 0
           git push --quiet origin ci-results
 
       - uses: actions/upload-artifact@v4
