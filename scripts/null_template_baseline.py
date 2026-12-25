@@ -291,6 +291,29 @@ def nonpolymer_comp_ids(lines: list[str]) -> list[str]:
     return [c for c, n in sorted(counts.items(), key=lambda kv: -kv[1]) if n >= 10]
 
 
+def protein_atoms(lines: list[str]) -> np.ndarray:
+    xyz = []
+    for ln in lines:
+        if ln.startswith("ENDMDL"):
+            break
+        if not ln.startswith("ATOM") or ln[16] not in (" ", "A"):
+            continue
+        if (ln[76:78].strip().upper() or "C") == "H":
+            continue
+        try:
+            xyz.append([float(ln[30:38]), float(ln[38:46]), float(ln[46:54])])
+        except ValueError:
+            continue
+    return np.array(xyz) if xyz else np.zeros((0, 3))
+
+
+def contact_count(xyz: np.ndarray, prot: np.ndarray, cut: float = 4.5) -> int:
+    if len(prot) == 0 or len(xyz) == 0:
+        return 0
+    d = np.linalg.norm(xyz[:, None, :] - prot[None, :, :], axis=2)
+    return int((d <= cut).sum())
+
+
 def chain_seq(ca: list[tuple[int, str, np.ndarray]]) -> str:
     return "".join(c for _, c, _ in ca)
 
@@ -328,10 +351,17 @@ def kabsch(mob: np.ndarray, ref: np.ndarray):
     return rot, cm, cr, rmsd
 
 
-def superpose(tgt_lines, tpl_lines, min_pairs: int):
-    """템플릿을 대상에 중첩하는 최적 변환. (rmsd, rot, cm, cr, 짝 수)"""
+def superpose_all(tgt_lines, tpl_lines, min_pairs: int, top: int = 6):
+    """사슬 짝마다의 중첩 변환을 좋은 순으로 돌려준다.
+
+    한 짝만 보면 안 된다 — 동형 다량체에서 '가장 잘 맞는 사슬'이 리간드가
+    든 사슬과 다를 수 있고, 그러면 포즈가 수십 Å 떨어진 곳에 놓인다
+    (실행 51802444437 에서 22~55 Å). 여러 짝을 만들어 두고, 옮긴 리간드가
+    **대상 단백질과 가장 많이 접촉하는** 조합을 고른다. 정답을 쓰지 않는
+    기준이므로 예측 시점에 할 수 있는 선택이다.
+    """
     tgt_ch, tpl_ch = chains_ca(tgt_lines), chains_ca(tpl_lines)
-    best = None
+    fits: list[tuple] = []
     for ca in tgt_ch.values():
         if len(ca) < min_pairs:
             continue
@@ -345,11 +375,11 @@ def superpose(tgt_lines, tpl_lines, min_pairs: int):
             if fit is None:
                 continue
             rot, cm, cr, r, used = fit
-            if best is None or r < best[0]:
-                best = (r, rot, cm, cr, used, tpl_cid,
-                        np.array([x for _, _, x in cb]),
-                        np.array([x for _, _, x in ca]))
-    return best
+            fits.append((r, rot, cm, cr, used, tpl_cid,
+                         np.array([x for _, _, x in cb]),
+                         np.array([x for _, _, x in ca])))
+    fits.sort(key=lambda f: f[0])
+    return fits[:top]
 
 
 def kabsch_trimmed(mob: np.ndarray, ref: np.ndarray, cycles: int = 5,
@@ -532,73 +562,70 @@ def main() -> int:
             if not tpl_lines:
                 slot["reason"] = "템플릿 좌표 파일을 못 받음"
                 continue
-            best = superpose(tgt_lines, tpl_lines, args.min_pairs)
-            if best is None:
-                slot["reason"] = f"Cα 짝이 {args.min_pairs} 미만 — 중첩 불가"
+            fits = superpose_all(tgt_lines, tpl_lines, args.min_pairs)
+            fits = [f for f in fits if f[0] <= args.max_ca_rmsd]
+            if not fits:
+                slot["reason"] = "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
                 continue
-            slot["ca_rmsd"], slot["ca_pairs"] = round(best[0], 3), best[4]
-            slot["template_chain"] = best[5]
-            if best[0] > args.max_ca_rmsd:
-                slot["reason"] = "단백질 중첩이 나쁨"
+            tgt_prot = protein_atoms(tgt_lines)
+
+            # 사슬 짝 × 템플릿 리간드 사본을 모두 만들어 보고, 옮긴 포즈가
+            # **대상 단백질과 가장 많이 접촉하는** 것을 예측으로 삼는다.
+            cand_best = None  # (접촉 수, pred, truth_mol, truth_named, 메타)
+            for r_ca, rot, cm, cr, used, tpl_cid, tpl_chain_ca, tgt_chain_ca in fits:
+                tgt_pick = pick_instance(ligand_instances(tgt_lines, comp), tgt_chain_ca)
+                if tgt_pick is not None:
+                    tb_t = ligand_block(tgt_lines, comp, pick=tgt_pick[1])
+                    m = ligand_mol(tb_t, comp, cache) if tb_t else None
+                    truth_here = m if m is not None else truth
+                    truth_named_here = tgt_pick[2]
+                else:
+                    truth_here, truth_named_here = truth, truth_named
+
+                comps = [comp] if mode == "same" else nonpolymer_comp_ids(tpl_lines)[:3]
+                for tcomp in comps:
+                    for key, atoms_xyz in ligand_instances(tpl_lines, tcomp):
+                        tb = ligand_block(tpl_lines, tcomp, pick=key)
+                        tmol = ligand_mol(tb, tcomp, cache) if tb else None
+                        if tmol is None:
+                            continue
+                        tconf = tmol.GetConformer()
+                        for a in range(tmol.GetNumAtoms()):
+                            pos = tconf.GetAtomPosition(a)
+                            x, y, z = _apply(np.array([pos.x, pos.y, pos.z]), rot, cm, cr)
+                            tconf.SetAtomPosition(a, (float(x), float(y), float(z)))
+                        if mode == "same":
+                            pred, n_mcs = tmol, tmol.GetNumAtoms()
+                        else:
+                            pred, n_mcs = mcs_transplant(comp, tmol, cache)
+                            if pred is None:
+                                continue
+                        xyz = pred.GetConformer().GetPositions()
+                        cn = contact_count(np.asarray(xyz), tgt_prot)
+                        meta = {"ca_rmsd": round(r_ca, 3), "ca_pairs": used,
+                                "template_chain": tpl_cid, "mcs_atoms": n_mcs,
+                                "contacts": cn, "template_ligand": tcomp,
+                                "moved_named": {k: _apply(v, rot, cm, cr)
+                                                for k, v in atoms_xyz.items()}}
+                        if cand_best is None or cn > cand_best[0]:
+                            cand_best = (cn, pred, truth_here, truth_named_here, meta)
+            if cand_best is None:
+                slot["reason"] = ("템플릿 리간드를 못 읽음" if mode == "same"
+                                  else "공통 부분구조가 6원자 미만")
                 continue
-            _, rot, cm, cr, _, _, tpl_chain_ca, tgt_chain_ca = best
-
-            # 정답 리간드도 '중첩에 쓴 대상 사슬'에 붙은 인스턴스로 맞춘다.
-            tgt_pick = pick_instance(ligand_instances(tgt_lines, comp), tgt_chain_ca)
-            if tgt_pick is not None:
-                tb_t = ligand_block(tgt_lines, comp, pick=tgt_pick[1])
-                m = ligand_mol(tb_t, comp, cache) if tb_t else None
-                truth_here = m if m is not None else truth
-                truth_named_here = tgt_pick[2]
-            else:
-                truth_here, truth_named_here = truth, truth_named
-
-            if mode == "same":
-                tpick = pick_instance(ligand_instances(tpl_lines, comp), tpl_chain_ca)
-                tb = (ligand_block(tpl_lines, comp, pick=tpick[1])
-                      if tpick is not None else None)
-                pred = ligand_mol(tb, comp, cache) if tb else None
-                if pred is None:
-                    slot["reason"] = "템플릿 리간드를 못 읽음"
-                    continue
-                conf = pred.GetConformer()
-                for a in range(pred.GetNumAtoms()):
-                    pos = conf.GetAtomPosition(a)
-                    x, y, z = _apply(np.array([pos.x, pos.y, pos.z]), rot, cm, cr)
-                    conf.SetAtomPosition(a, (float(x), float(y), float(z)))
-            else:
-                # 템플릿의 리간드 중 가장 큰 것을 발판으로 삼는다.
-                pred, atoms = None, 0
-                for tcomp in nonpolymer_comp_ids(tpl_lines)[:3]:
-                    tpick = pick_instance(ligand_instances(tpl_lines, tcomp),
-                                          tpl_chain_ca)
-                    tb = (ligand_block(tpl_lines, tcomp, pick=tpick[1])
-                          if tpick is not None else None)
-                    tmol = ligand_mol(tb, tcomp, cache) if tb else None
-                    if tmol is None:
-                        continue
-                    tconf = tmol.GetConformer()
-                    for a in range(tmol.GetNumAtoms()):
-                        pos = tconf.GetAtomPosition(a)
-                        x, y, z = _apply(np.array([pos.x, pos.y, pos.z]), rot, cm, cr)
-                        tconf.SetAtomPosition(a, (float(x), float(y), float(z)))
-                    cand, n = mcs_transplant(comp, tmol, cache)
-                    if cand is not None and n > atoms:
-                        pred, atoms = cand, n
-                slot["mcs_atoms"] = atoms
-                if pred is None:
-                    slot["reason"] = "공통 부분구조가 6원자 미만"
-                    continue
+            _, pred, truth_here, truth_named_here, meta = cand_best
+            slot.update({k: v for k, v in meta.items() if k != "moved_named"})
+            if meta["contacts"] == 0:
+                slot["reason"] = "옮긴 포즈가 단백질에 닿지 않음"
+                continue
 
             r = symm_rmsd(pred, truth_here) if truth_here is not None else None
             if r is None and mode == "same":
                 # 폴백: 같은 comp_id 면 PDB 원자 이름이 같다. 대칭은 보정되지
                 # 않으므로 널에 불리한(=예측에 유리한) 값이다.
-                tb_named = (tpick[2] if (mode == "same" and tpick is not None)
-                            else ligand_atoms(tpl_lines, comp))
-                common = sorted(set(tb_named) & set(truth_named_here))
+                common = sorted(set(meta["moved_named"]) & set(truth_named_here))
                 if len(common) >= 5:
-                    moved = np.array([_apply(tb_named[a], rot, cm, cr) for a in common])
+                    moved = np.array([meta["moved_named"][a] for a in common])
                     true_xyz = np.array([truth_named_here[a] for a in common])
                     r = float(np.sqrt(((moved - true_xyz) ** 2).sum() / len(common)))
                     slot["rmsd_method"] = "원자 이름 대응(대칭 미보정)"
