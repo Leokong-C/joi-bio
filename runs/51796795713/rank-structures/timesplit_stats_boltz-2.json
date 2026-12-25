@@ -1,0 +1,20 @@
+{
+  "model": "boltz-2",
+  "cutoff": "2023-06-01",
+  "until": "2026-12-25",
+  "max_resolution": 2.5,
+  "min_heavy_atoms": 10,
+  "n_entries_after_cutoff": 22890,
+  "sample": {
+    "n": 150,
+    "checked": 18,
+    "kept": 0,
+    "dropped_no_real_ligand": 18,
+    "dropped_identity_95_to_earlier": 0,
+    "undetermined": 132
+  },
+  "keep_rate": 0.0,
+  "estimated_eligible_entries": 0,
+  "s1_feasible_n50": false,
+  "note": "동일성 탈락은 95% 클러스터에 컷오프 이전 entry 가 있는 경우. 구간별(30~50/50~70/70~95%) 분할은 다음 단계."
+}
