@@ -4,21 +4,28 @@
 새 S1(`docs/s1-revision.md`)의 통과 조건은 구조 예측이 **이 베이스라인을**
 이기는 것이다. 예측 모델을 돌리기 전에 이것부터 있어야 한다. 비용 0.
 
+두 가지 널을 함께 잰다. 첫 판(`same`)만 돌려 보고 널이 사실상 비는 것을
+확인해 두 번째(`mcs`)를 더했다 — 약한 널을 이기는 것은 능력의 증거가 아니다.
+
+  **널 A (same)** — 같은 리간드(comp_id)를 가진 컷오프 이전 구조를 찾아
+  단백질을 중첩하고 그 리간드 좌표를 그대로 복사한다. 가장 소박한 널이지만
+  **평가 집합 17건 중 14건에서 그런 구조가 아예 없었다**(실행 51801117624).
+  새로 푼 구조는 대개 새 리간드를 담기 때문이다. 이 널만 쓰면 성공률 0% 라
+  문턱이 사실상 사라진다.
+
+  **널 B (mcs)** — 같은 리간드를 요구하지 않는다. 닮은 단백질의 **아무
+  리간드가 든** 컷오프 이전 구조를 찾아 중첩하고, 대상 리간드의 3D 형태를
+  만들어 **최대 공통 부분구조로 템플릿 리간드 위에 얹는다.** 실제 구조 예측
+  도구가 템플릿으로 하는 일과 같고, 이쪽이 진짜 비교 상대다.
+
 절차 (평가 집합의 한 구조마다)
-  1. 그 단백질과 서열 동일성 ≥ 30% 이고 **같은 리간드(comp_id)** 를 가진
-     **컷오프 이전** entry 를 찾는다. 동일성이 가장 높은 것을 템플릿으로 쓴다.
-  2. 템플릿 단백질을 대상 단백질에 중첩한다(사슬 서열 정렬 → Cα Kabsch).
-  3. 그 변환을 템플릿의 리간드에 적용한다. **그게 예측이다.**
-  4. 대상의 실제 리간드와 RMSD 를 재고 ≤ 2.0 Å 이면 성공으로 센다.
+  1. 서열 동일성 ≥ 30% 인 컷오프 이전 entry 중 가장 닮은 것을 템플릿으로.
+  2. 템플릿 단백질을 대상에 중첩한다(서열 정렬로 Cα 짝 → Kabsch).
+  3. 그 변환으로 리간드를 대상 좌표계에 옮기고 **예측 포즈**를 만든다.
+  4. 대상의 실제 리간드와 대칭 보정 RMSD 를 재고 ≤ 2.0 Å 이면 성공.
 
-템플릿이 없으면 실패로 센다. 널 베이스라인이 "아무것도 못 내놓는" 경우도
-능력의 일부이기 때문이다 — 예측 모델은 언제나 무언가를 내놓는다.
-
-**한계(지금 판):** 원자 대응을 원자 이름으로 잡는다. 같은 comp_id 면 PDB
-원자 이름이 같아 대개 맞지만, 대칭(페닐 고리 뒤집힘 등)은 보정하지 않는다.
-대칭 보정은 과대평가가 아니라 **과소평가** 쪽으로 작용하므로, 이 베이스라인
-점수는 보수적인 하한이다. 널이 과소평가되면 예측이 유리해지니, 통과 판정에
-쓸 때는 반드시 이 한계를 함께 적을 것.
+템플릿이 없으면 실패로 센다. 널이 "아무것도 못 내놓는" 경우도 능력의
+일부이기 때문이다 — 예측 모델은 언제나 무언가를 내놓는다.
 """
 from __future__ import annotations
 
@@ -35,6 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.structure.fetch import RCSB_SEARCH, _get, _post
 
 RCSB_FILE = "https://files.rcsb.org/download/{pdb_id}.pdb"
+RCSB_LIGAND_SDF = "https://files.rcsb.org/ligands/download/{comp_id}_ideal.sdf"
 DATA_ENTITY = "https://data.rcsb.org/rest/v1/core/polymer_entity/{pdb_id}/{entity_id}"
 DATA_ENTRY = "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
 
@@ -66,9 +74,9 @@ def entry_sequences(pdb_id: str) -> list[str]:
     return seqs
 
 
-def find_template(seq: str, comp_id: str, cutoff: str,
+def find_template(seq: str, comp_id: str | None, cutoff: str,
                   exclude: str) -> tuple[str, float] | None:
-    """같은 리간드를 가진, 컷오프 이전의 가장 닮은 구조."""
+    """컷오프 이전의 가장 닮은 구조. comp_id 를 주면 그 리간드를 가진 것만."""
     payload = {
         "query": {"type": "group", "logical_operator": "and", "nodes": [
             {"type": "terminal", "service": "sequence", "parameters": {
@@ -77,10 +85,12 @@ def find_template(seq: str, comp_id: str, cutoff: str,
             {"type": "terminal", "service": "text", "parameters": {
                 "attribute": "rcsb_accession_info.initial_release_date",
                 "operator": "less", "value": cutoff}},
-            {"type": "terminal", "service": "text", "parameters": {
+        ] + ([{"type": "terminal", "service": "text", "parameters": {
                 "attribute": "rcsb_nonpolymer_instance_annotation.comp_id",
-                "operator": "exact_match", "value": comp_id}},
-        ]},
+                "operator": "exact_match", "value": comp_id}}] if comp_id else
+             [{"type": "terminal", "service": "text", "parameters": {
+                "attribute": "rcsb_entry_info.nonpolymer_entity_count",
+                "operator": "greater_or_equal", "value": 1}}])},
         "return_type": "polymer_entity",
         "request_options": {"paginate": {"start": 0, "rows": 10},
                             "results_content_type": ["experimental"],
@@ -160,21 +170,66 @@ def ligand_atoms(lines: list[str], comp_id: str) -> dict[str, np.ndarray]:
     return picked
 
 
-def align_pairs(a: list[tuple[int, str, np.ndarray]],
-                b: list[tuple[int, str, np.ndarray]]) -> tuple[np.ndarray, np.ndarray]:
-    """두 사슬의 Cα 대응. 같은 잔기번호 + 같은 잔기이면 짝으로 본다.
+def ligand_block(lines: list[str], comp_id: str) -> str | None:
+    """리간드 한 인스턴스의 PDB 블록(원자 줄만)."""
+    out, key = [], None
+    for ln in lines:
+        if ln.startswith("ENDMDL"):
+            break
+        if not ln.startswith("HETATM") or ln[17:20].strip().upper() != comp_id.upper():
+            continue
+        if ln[16] not in (" ", "A"):
+            continue
+        here = (ln[21], ln[22:27])
+        if key is None:
+            key = here
+        if here == key:
+            out.append(ln)
+    return "\n".join(out) + "\nEND\n" if out else None
 
-    서열 정렬 대신 번호를 쓰는 이유: PDB 잔기 번호는 같은 단백질 패밀리에서
-    대개 UniProt 기준으로 맞춰져 있고, 번호가 어긋난 경우는 짝이 적게 잡혀
-    아래 최소 개수 조건에서 걸러진다. 잘못 중첩하는 것보다 버리는 쪽이 낫다.
+
+def nonpolymer_comp_ids(lines: list[str]) -> list[str]:
+    """구조에 든 비고분자 성분 중 중원자 10개 이상인 것(흔한 용매 제외)."""
+    from core.structure.fetch import COFACTOR_KEEP, SOLVENT
+    counts: dict[str, int] = {}
+    for ln in lines:
+        if ln.startswith("ENDMDL"):
+            break
+        if not ln.startswith("HETATM"):
+            continue
+        res = ln[17:20].strip().upper()
+        if res in SOLVENT or res in COFACTOR_KEEP:
+            continue
+        if (ln[76:78].strip().upper() or "C") == "H":
+            continue
+        counts[res] = counts.get(res, 0) + 1
+    return [c for c, n in sorted(counts.items(), key=lambda kv: -kv[1]) if n >= 10]
+
+
+def chain_seq(ca: list[tuple[int, str, np.ndarray]]) -> str:
+    return "".join(c for _, c, _ in ca)
+
+
+def aligned_ca(a: list[tuple[int, str, np.ndarray]],
+               b: list[tuple[int, str, np.ndarray]]) -> tuple[np.ndarray, np.ndarray]:
+    """두 사슬의 Cα 짝을 **서열 정렬**로 잡는다.
+
+    잔기 번호 맞추기는 쓰지 않는다 — 패밀리가 달라지면 번호가 어긋나고,
+    첫 판(실행 51801117624)에서 템플릿이 있던 3건이 전부 그 때문에 버려졌다.
     """
-    bmap = {(n, c): x for n, c, x in b}
+    from Bio import Align
+    al = Align.PairwiseAligner(mode="global", open_gap_score=-11,
+                               extend_gap_score=-1, substitution_matrix=None,
+                               match_score=2, mismatch_score=-1)
+    try:
+        aln = al.align(chain_seq(a), chain_seq(b))[0]
+    except (ValueError, IndexError):
+        return np.array([]), np.array([])
     pa, pb = [], []
-    for n, c, x in a:
-        y = bmap.get((n, c))
-        if y is not None:
-            pa.append(x)
-            pb.append(y)
+    for (s1, e1), (s2, e2) in zip(aln.aligned[0], aln.aligned[1]):
+        for k in range(e1 - s1):
+            pa.append(a[s1 + k][2])
+            pb.append(b[s2 + k][2])
     return np.array(pa), np.array(pb)
 
 
@@ -188,6 +243,99 @@ def kabsch(mob: np.ndarray, ref: np.ndarray):
     return rot, cm, cr, rmsd
 
 
+def superpose(tgt_lines, tpl_lines, min_pairs: int):
+    """템플릿을 대상에 중첩하는 최적 변환. (rmsd, rot, cm, cr, 짝 수)"""
+    tgt_ch, tpl_ch = chains_ca(tgt_lines), chains_ca(tpl_lines)
+    best = None
+    for ca in tgt_ch.values():
+        if len(ca) < min_pairs:
+            continue
+        for cb in tpl_ch.values():
+            if len(cb) < min_pairs:
+                continue
+            pa, pb = aligned_ca(cb, ca)  # 템플릿 → 대상
+            if len(pa) < min_pairs:
+                continue
+            rot, cm, cr, r = kabsch(pa, pb)
+            if best is None or r < best[0]:
+                best = (r, rot, cm, cr, len(pa))
+    return best
+
+
+def _apply(xyz: np.ndarray, rot, cm, cr) -> np.ndarray:
+    return (xyz - cm) @ rot.T + cr
+
+
+def ligand_mol(block: str, comp_id: str, cache: Path):
+    """PDB 블록 + 성분 사전(ideal SDF)으로 결합차수까지 맞춘 분자."""
+    from rdkit import Chem
+    from rdkit.Chem import AllChem
+    ref = ideal_mol(comp_id, cache)
+    mol = Chem.MolFromPDBBlock(block, removeHs=True, sanitize=False)
+    if mol is None or ref is None:
+        return None
+    try:
+        mol = AllChem.AssignBondOrdersFromTemplate(ref, mol)
+    except (ValueError, RuntimeError):
+        try:
+            Chem.SanitizeMol(mol)
+        except Exception:  # noqa: BLE001 — 구조 파일 품질은 우리 손 밖이다
+            return None
+    return mol
+
+
+def ideal_mol(comp_id: str, cache: Path):
+    """성분 사전의 3D 이상 구조(ideal SDF). 예측 포즈의 출발점."""
+    from rdkit import Chem
+    f = cache / f"{comp_id}_ideal.sdf"
+    if not f.exists():
+        r = _get(RCSB_LIGAND_SDF.format(comp_id=comp_id))
+        if r is None:
+            return None
+        f.write_text(r.text)
+    supp = Chem.SDMolSupplier(str(f), removeHs=True, sanitize=True)
+    for m in supp:
+        if m is not None:
+            return m
+    return None
+
+
+def mcs_transplant(query_comp: str, tpl_mol, cache: Path, min_mcs: int = 6):
+    """대상 리간드의 3D 형태를 템플릿 리간드 위에 최대 공통 부분구조로 얹는다.
+
+    실제 템플릿 기반 예측이 하는 일이다. 대상 리간드의 좌표는 쓰지 않는다 —
+    쓰면 정답을 베끼는 것이 된다. 성분 사전의 이상 구조에서 출발한다.
+    """
+    from rdkit import Chem
+    from rdkit.Chem import rdFMCS, rdMolAlign
+    q = ideal_mol(query_comp, cache)
+    if q is None or tpl_mol is None:
+        return None, 0
+    res = rdFMCS.FindMCS([q, tpl_mol], timeout=20,
+                         ringMatchesRingOnly=True, completeRingsOnly=False)
+    if res.canceled or res.numAtoms < min_mcs:
+        return None, int(res.numAtoms or 0)
+    patt = Chem.MolFromSmarts(res.smartsString)
+    mq, mt = q.GetSubstructMatch(patt), tpl_mol.GetSubstructMatch(patt)
+    if not mq or not mt or len(mq) != len(mt):
+        return None, int(res.numAtoms)
+    pred = Chem.Mol(q)
+    try:
+        rdMolAlign.AlignMol(pred, tpl_mol, atomMap=list(zip(mq, mt)))
+    except (ValueError, RuntimeError):
+        return None, int(res.numAtoms)
+    return pred, int(res.numAtoms)
+
+
+def symm_rmsd(pred, truth) -> float | None:
+    """대칭 보정 RMSD. 같은 분자여야 한다(정렬은 하지 않는다)."""
+    from rdkit.Chem import rdMolAlign
+    try:
+        return float(rdMolAlign.CalcRMS(pred, truth))
+    except (ValueError, RuntimeError):
+        return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -195,7 +343,7 @@ def main() -> int:
                     help="timesplit_kept_*.jsonl (pdb_id·scored_ligand 필요)")
     ap.add_argument("--cutoff", default="2023-06-01")
     ap.add_argument("--rmsd-pass", type=float, default=2.0)
-    ap.add_argument("--min-pairs", type=int, default=50, help="중첩 최소 Cα 짝")
+    ap.add_argument("--min-pairs", type=int, default=40, help="중첩 최소 Cα 짝")
     ap.add_argument("--max-ca-rmsd", type=float, default=5.0,
                     help="단백질 중첩이 이보다 나쁘면 템플릿으로 못 쓴다")
     ap.add_argument("--limit", type=int, default=0)
@@ -213,98 +361,131 @@ def main() -> int:
     results = []
     for i, row in enumerate(rows, 1):
         pid = row["pdb_id"].upper()
-        comp = row.get("scored_ligand") or (row.get("ligands") or [{}])[0].get("comp_id")
-        rec = {"pdb_id": pid, "comp_id": comp, "identity_band": row.get("identity_band"),
-               "template": None, "template_identity": None, "ca_pairs": None,
-               "ca_rmsd": None, "ligand_rmsd": None, "success": False,
-               "reason": None}
+        comp = (row.get("scored_ligand")
+                or (row.get("ligands") or [{}])[0].get("comp_id"))
+        rec = {"pdb_id": pid, "comp_id": comp,
+               "identity_band": row.get("identity_band"),
+               "same": {"template": None, "identity": None, "rmsd": None,
+                        "success": False, "reason": None},
+               "mcs": {"template": None, "identity": None, "rmsd": None,
+                       "mcs_atoms": None, "success": False, "reason": None}}
         seqs = entry_sequences(pid)
-        if not seqs or not comp:
-            rec["reason"] = "서열 또는 리간드 없음"
-            results.append(rec); continue
-
-        tmpl = None
-        for seq in seqs:
-            got = find_template(seq, comp, args.cutoff, exclude=pid)
-            if got and (tmpl is None or got[1] > tmpl[1]):
-                tmpl = got
-        if tmpl is None:
-            rec["reason"] = "같은 리간드를 가진 컷오프 이전 구조 없음"
-            results.append(rec); continue
-        rec["template"], rec["template_identity"] = tmpl[0], round(tmpl[1], 3)
-
         tgt_lines = read_pdb(pid, cache)
-        tpl_lines = read_pdb(tmpl[0], cache)
-        if not tgt_lines or not tpl_lines:
-            rec["reason"] = "좌표 파일을 못 받음(대형 구조는 PDB 형식이 없다)"
-            results.append(rec); continue
+        if not seqs or not comp or not tgt_lines:
+            for k in ("same", "mcs"):
+                rec[k]["reason"] = "서열·리간드·좌표 중 빠진 것이 있음"
+            results.append(rec)
+            continue
+        truth_block = ligand_block(tgt_lines, comp)
+        truth = ligand_mol(truth_block, comp, cache) if truth_block else None
+        if truth is None:
+            for k in ("same", "mcs"):
+                rec[k]["reason"] = "정답 리간드를 못 읽음"
+            results.append(rec)
+            continue
 
-        tgt_ch, tpl_ch = chains_ca(tgt_lines), chains_ca(tpl_lines)
-        best = None
-        for ca in tgt_ch.values():
-            for cb in tpl_ch.values():
-                pa, pb = align_pairs(cb, ca)  # 템플릿 → 대상
-                if len(pa) < args.min_pairs:
+        for mode in ("same", "mcs"):
+            slot = rec[mode]
+            tmpl = None
+            for seq in seqs:
+                got = find_template(seq, comp if mode == "same" else None,
+                                    args.cutoff, exclude=pid)
+                if got and (tmpl is None or got[1] > tmpl[1]):
+                    tmpl = got
+            if tmpl is None:
+                slot["reason"] = ("같은 리간드를 가진 컷오프 이전 구조 없음"
+                                  if mode == "same" else
+                                  "닮은 컷오프 이전 구조 없음")
+                continue
+            slot["template"], slot["identity"] = tmpl[0], round(tmpl[1], 3)
+            tpl_lines = read_pdb(tmpl[0], cache)
+            if not tpl_lines:
+                slot["reason"] = "템플릿 좌표 파일을 못 받음"
+                continue
+            best = superpose(tgt_lines, tpl_lines, args.min_pairs)
+            if best is None:
+                slot["reason"] = f"Cα 짝이 {args.min_pairs} 미만 — 중첩 불가"
+                continue
+            slot["ca_rmsd"], slot["ca_pairs"] = round(best[0], 3), best[4]
+            if best[0] > args.max_ca_rmsd:
+                slot["reason"] = "단백질 중첩이 나쁨"
+                continue
+            _, rot, cm, cr, _ = best
+
+            if mode == "same":
+                tb = ligand_block(tpl_lines, comp)
+                pred = ligand_mol(tb, comp, cache) if tb else None
+                if pred is None:
+                    slot["reason"] = "템플릿 리간드를 못 읽음"
                     continue
-                rot, cm, cr, r = kabsch(pa, pb)
-                if best is None or r < best[0]:
-                    best = (r, rot, cm, cr, len(pa))
-        if best is None:
-            rec["reason"] = f"Cα 짝이 {args.min_pairs} 미만 — 중첩 불가"
-            results.append(rec); continue
-        rec["ca_rmsd"], rec["ca_pairs"] = round(best[0], 3), best[4]
-        if best[0] > args.max_ca_rmsd:
-            rec["reason"] = "단백질 중첩이 나쁨"
-            results.append(rec); continue
+                conf = pred.GetConformer()
+                for a in range(pred.GetNumAtoms()):
+                    pos = conf.GetAtomPosition(a)
+                    x, y, z = _apply(np.array([pos.x, pos.y, pos.z]), rot, cm, cr)
+                    conf.SetAtomPosition(a, (float(x), float(y), float(z)))
+            else:
+                # 템플릿의 리간드 중 가장 큰 것을 발판으로 삼는다.
+                pred, atoms = None, 0
+                for tcomp in nonpolymer_comp_ids(tpl_lines)[:3]:
+                    tb = ligand_block(tpl_lines, tcomp)
+                    tmol = ligand_mol(tb, tcomp, cache) if tb else None
+                    if tmol is None:
+                        continue
+                    tconf = tmol.GetConformer()
+                    for a in range(tmol.GetNumAtoms()):
+                        pos = tconf.GetAtomPosition(a)
+                        x, y, z = _apply(np.array([pos.x, pos.y, pos.z]), rot, cm, cr)
+                        tconf.SetAtomPosition(a, (float(x), float(y), float(z)))
+                    cand, n = mcs_transplant(comp, tmol, cache)
+                    if cand is not None and n > atoms:
+                        pred, atoms = cand, n
+                slot["mcs_atoms"] = atoms
+                if pred is None:
+                    slot["reason"] = "공통 부분구조가 6원자 미만"
+                    continue
 
-        tgt_lig = ligand_atoms(tgt_lines, comp)
-        tpl_lig = ligand_atoms(tpl_lines, comp)
-        common = sorted(set(tgt_lig) & set(tpl_lig))
-        if len(common) < 5:
-            rec["reason"] = "리간드 원자 대응이 5개 미만"
-            results.append(rec); continue
-        _, rot, cm, cr, _ = best
-        moved = np.array([(tpl_lig[a] - cm) @ rot.T + cr for a in common])
-        true = np.array([tgt_lig[a] for a in common])
-        rmsd = float(np.sqrt(((moved - true) ** 2).sum() / len(common)))
-        rec["ligand_rmsd"] = round(rmsd, 3)
-        rec["n_ligand_atoms"] = len(common)
-        rec["success"] = rmsd <= args.rmsd_pass
+            r = symm_rmsd(pred, truth)
+            if r is None:
+                slot["reason"] = "RMSD 계산 실패(원자 대응 불일치)"
+                continue
+            slot["rmsd"] = round(r, 3)
+            slot["success"] = r <= args.rmsd_pass
+
         results.append(rec)
         if i % 5 == 0 or i == len(rows):
-            ok = sum(1 for r in results if r["success"])
-            print(f"    {i}/{len(rows)} — 성공 {ok} · 템플릿 없음 "
-                  f"{sum(1 for r in results if r['reason'] and '없음' in r['reason'])}",
-                  flush=True)
+            print(f"    {i}/{len(rows)} — same 성공 "
+                  f"{sum(1 for r in results if r['same']['success'])} · mcs 성공 "
+                  f"{sum(1 for r in results if r['mcs']['success'])}", flush=True)
 
     n = len(results)
-    ok = sum(1 for r in results if r["success"])
-    scored = [r for r in results if r["ligand_rmsd"] is not None]
     summary = {
         "eval_set": args.eval_set, "cutoff": args.cutoff,
-        "rmsd_pass_angstrom": args.rmsd_pass,
-        "n": n, "n_success": ok,
-        "success_rate": round(ok / n, 4) if n else None,
-        "n_with_template_pose": len(scored),
-        "median_ligand_rmsd": (round(float(np.median([r["ligand_rmsd"] for r in scored])), 3)
-                               if scored else None),
-        "by_band": {},
-        "limits": "원자 대응을 원자 이름으로 잡아 대칭을 보정하지 않는다 — 널의 "
-                  "RMSD 는 보수적인(나쁜 쪽) 값이고, 그만큼 예측에 유리하다. "
-                  "템플릿이 없는 경우는 실패로 센다.",
-        "results": results,
+        "rmsd_pass_angstrom": args.rmsd_pass, "n": n,
+        "nulls": {}, "by_band": {}, "results": results,
+        "limits": "템플릿이 없거나 포즈를 못 만든 경우는 실패로 센다(예측 모델은 "
+                  "언제나 무언가를 내놓기 때문). RMSD 는 RDKit 대칭 보정값이며 "
+                  "정렬 없이 좌표 그대로 비교한다.",
     }
+    for mode in ("same", "mcs"):
+        ok = sum(1 for r in results if r[mode]["success"])
+        got = [r[mode]["rmsd"] for r in results if r[mode]["rmsd"] is not None]
+        summary["nulls"][mode] = {
+            "n_success": ok, "success_rate": round(ok / n, 4) if n else None,
+            "n_with_pose": len(got),
+            "median_rmsd": round(float(np.median(got)), 3) if got else None,
+        }
     for r in results:
         b = r.get("identity_band") or "미상"
-        d = summary["by_band"].setdefault(b, {"n": 0, "success": 0})
+        d = summary["by_band"].setdefault(b, {"n": 0, "same": 0, "mcs": 0})
         d["n"] += 1
-        d["success"] += int(r["success"])
+        d["same"] += int(r["same"]["success"])
+        d["mcs"] += int(r["mcs"]["success"])
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    print(f"[=] 널 베이스라인 성공률 {ok}/{n}"
-          f"{f' ({ok/n:.1%})' if n else ''} · 중앙 RMSD "
-          f"{summary['median_ligand_rmsd']} Å · 구간별 {summary['by_band']}")
+    print(f"[=] 널 A(같은 리간드 복사) {summary['nulls']['same']['n_success']}/{n} · "
+          f"널 B(부분구조 이식) {summary['nulls']['mcs']['n_success']}/{n} · "
+          f"구간별 {summary['by_band']}")
     return 0
 
 
