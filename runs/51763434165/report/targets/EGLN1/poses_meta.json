@@ -1,0 +1,218 @@
+{
+  "gene": "EGLN1",
+  "pdb_id": "2HBT",
+  "resolution": 1.6,
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "UN9",
+    "center": [
+      -40.759,
+      -19.387,
+      3.843
+    ],
+    "size": [
+      20.3,
+      20.0,
+      20.0
+    ],
+    "confidence": "high",
+    "note": "UN9 (19 heavy atoms) 기준"
+  },
+  "reference_ligand": "UN9",
+  "compounds": [
+    {
+      "name": "CHEMBL3671974",
+      "chembl_id": "CHEMBL3671974",
+      "group": "top_hit",
+      "screen_score": -9.913,
+      "pose_scores": [
+        -9.91,
+        -8.95,
+        -8.8
+      ],
+      "n_poses": 1,
+      "smiles": "O=C(NCc1nnn[nH]1)c1ncc2c(cc(-c3ccccc3)c(=O)n2Cc2ccccc2)c1O"
+    },
+    {
+      "name": "CHEMBL4106799",
+      "chembl_id": "CHEMBL4106799",
+      "group": "top_hit",
+      "screen_score": -9.848,
+      "pose_scores": [
+        -9.8,
+        -9.49,
+        -8.86
+      ],
+      "n_poses": 1,
+      "smiles": "N#Cc1nc(C(=O)NCC2(C(=O)O)CCC2)c(O)c2ccc(S(=O)(=O)C3CCCCC3)cc12"
+    },
+    {
+      "name": "CHEMBL3671924",
+      "chembl_id": "CHEMBL3671924",
+      "group": "top_hit",
+      "screen_score": -9.676,
+      "pose_scores": [
+        -9.66,
+        -8.95,
+        -8.62
+      ],
+      "n_poses": 1,
+      "smiles": "N#Cc1nc(C(=O)NCC2(C(=O)O)CCC2)c(O)c2ccn(Cc3ccccc3)c(=O)c12"
+    },
+    {
+      "name": "CHEMBL4561626",
+      "chembl_id": "CHEMBL4561626",
+      "group": "top_hit",
+      "screen_score": -9.631,
+      "pose_scores": [
+        -9.27,
+        -8.6,
+        -7.35
+      ],
+      "n_poses": 1,
+      "smiles": "O=C1N(c2ccc(-c3ccccc3)cc2)C(=O)C2(CCNCC2)N1c1ncccn1"
+    },
+    {
+      "name": "CHEMBL4114889",
+      "chembl_id": "CHEMBL4114889",
+      "group": "top_hit",
+      "screen_score": -9.596,
+      "pose_scores": [
+        -9.65,
+        -8.88,
+        -8.29
+      ],
+      "n_poses": 1,
+      "smiles": "N#Cc1nc(C(=O)NCC2(C(=O)O)CCC2)c(O)c2ccc(Sc3ccccc3)cc12"
+    },
+    {
+      "name": "CHEMBL4108440",
+      "chembl_id": "CHEMBL4108440",
+      "group": "top_hit",
+      "screen_score": -9.596,
+      "pose_scores": [
+        -9.61,
+        -9.26,
+        -9.2
+      ],
+      "n_poses": 1,
+      "smiles": "N#Cc1nc(C(=O)NCC2(C(=O)O)CCC2)c(O)c2ccc(Oc3c(F)cccc3F)cc12"
+    },
+    {
+      "name": "CHEMBL5969550",
+      "chembl_id": "CHEMBL5969550",
+      "group": "top_hit",
+      "screen_score": -9.573,
+      "pose_scores": [
+        -9.53,
+        -9.48,
+        -9.24
+      ],
+      "n_poses": 1,
+      "smiles": "O=C(NCC1N=NN=N1)c1ncc2c(cc(-c3ccccc3)c(=O)n2Cc2ccccc2)c1O"
+    },
+    {
+      "name": "CHEMBL2443122",
+      "chembl_id": "CHEMBL2443122",
+      "group": "top_hit",
+      "screen_score": -9.52,
+      "pose_scores": [
+        -9.14,
+        -8.51
+      ],
+      "n_poses": 1,
+      "smiles": "Cc1cccnc1CN1CCC2(CC1)CCN(c1ccc(C3CCCCC3)cc1)C2=O"
+    },
+    {
+      "name": "CHEMBL3930984",
+      "chembl_id": "CHEMBL3930984",
+      "group": "top_hit",
+      "screen_score": -9.485,
+      "pose_scores": [
+        -9.48,
+        -9.39,
+        -8.96
+      ],
+      "n_poses": 1,
+      "smiles": "CC(C)(CNC(=O)c1nc(C#N)c2cc(Oc3cccc4ccccc34)ccc2c1O)C(=O)O"
+    },
+    {
+      "name": "CHEMBL2443127",
+      "chembl_id": "CHEMBL2443127",
+      "group": "top_hit",
+      "screen_score": -9.454,
+      "pose_scores": [
+        -9.44,
+        -8.99,
+        -7.44
+      ],
+      "n_poses": 1,
+      "smiles": "Cc1cccnc1CN1CCC2(CC1)CCN(c1ccc(-c3ccccc3)cn1)C2=O"
+    },
+    {
+      "name": "CHEMBL2042269",
+      "chembl_id": "CHEMBL2042269",
+      "group": "top_hit",
+      "screen_score": -9.415,
+      "pose_scores": [
+        -9.07,
+        -8.85,
+        -8.47
+      ],
+      "n_poses": 1,
+      "smiles": "O=C1N(c2cnc3ccccc3c2)c2ccccc2C12CCN(Cc1ncon1)CC2"
+    },
+    {
+      "name": "CHEMBL2042268",
+      "chembl_id": "CHEMBL2042268",
+      "group": "top_hit",
+      "screen_score": -9.38,
+      "pose_scores": [
+        -9.13,
+        -8.24,
+        -8.01
+      ],
+      "n_poses": 1,
+      "smiles": "Cn1cnnc1CN1CCC2(CC1)C(=O)N(c1cnc3ccccc3c1)c1ccccc12"
+    },
+    {
+      "name": "CHEMBL3676843",
+      "chembl_id": "CHEMBL3676843",
+      "group": "top_hit",
+      "screen_score": -9.307,
+      "pose_scores": [
+        -9.36,
+        -9.34,
+        -8.79
+      ],
+      "n_poses": 1,
+      "smiles": "O=C(O)CCNC(=O)c1ncc2c(cc(-c3ccc4nonc4c3)c(=O)n2Cc2ccccc2)c1O"
+    },
+    {
+      "name": "CHEMBL3949848",
+      "chembl_id": "CHEMBL3949848",
+      "group": "top_hit",
+      "screen_score": -9.296,
+      "pose_scores": [
+        -9.3,
+        -9.05,
+        -8.95
+      ],
+      "n_poses": 1,
+      "smiles": "Cc1ccccc1[C@H](CC(=O)O)NC(=O)c1nc(C#N)c2cc(Oc3ccccc3)ccc2c1O"
+    },
+    {
+      "name": "CHEMBL6102963",
+      "chembl_id": "CHEMBL6102963",
+      "group": "top_hit",
+      "screen_score": -9.286,
+      "pose_scores": [
+        -9.08,
+        -8.85,
+        -8.7
+      ],
+      "n_poses": 1,
+      "smiles": "O=C(O)CNC(=O)c1ncc(-c2cc(-c3cccc4ccccc34)no2)cc1O"
+    }
+  ]
+}
