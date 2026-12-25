@@ -1,0 +1,56 @@
+{
+  "gene": "HCRTR1",
+  "uniprot": "O43613",
+  "declared_pocket_mode": "cavity",
+  "benchmark_smiles_found": [
+    "suvorexant",
+    "lemborexant",
+    "daridorexant"
+  ],
+  "source": "RCSB",
+  "pdb_id": "6TP6",
+  "resolution": 2.34,
+  "ligand_match": {
+    "similarity": 0.2796,
+    "ligand_smiles": "C[C@@H]1CC[C@@H](COc2ccc(F)cn2)CN1C(=O)c3cc(C)ccc3c4ncccn4",
+    "matched_benchmark": 0
+  },
+  "structure_selection": "forced",
+  "receptor": {
+    "chain": "A",
+    "n_atoms": 2448,
+    "cofactors": [
+      "CL"
+    ],
+    "cocrystal_ligand": {
+      "resname": "NT5",
+      "n_heavy": 31,
+      "center": [
+        26.742,
+        -1.044,
+        96.625
+      ]
+    }
+  },
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "NT5",
+    "center": [
+      26.742,
+      -1.044,
+      96.625
+    ],
+    "size": [
+      20.0,
+      22.9,
+      20.0
+    ],
+    "confidence": "high",
+    "note": "NT5 (31 heavy atoms) 기준"
+  },
+  "benchmark_ligands": [
+    "suvorexant",
+    "lemborexant",
+    "daridorexant"
+  ]
+}
