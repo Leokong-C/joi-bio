@@ -46,9 +46,8 @@ CUTOFFS = {
 }
 
 
-def search_entries(cutoff: str, until: str, max_res: float, rows: int) -> dict:
-    """컷오프 이후 공개된 단백질 X선 복합체 entry 를 센다."""
-    nodes = [
+def _nodes(cutoff: str, until: str, max_res: float) -> list[dict]:
+    return [
         {"type": "terminal", "service": "text", "parameters": {
             "attribute": "rcsb_accession_info.initial_release_date",
             "operator": "range",
@@ -67,6 +66,12 @@ def search_entries(cutoff: str, until: str, max_res: float, rows: int) -> dict:
             "attribute": "rcsb_entry_info.polymer_composition",
             "operator": "exact_match", "value": "protein"}},
     ]
+
+
+def search_entries(cutoff: str, until: str, max_res: float, rows: int,
+                   nodes: list[dict] | None = None) -> dict:
+    """컷오프 이후 공개된 단백질 X선 복합체 entry 를 센다."""
+    nodes = nodes if nodes is not None else _nodes(cutoff, until, max_res)
     payload = {
         "query": {"type": "group", "logical_operator": "and", "nodes": nodes},
         "return_type": "entry",
@@ -149,11 +154,28 @@ def main() -> int:
     ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
     ap.add_argument("--seed", type=int, default=1023)
     ap.add_argument("--out-dir", default="exp/TIMESPLIT")
+    ap.add_argument("--diagnose", action="store_true",
+                    help="조건을 하나씩 더해 가며 건수만 센다(0 의 원인 찾기)")
     args = ap.parse_args()
 
     cutoff = CUTOFFS[args.model]
     random.seed(args.seed)
     print(f"[*] {args.model} 컷오프 {cutoff} · ~{args.until} · 해상도 ≤ {args.max_res} Å")
+
+    if args.diagnose:
+        # 조건을 하나씩 더해 가며 어느 절이 0 을 만드는지 본다.
+        # 0 이 나온 뒤 "RCSB 에 그런 구조가 없다"로 읽으면 안 된다 — 속성
+        # 이름이나 값 표기가 틀려도 조용히 0 이 된다(204).
+        nodes = _nodes(cutoff, args.until, args.max_res)
+        labels = ["공개일 ≥ 컷오프", "+X선", "+해상도", "+비고분자 ≥1", "+단백질만"]
+        for i, label in enumerate(labels, 1):
+            try:
+                n = int(search_entries(cutoff, args.until, args.max_res, 1,
+                                       nodes=nodes[:i]).get("total_count", 0))
+            except SystemExit as e:
+                n = f"실패({e})"
+            print(f"    [진단] {label}: {n}")
+        return 0
 
     hits = search_entries(cutoff, args.until, args.max_res, args.rows)
     total = int(hits.get("total_count", 0))

@@ -27,6 +27,10 @@ on:
         description: "timesplit 전용 — 필터를 실제로 적용할 표본 크기(0=전수)"
         required: false
         default: "150"
+      diagnose:
+        description: "timesplit 전용 — 조건별 건수만 센다 (true/false)"
+        required: false
+        default: "false"
       gene:
         description: "config/targets.yaml 의 gene"
         required: true
@@ -70,6 +74,7 @@ jobs:
           python -u scripts/build_timesplit_set.py \
             --model "${{ inputs.model }}" \
             --sample "${{ inputs.sample }}" \
+            ${{ inputs.diagnose == 'true' && '--diagnose' || '' }} \
             --out-dir out 2>&1 | tee logs/timesplit.log
 
       - name: 결과를 ci-results 로
