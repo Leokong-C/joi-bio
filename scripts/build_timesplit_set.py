@@ -116,8 +116,11 @@ def earlier_homolog_identity(seq: str, cutoff: str,
                 "attribute": "rcsb_accession_info.initial_release_date",
                 "operator": "less", "value": cutoff}},
         ]},
-        "return_type": "entry",
-        "request_options": {"paginate": {"start": 0, "rows": 1},
+        # 동일성 값(match_context)은 return_type 이 polymer_entity 일 때만
+        # 실린다 — entry 로 물으면 verbose 를 줘도 services 에 점수만 온다
+        # (실행 51799552167 의 응답 예시).
+        "return_type": "polymer_entity",
+        "request_options": {"paginate": {"start": 0, "rows": 5},
                             "results_content_type": ["experimental"],
                             # verbose 가 없으면 result_set 에 services·nodes 가
                             # 실리지 않아 동일성을 읽을 수 없다 — 실행
