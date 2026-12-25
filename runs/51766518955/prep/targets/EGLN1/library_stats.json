@@ -1,0 +1,21 @@
+{
+  "frozen_from": "exp/EGLN1/library_eval_chembl.jsonl",
+  "frozen_label": "library_eval_chembl.jsonl",
+  "sha256": "4b99499de5fe8977ada8af9efbf600668e71233bc5380ed9dc128f466a2af502",
+  "n_total": 364,
+  "n_eval_set": 364,
+  "n_known_active": 52,
+  "n_decoy": 312,
+  "n_screen": 0,
+  "active_fraction": 0.1429,
+  "max_reachable_ef1": 7.0,
+  "max_reachable_ef1_scope": "도킹 전 전수 기준. 실제 천장은 도킹 결과로 계산한 validation.json 이 권위를 갖는다",
+  "decoy_mode": "pubchem_smarts_property_matched",
+  "rotb_max": 9,
+  "rotb_median": 5,
+  "normalize_notes": {
+    "rotb_recomputed": 0,
+    "stale_stripped": 0,
+    "unparseable": 0
+  }
+}
