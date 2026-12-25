@@ -212,7 +212,7 @@ def ligand_atoms(lines: list[str], comp_id: str) -> dict[str, np.ndarray]:
     for ln in lines:
         if ln.startswith("ENDMDL"):
             break
-        if not ln.startswith("HETATM") or ln[17:20].strip().upper() != comp_id.upper():
+        if not ln.startswith("HETATM") or not _comp_match(ln[17:20].strip(), comp_id):
             continue
         if ln[16] not in (" ", "A"):
             continue
@@ -229,20 +229,46 @@ def ligand_atoms(lines: list[str], comp_id: str) -> dict[str, np.ndarray]:
     return picked
 
 
-def ligand_block(lines: list[str], comp_id: str) -> str | None:
-    """리간드 한 인스턴스의 PDB 블록(원자 줄만)."""
+def _comp_match(res: str, comp_id: str) -> bool:
+    """성분 ID 비교. CIF 유래 줄은 PDB 칸 폭 때문에 3글자로 잘려 있다
+    (A1IMH 같은 5글자 ID 가 2026년 entry 에 흔하다)."""
+    res, comp_id = res.upper(), comp_id.upper()
+    return res == comp_id or (len(comp_id) > 3 and res == comp_id[:3])
+
+
+def ligand_instances(lines: list[str], comp_id: str) -> list[tuple[tuple, dict[str, np.ndarray]]]:
+    """이 성분의 모든 인스턴스. 사본이 여럿인 구조에서 어느 것을 쓸지는
+    중첩에 쓴 사슬과의 접촉으로 정한다 — 정답과 가까운 것을 고르면 베끼는 것이다."""
+    by_key: dict[tuple, dict[str, np.ndarray]] = {}
+    for ln in lines:
+        if ln.startswith("ENDMDL"):
+            break
+        if not ln.startswith("HETATM") or not _comp_match(ln[17:20].strip(), comp_id):
+            continue
+        if ln[16] not in (" ", "A"):
+            continue
+        try:
+            xyz = np.array([float(ln[30:38]), float(ln[38:46]), float(ln[46:54])])
+        except ValueError:
+            continue
+        by_key.setdefault((ln[21], ln[22:27]), {})[ln[12:16].strip()] = xyz
+    return [(k, d) for k, d in by_key.items() if len(d) >= 5]
+
+
+def ligand_block(lines: list[str], comp_id: str, pick: tuple | None = None) -> str | None:
+    """리간드 한 인스턴스의 PDB 블록(원자 줄만). pick 으로 인스턴스를 지정한다."""
     out, key = [], None
     for ln in lines:
         if ln.startswith("ENDMDL"):
             break
-        if not ln.startswith("HETATM") or ln[17:20].strip().upper() != comp_id.upper():
+        if not ln.startswith("HETATM") or not _comp_match(ln[17:20].strip(), comp_id):
             continue
         if ln[16] not in (" ", "A"):
             continue
         here = (ln[21], ln[22:27])
-        if key is None:
+        if key is None and (pick is None or here == pick):
             key = here
-        if here == key:
+        if key is not None and here == key:
             out.append(ln)
     return "\n".join(out) + "\nEND\n" if out else None
 
@@ -309,7 +335,7 @@ def superpose(tgt_lines, tpl_lines, min_pairs: int):
     for ca in tgt_ch.values():
         if len(ca) < min_pairs:
             continue
-        for cb in tpl_ch.values():
+        for tpl_cid, cb in tpl_ch.items():
             if len(cb) < min_pairs:
                 continue
             pa, pb = aligned_ca(cb, ca)  # 템플릿 → 대상
@@ -320,7 +346,9 @@ def superpose(tgt_lines, tpl_lines, min_pairs: int):
                 continue
             rot, cm, cr, r, used = fit
             if best is None or r < best[0]:
-                best = (r, rot, cm, cr, used)
+                best = (r, rot, cm, cr, used, tpl_cid,
+                        np.array([x for _, _, x in cb]),
+                        np.array([x for _, _, x in ca]))
     return best
 
 
@@ -349,6 +377,22 @@ def kabsch_trimmed(mob: np.ndarray, ref: np.ndarray, cycles: int = 5,
 
 def _apply(xyz: np.ndarray, rot, cm, cr) -> np.ndarray:
     return (xyz - cm) @ rot.T + cr
+
+
+def pick_instance(insts, chain_ca: np.ndarray) -> tuple | None:
+    """중첩에 쓴 사슬에 가장 가까이 붙은 리간드 인스턴스를 고른다.
+
+    사본이 여럿인 구조에서 아무거나 집으면 40~70 Å 떨어진 사본을 옮겨 놓게
+    된다(실행 51802004008). 정답이 아니라 **템플릿 쪽 사슬과의 접촉**으로
+    고르므로 예측 시점에 할 수 있는 선택이다.
+    """
+    best = None
+    for key, atoms in insts:
+        xyz = np.array(list(atoms.values()))
+        d = np.linalg.norm(xyz[:, None, :] - chain_ca[None, :, :], axis=2).min()
+        if best is None or d < best[0]:
+            best = (d, key, atoms)
+    return best
 
 
 def ligand_mol(block: str, comp_id: str, cache: Path):
@@ -493,13 +537,26 @@ def main() -> int:
                 slot["reason"] = f"Cα 짝이 {args.min_pairs} 미만 — 중첩 불가"
                 continue
             slot["ca_rmsd"], slot["ca_pairs"] = round(best[0], 3), best[4]
+            slot["template_chain"] = best[5]
             if best[0] > args.max_ca_rmsd:
                 slot["reason"] = "단백질 중첩이 나쁨"
                 continue
-            _, rot, cm, cr, _ = best
+            _, rot, cm, cr, _, _, tpl_chain_ca, tgt_chain_ca = best
+
+            # 정답 리간드도 '중첩에 쓴 대상 사슬'에 붙은 인스턴스로 맞춘다.
+            tgt_pick = pick_instance(ligand_instances(tgt_lines, comp), tgt_chain_ca)
+            if tgt_pick is not None:
+                tb_t = ligand_block(tgt_lines, comp, pick=tgt_pick[1])
+                m = ligand_mol(tb_t, comp, cache) if tb_t else None
+                truth_here = m if m is not None else truth
+                truth_named_here = tgt_pick[2]
+            else:
+                truth_here, truth_named_here = truth, truth_named
 
             if mode == "same":
-                tb = ligand_block(tpl_lines, comp)
+                tpick = pick_instance(ligand_instances(tpl_lines, comp), tpl_chain_ca)
+                tb = (ligand_block(tpl_lines, comp, pick=tpick[1])
+                      if tpick is not None else None)
                 pred = ligand_mol(tb, comp, cache) if tb else None
                 if pred is None:
                     slot["reason"] = "템플릿 리간드를 못 읽음"
@@ -513,7 +570,10 @@ def main() -> int:
                 # 템플릿의 리간드 중 가장 큰 것을 발판으로 삼는다.
                 pred, atoms = None, 0
                 for tcomp in nonpolymer_comp_ids(tpl_lines)[:3]:
-                    tb = ligand_block(tpl_lines, tcomp)
+                    tpick = pick_instance(ligand_instances(tpl_lines, tcomp),
+                                          tpl_chain_ca)
+                    tb = (ligand_block(tpl_lines, tcomp, pick=tpick[1])
+                          if tpick is not None else None)
                     tmol = ligand_mol(tb, tcomp, cache) if tb else None
                     if tmol is None:
                         continue
@@ -530,15 +590,16 @@ def main() -> int:
                     slot["reason"] = "공통 부분구조가 6원자 미만"
                     continue
 
-            r = symm_rmsd(pred, truth) if truth is not None else None
+            r = symm_rmsd(pred, truth_here) if truth_here is not None else None
             if r is None and mode == "same":
                 # 폴백: 같은 comp_id 면 PDB 원자 이름이 같다. 대칭은 보정되지
                 # 않으므로 널에 불리한(=예측에 유리한) 값이다.
-                tb_named = ligand_atoms(tpl_lines, comp)
-                common = sorted(set(tb_named) & set(truth_named))
+                tb_named = (tpick[2] if (mode == "same" and tpick is not None)
+                            else ligand_atoms(tpl_lines, comp))
+                common = sorted(set(tb_named) & set(truth_named_here))
                 if len(common) >= 5:
                     moved = np.array([_apply(tb_named[a], rot, cm, cr) for a in common])
-                    true_xyz = np.array([truth_named[a] for a in common])
+                    true_xyz = np.array([truth_named_here[a] for a in common])
                     r = float(np.sqrt(((moved - true_xyz) ** 2).sum() / len(common)))
                     slot["rmsd_method"] = "원자 이름 대응(대칭 미보정)"
             if r is None:
