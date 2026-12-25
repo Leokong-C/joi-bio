@@ -1,0 +1,53 @@
+{
+  "gene": "CFD",
+  "uniprot": "P00746",
+  "declared_pocket_mode": "cavity",
+  "benchmark_smiles_found": [
+    "danicopan",
+    "vemircopan"
+  ],
+  "source": "RCSB",
+  "pdb_id": "5NB7",
+  "resolution": 1.33,
+  "ligand_match": {
+    "similarity": 0.4505,
+    "ligand_smiles": "NC(=O)c1nn(CC(=O)N2[C@@H]3C[C@@H]3C[C@H]2C(=O)Nc4cccc(Br)n4)c5ccccc15",
+    "matched_benchmark": 0
+  },
+  "structure_selection": "similarity",
+  "receptor": {
+    "chain": "A",
+    "n_atoms": 1701,
+    "cofactors": [],
+    "cocrystal_ligand": {
+      "resname": "8NQ",
+      "n_heavy": 31,
+      "center": [
+        7.198,
+        8.535,
+        3.526
+      ]
+    }
+  },
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "8NQ",
+    "center": [
+      7.198,
+      8.535,
+      3.526
+    ],
+    "size": [
+      20.0,
+      20.0,
+      22.5
+    ],
+    "confidence": "high",
+    "note": "8NQ (31 heavy atoms) 기준"
+  },
+  "benchmark_ligands": [
+    "danicopan",
+    "vemircopan"
+  ],
+  "declared_risk": "자가억제 형태라 포켓이 비정형이다. 도킹 선례가 적다."
+}

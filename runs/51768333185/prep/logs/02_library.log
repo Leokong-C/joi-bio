@@ -1,0 +1,9 @@
+===== CFD =====
+[*] exp/CFD/library_eval_chembl.jsonl 에서 245행
+    묵은 도킹 필드 제거 0행
+    rotb 재계산 0행
+[+] /home/runner/work/joi-bio/joi-bio/targets/CFD/library.jsonl
+    총 245 (활성 35, decoy 210, screen 0)
+    활성비율 0.1429  EF1 천장 7.0
+    rotb 최대 10 중위 6
+    sha256 075b2d1d667ad6af22327b5afb23b648ca0e4ad29c72f2871c8aced6fad632a8

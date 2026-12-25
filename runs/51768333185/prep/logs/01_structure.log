@@ -1,0 +1,11 @@
+===== CFD =====
+[*] CFD (P00746) 구조 준비
+    벤치마크 SMILES 2개 확보 → 구조 선택 기준으로 사용
+    RCSB 검색 25건 (쿼리 형태 1)
+      5NAT: 8RT (32 heavy) res=1.17 유사도=0.202
+      5NAW: 8RZ (35 heavy) res=1.25 유사도=0.184
+      5MT0: QJS (25 heavy) res=1.29 유사도=0.180
+      5NB7: 8NQ (31 heavy) res=1.33 유사도=0.451
+    source=RCSB pdb=5NB7 res=1.33 chain=A atoms=1701
+    pocket=cocrystal_ligand (high) center=[7.198, 8.535, 3.526] size=[20.0, 20.0, 22.5]
+    8NQ (31 heavy atoms) 기준
