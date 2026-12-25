@@ -691,3 +691,69 @@ C5 통과 중 **신장 연관이 분명하고 포켓이 도킹 가능한** 셋�
 
 선택은 CEO 몫이다. 고르면 그 타깃으로 평가셋을 확정해 `exp/<gene>/` 에 넣고,
 양팔 도킹과 게이트까지 오렉신1 과 같은 절차로 돌린다.
+
+### 후보 3종 평가셋 확정 (2026-12-25, CEO 결정 "셋 다 만들어 두기")
+
+CEO 가 타깃을 지금 하나로 좁히지 않고 **셋 다 평가셋만 만들어 두기**를 택했다.
+도킹은 나중에 정한다. 빌더를 하나 새로 썼다 — `scripts/build_library_chembl.py`
+는 **한 ChEMBL 타깃에서 활성과 decoy 를 둘 다** 뽑는다(오렉신1 때의
+`build_library_verified.py` 는 활성이 BindingDB, decoy 가 ChEMBL 로 갈라져
+있었다). 규칙 셋은 그대로 옮겼다: 실측 비활성만 쓰고, 활성 1종마다 큰 decoy 와
+작은 decoy 를 반씩 뽑고, 실측 비활성에는 유사도 상한을 걸지 않는다.
+
+| | EGLN1 | REN | CFD |
+| --- | ---: | ---: | ---: |
+| 활성 레코드 (Ki·IC50·Kd) | 3,003 | 4,905 | 6,186 |
+| 활성 후보 ≤100 nM | 882 | 813 | 644 |
+| 실측 약한 화합물 ≥1 µM | 816 | 371 | 2,082 |
+| 다양성 필터(0.45) 후 활성 | 58 | 73 | 36 |
+| 짝 못 채운 활성 | 6 | **43** | 1 |
+| **평가셋 / 활성** | **364 / 52** | **210 / 30** | **245 / 35** |
+| 분자량 단독 AUC | 0.5033 | 0.5017 | 0.5027 |
+| 회전결합 단독 AUC | 0.5170 | 0.5504 | 0.5585 |
+
+유병률은 셋 다 14.286% 로 오렉신1 평가셋과 같다 — EF 천장이 7.0 으로 같아
+숫자를 나란히 읽을 수 있다.
+
+**누수 감사 (`scripts/leakage_audit.py`, 세 건 모두 exit 0):**
+
+| | EGLN1 | REN | CFD | (참고) HCRTR1 |
+| --- | ---: | ---: | ---: | ---: |
+| 기억 베이스라인 AUC | 0.3726 | 0.5924 | 0.2488 | 0.5103 |
+| 골격 제외판 AUC | 0.4635 | 0.5950 | 0.2811 | 0.5095 |
+| nEF1% / BEDROC | 0.0 / 0.0002 | 0.0 / 0.0081 | 0.0 / 0.0 | 0.0 / 0.0060 |
+| 활성 최근접 유사도 중위 | 0.4146 | 0.3939 | 0.4302 | 0.400 |
+| 중복 · 라벨 엇갈림 | 0 · 0 | 0 · 0 | 0 · 0 | 0 · 0 |
+
+셋 다 문턱(nEF1 0.40 / AUC 0.70 / BEDROC 0.30)을 하나도 넘지 못한다. 활성·decoy
+유사쌍이 23·13·44 쌍 있지만 **비활성이 실측이라 위반이 아니다** — 센 것과 닮았는데
+약한 화합물(활성 절벽)이 가장 값어치 있는 decoy 다.
+
+**파일**
+
+| 타깃 | 평가셋 | sha256 앞 16 |
+| --- | --- | --- |
+| EGLN1 | `exp/EGLN1/library_eval_chembl.jsonl` | `eb5254ac0ae29b4b` |
+| REN | `exp/REN/library_eval_chembl.jsonl` | `9507b021f8504659` |
+| CFD | `exp/CFD/library_eval_chembl.jsonl` | `ddd4badc0584b5b3` |
+
+각 폴더에 `library_stats_chembl.json`(빌드 파라미터)과
+`leakage_eval_chembl.json`(감사 결과)을 함께 뒀다.
+
+**알려진 한계 — REN.** 다양성 필터를 통과한 활성 73종 중 43종이 짝을 못 채웠다.
+약한 화합물 풀이 371종뿐이라 분자량 ±25 Da·회전결합 ±1 조건에서 decoy 6종을
+못 모은다. 활성을 늘리려면 `--k 4 --mw-tol 30` 으로 다시 뽑으면 되지만 유병률이
+20% 로 올라가 EF 천장이 달라진다. 세 셋을 나란히 읽으려고 지금은 k=6 로 맞췄다.
+
+**다시 만들려면** (ChEMBL 직접 조회는 Actions 에서만 된다 — 컨테이너는 프록시가
+막는다):
+
+```
+python scripts/build_library_chembl.py --gene CFD --target CHEMBL2176771 \
+    --out-dir exp/CFD
+python scripts/leakage_audit.py --library exp/CFD/library_eval_chembl.jsonl \
+    --out exp/CFD/leakage_eval_chembl.json
+```
+
+도킹은 아직 돌리지 않았다. 타깃을 고르면 `pipeline.yml` 에
+`library_path=exp/<gene>/library_eval_chembl.jsonl` 로 양팔을 돌린다.

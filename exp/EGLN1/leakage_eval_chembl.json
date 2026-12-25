@@ -1,0 +1,55 @@
+{
+  "library": "exp/EGLN1/library_eval_chembl.jsonl",
+  "label": "EGLN1 eval (ChEMBL 양쪽)",
+  "n": 364,
+  "n_active": 52,
+  "max_similarity_baseline": {
+    "ef1": 0.0,
+    "ef5": 0.0,
+    "auc": 0.3726,
+    "bedroc": 0.0002,
+    "nef1": 0.0,
+    "gate_thresholds": {
+      "nef1": 0.4,
+      "auc": 0.7,
+      "bedroc": 0.3
+    },
+    "gate_passed": [],
+    "would_pass_gate": false
+  },
+  "max_similarity_scaffold_split": {
+    "ef1": 0.0,
+    "auc": 0.4635,
+    "bedroc": 0.0013,
+    "n_active_scaffolds": 51,
+    "nef1": 0.0,
+    "gate_passed": [],
+    "would_pass_gate": false
+  },
+  "duplicates": {
+    "n_unique": 364,
+    "n_duplicate_structures": 0,
+    "n_rows_involved": 0,
+    "n_cross_label": 0,
+    "cross_label_examples": []
+  },
+  "analog_leakage": {
+    "threshold": 0.6,
+    "n_active_decoy_pairs_over_threshold": 23,
+    "decoy_cap": 0.35,
+    "n_pairs_over_decoy_cap": 502,
+    "cap_applies": null,
+    "max_active_decoy_tanimoto": 0.9592,
+    "max_pair": [
+      "CHEMBL3115315",
+      "CHEMBL3310406"
+    ]
+  },
+  "active_self_similarity": {
+    "n_actives": 52,
+    "median_nearest_neighbour": 0.4146,
+    "mean_nearest_neighbour": 0.3976,
+    "frac_with_analog_over_0.6": 0.0,
+    "frac_with_analog_over_0.8": 0.0
+  }
+}
