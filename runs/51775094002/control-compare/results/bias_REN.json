@@ -1,0 +1,277 @@
+{
+  "gene": "REN",
+  "treatment": {
+    "n": 198,
+    "n_active": 28,
+    "auc": 0.5101,
+    "ef1": 3.536,
+    "ef5": 2.121,
+    "bedroc": 0.2606,
+    "best_score": -11.086,
+    "median_active": -9.242,
+    "median_decoy": -9.195,
+    "benchmarks": {},
+    "top20": [
+      {
+        "id": "CHEMBL1957676",
+        "label": "known_active",
+        "score": -11.086
+      },
+      {
+        "id": "CHEMBL1270071",
+        "label": "decoy",
+        "score": -10.849
+      },
+      {
+        "id": "CHEMBL291591",
+        "label": "known_active",
+        "score": -10.813
+      },
+      {
+        "id": "CHEMBL567430",
+        "label": "decoy",
+        "score": -10.77
+      },
+      {
+        "id": "CHEMBL3321924",
+        "label": "decoy",
+        "score": -10.762
+      },
+      {
+        "id": "CHEMBL576258",
+        "label": "decoy",
+        "score": -10.631
+      },
+      {
+        "id": "CHEMBL377625",
+        "label": "decoy",
+        "score": -10.529
+      },
+      {
+        "id": "CHEMBL298804",
+        "label": "decoy",
+        "score": -10.523
+      },
+      {
+        "id": "CHEMBL3401345",
+        "label": "known_active",
+        "score": -10.501
+      },
+      {
+        "id": "CHEMBL5190700",
+        "label": "decoy",
+        "score": -10.385
+      },
+      {
+        "id": "CHEMBL286733",
+        "label": "decoy",
+        "score": -10.347
+      },
+      {
+        "id": "CHEMBL5198665",
+        "label": "decoy",
+        "score": -10.226
+      },
+      {
+        "id": "CHEMBL3321923",
+        "label": "decoy",
+        "score": -10.216
+      },
+      {
+        "id": "CHEMBL221454",
+        "label": "decoy",
+        "score": -10.204
+      },
+      {
+        "id": "CHEMBL1824628",
+        "label": "decoy",
+        "score": -10.194
+      },
+      {
+        "id": "CHEMBL3143665",
+        "label": "decoy",
+        "score": -10.169
+      },
+      {
+        "id": "CHEMBL5999066",
+        "label": "decoy",
+        "score": -10.162
+      },
+      {
+        "id": "CHEMBL103365",
+        "label": "decoy",
+        "score": -10.155
+      },
+      {
+        "id": "CHEMBL431689",
+        "label": "decoy",
+        "score": -10.154
+      },
+      {
+        "id": "CHEMBL3143510",
+        "label": "decoy",
+        "score": -10.154
+      }
+    ]
+  },
+  "control": {
+    "n": 198,
+    "n_active": 28,
+    "auc": 0.5508,
+    "ef1": 3.536,
+    "ef5": 1.414,
+    "bedroc": 0.2465,
+    "best_score": -11.419,
+    "median_active": -8.92,
+    "median_decoy": -8.808,
+    "benchmarks": {},
+    "top20": [
+      {
+        "id": "CHEMBL1934295",
+        "label": "decoy",
+        "score": -11.419
+      },
+      {
+        "id": "CHEMBL1957676",
+        "label": "known_active",
+        "score": -11.347
+      },
+      {
+        "id": "CHEMBL567430",
+        "label": "decoy",
+        "score": -11.252
+      },
+      {
+        "id": "CHEMBL576258",
+        "label": "decoy",
+        "score": -11.2
+      },
+      {
+        "id": "CHEMBL5190700",
+        "label": "decoy",
+        "score": -11.182
+      },
+      {
+        "id": "CHEMBL3321924",
+        "label": "decoy",
+        "score": -11.075
+      },
+      {
+        "id": "CHEMBL1957797",
+        "label": "known_active",
+        "score": -11.043
+      },
+      {
+        "id": "CHEMBL286733",
+        "label": "decoy",
+        "score": -11.002
+      },
+      {
+        "id": "CHEMBL3318930",
+        "label": "decoy",
+        "score": -10.7
+      },
+      {
+        "id": "CHEMBL2114143",
+        "label": "decoy",
+        "score": -10.546
+      },
+      {
+        "id": "CHEMBL31881",
+        "label": "known_active",
+        "score": -10.517
+      },
+      {
+        "id": "CHEMBL3321923",
+        "label": "decoy",
+        "score": -10.47
+      },
+      {
+        "id": "CHEMBL76896",
+        "label": "decoy",
+        "score": -10.464
+      },
+      {
+        "id": "CHEMBL495087",
+        "label": "decoy",
+        "score": -10.384
+      },
+      {
+        "id": "CHEMBL1270071",
+        "label": "decoy",
+        "score": -10.339
+      },
+      {
+        "id": "CHEMBL430539",
+        "label": "known_active",
+        "score": -10.276
+      },
+      {
+        "id": "CHEMBL1271142",
+        "label": "decoy",
+        "score": -10.268
+      },
+      {
+        "id": "CHEMBL3401350",
+        "label": "known_active",
+        "score": -10.226
+      },
+      {
+        "id": "CHEMBL1270834",
+        "label": "decoy",
+        "score": -10.153
+      },
+      {
+        "id": "CHEMBL222209",
+        "label": "decoy",
+        "score": -10.128
+      }
+    ]
+  },
+  "auc_delta": -0.0407,
+  "ef1_ratio": 1.0,
+  "bedroc_ratio": 1.057,
+  "top_agreement": {
+    "top1_same": false,
+    "top1_treatment": {
+      "id": "CHEMBL1957676",
+      "label": "known_active",
+      "score": -11.086
+    },
+    "top1_control": {
+      "id": "CHEMBL1934295",
+      "label": "decoy",
+      "score": -11.419
+    },
+    "top20_overlap": 8,
+    "top20_jaccard": 0.25,
+    "note": "상위권이 겹칠수록 순위가 수용체가 아니라 리간드 성질에서 온다"
+  },
+  "score_rank_correlation": 0.6776,
+  "n_common_compounds": 198,
+  "benchmark_ratio_median": null,
+  "early_recognition_ratios": {
+    "ef1": 1.0,
+    "bedroc": 1.057,
+    "benchmark_percentile": null
+  },
+  "verdict": "BIAS_LOW",
+  "verdict_reason": "조기 인식 지표 차이가 최대 1.1배에 그친다. 구조 선택이 순위를 거의 바꾸지 않았다.",
+  "benchmark_comparison": [],
+  "structures": {
+    "treatment": {
+      "pdb_id": "1HRN",
+      "resolution": 1.8,
+      "similarity": 0.5233,
+      "selection": "similarity",
+      "ligand": "03D"
+    },
+    "control": {
+      "pdb_id": "2FS4",
+      "resolution": 2.2,
+      "similarity": 0.127,
+      "selection": "forced",
+      "ligand": "PZ1"
+    }
+  }
+}
