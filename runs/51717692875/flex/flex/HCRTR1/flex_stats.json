@@ -1,0 +1,18 @@
+{
+  "gene": "HCRTR1",
+  "flex_residues": [
+    "A:126",
+    "A:344",
+    "A:348"
+  ],
+  "n_docked": 50,
+  "n_failed": 0,
+  "workers": 4,
+  "wall_minutes": 52.5,
+  "runner_min_per_ligand": 1.0504,
+  "rigid_min_per_ligand": 0.567,
+  "time_multiplier_M": 1.85,
+  "full_library_runner_minutes": 2266,
+  "full_library_billable_minutes": 266,
+  "full_library_cost_usd": 2.13
+}

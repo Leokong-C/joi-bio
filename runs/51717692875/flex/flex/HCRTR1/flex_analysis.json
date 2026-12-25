@@ -1,0 +1,47 @@
+{
+  "n": 50,
+  "n_by_group": {
+    "benchmark": 0,
+    "active": 20,
+    "decoy": 30
+  },
+  "separation": {
+    "rigid": {
+      "auc": 0.41,
+      "bedroc": 0.2692
+    },
+    "flex": {
+      "auc": 0.3933,
+      "bedroc": 0.0805
+    },
+    "auc_delta": -0.0167,
+    "bedroc_delta": -0.1887
+  },
+  "pocket_admission": {
+    "n": 0,
+    "share_pct": 0.0,
+    "n_active": 0,
+    "flex_score_median": null,
+    "flex_score_best": null,
+    "note": "리지드 스코어가 양수였던 화합물. 포켓에 들어가지 못했다가 측쇄가 풀리며 입장한 것으로, 스코어링 개선과는 다른 현상이다."
+  },
+  "median_delta_fitted_only": {
+    "benchmark": null,
+    "active": -0.287,
+    "decoy": -0.454
+  },
+  "median_delta_all": {
+    "benchmark": null,
+    "active": -0.287,
+    "decoy": -0.454
+  },
+  "benchmarks": [],
+  "flex_top10": {
+    "n_active": 1,
+    "n_benchmark": 0,
+    "n_newly_admitted": 0,
+    "score_cutoff": -10.79
+  },
+  "verdict": "SEPARATION_DEGRADED",
+  "verdict_reason": "AUC 가 -0.0167 로 나빠졌다. 자유도가 늘면서 decoy 가 활성보다 더 이득을 봤다는 뜻이다. 유연화는 이 포켓에서 역효과다."
+}
