@@ -1,0 +1,9 @@
+===== HCRTR1 =====
+[*] HCRTR1 (O43613) 구조 준비
+    벤치마크 SMILES 3개 확보 → 구조 선택 기준으로 사용
+    구조 강제 지정: 6TOS
+      유사도=0.232 res=2.13
+    source=RCSB pdb=6TOS res=2.13 chain=A atoms=2435
+    pocket=cocrystal_ligand (high) center=[-35.269, -0.841, 94.209] size=[20.0, 20.5, 20.0]
+    NRE (27 heavy atoms) 기준
+    cofactors: ['NA']
