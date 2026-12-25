@@ -220,12 +220,17 @@ def _reinsert_catalytic_metals(pdbqt: Path, pdb: Path) -> list[str]:
         if res not in CATALYTIC_METALS:
             continue
         el = (line[76:78].strip().upper() or res)[:2]
-        ad4 = el if el in AD4_RECEPTOR_TYPES else res[:2]
-        if ad4 not in AD4_RECEPTOR_TYPES:
+        if el not in AD4_RECEPTOR_TYPES:
+            el = res[:2]
+        if el not in AD4_RECEPTOR_TYPES:
             continue
+        # AutoDock 타입은 대소문자를 가린다. 금속은 원소 기호 표기(Fe·Zn·Mg)만
+        # 받는다 — 2026-12-25 실행 51766518955 에서 FE 로 썼다가 Vina 파서가
+        # "Atom type FE is not a valid AutoDock type" 으로 거부했다.
+        ad4 = el.capitalize() if len(el) == 2 else el
         q = METAL_FORMAL_CHARGE.get(res, 2.0)
         lines.append(
-            f"{line[:54]}{1.00:6.2f}{0.00:6.2f}    {q:+6.3f} {ad4:<2s}"
+            f"{line[:54]:<54s}{1.00:6.2f}{0.00:6.2f}    {q:+6.3f} {ad4:<2s}"
         )
         added.append(f"{res}{line[22:26].strip()}")
     if not lines:
