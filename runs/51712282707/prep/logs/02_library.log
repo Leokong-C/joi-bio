@@ -1,0 +1,9 @@
+===== HCRTR1 =====
+[*] exp/HCRTR1/library_eval_verified.jsonl 에서 357행
+    묵은 도킹 필드 제거 0행
+    rotb 재계산 0행
+[+] /home/runner/work/joi-bio/joi-bio/targets/HCRTR1/library.jsonl
+    총 357 (활성 51, decoy 306, screen 0)
+    활성비율 0.1429  EF1 천장 7.0
+    rotb 최대 9 중위 5
+    sha256 2b54f0437b655b208fd4d39948d7e42fa5a34b144e455a3129096cb4111621d6
