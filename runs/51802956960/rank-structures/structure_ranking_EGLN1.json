@@ -1,0 +1,205 @@
+{
+  "gene": "EGLN1",
+  "uniprot": "Q9GZT9",
+  "benchmark_ligands": [
+    "roxadustat",
+    "vadadustat",
+    "daprodustat",
+    "molidustat"
+  ],
+  "benchmark_resolved": [
+    "CHEMBL2338329",
+    "CHEMBL3646221",
+    "CHEMBL3544988",
+    "CHEMBL3646118"
+  ],
+  "n_rcsb": 25,
+  "n_holo": 16,
+  "n_apo": 9,
+  "failed": [],
+  "holo_ranked": [
+    {
+      "pdb_id": "2HBT",
+      "resolution": 1.6,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "5LB6",
+      "resolution": 1.7,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "5LBB",
+      "resolution": 1.7,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "4UWD",
+      "resolution": 1.72,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "2G19",
+      "resolution": 1.7,
+      "ligand": "4HG",
+      "n_heavy": 19,
+      "similarity": 0.463,
+      "ligand_smiles": "OC(=O)CNC(=O)c1ncc2c(I)cccc2c1O"
+    },
+    {
+      "pdb_id": "6ZBO",
+      "resolution": 1.79,
+      "ligand": "QEQ",
+      "n_heavy": 23,
+      "similarity": 0.569,
+      "ligand_smiles": "Oc1n(ncc1n2ccnn2)c3cc(ncn3)N4CCOCC4"
+    },
+    {
+      "pdb_id": "5LBE",
+      "resolution": 1.75,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "4BQX",
+      "resolution": 1.79,
+      "ligand": "UN9",
+      "n_heavy": 19,
+      "similarity": 0.549,
+      "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+    },
+    {
+      "pdb_id": "4BQY",
+      "resolution": 1.53,
+      "ligand": "FNT",
+      "n_heavy": 20,
+      "similarity": 0.3667,
+      "ligand_smiles": "C[C@H](NC(=O)c1nc(Cl)c2ccccc2c1O)C(O)=O"
+    },
+    {
+      "pdb_id": "6NMQ",
+      "resolution": 1.58,
+      "ligand": "KU1",
+      "n_heavy": 18,
+      "similarity": 0.3729,
+      "ligand_smiles": "OC(=O)CNC(=O)C1=NNc2ccccc2C1=O"
+    },
+    {
+      "pdb_id": "3OUI",
+      "resolution": 1.7,
+      "ligand": "42Z",
+      "n_heavy": 18,
+      "similarity": 0.3333,
+      "ligand_smiles": "OC(=O)CNC(=O)c1[nH]c2cc(Cl)c(Cl)cc2n1"
+    },
+    {
+      "pdb_id": "4BQW",
+      "resolution": 1.79,
+      "ligand": "QNM",
+      "n_heavy": 20,
+      "similarity": 0.3387,
+      "ligand_smiles": "CN1C(=C(C(=O)NCC(O)=O)C(=O)c2ccccc12)O"
+    },
+    {
+      "pdb_id": "6YVX",
+      "resolution": 1.8,
+      "ligand": "2JP",
+      "n_heavy": 18,
+      "similarity": 0.2581,
+      "ligand_smiles": "OC(=O)CCC(=O)Nc1cc2ccccc2cn1"
+    },
+    {
+      "pdb_id": "6QGV",
+      "resolution": 1.4,
+      "ligand": "J2H",
+      "n_heavy": 38,
+      "similarity": 0.1395,
+      "ligand_smiles": "Cc1cccnc1CN2CCC3(CC2)N(C(=O)N(c4ccc(cc4)c5ccccc5)C3=O)c6ncccn6"
+    },
+    {
+      "pdb_id": "6YW1",
+      "resolution": 1.46,
+      "ligand": "DTY",
+      "n_heavy": 12,
+      "similarity": 0.1607,
+      "ligand_smiles": "N[C@H](Cc1ccc(O)cc1)C(O)=O"
+    },
+    {
+      "pdb_id": "6YW4",
+      "resolution": 1.53,
+      "ligand": "DTY",
+      "n_heavy": 12,
+      "similarity": 0.1607,
+      "ligand_smiles": "N[C@H](Cc1ccc(O)cc1)C(O)=O"
+    }
+  ],
+  "apo": [
+    {
+      "pdb_id": "7Q5V",
+      "resolution": 1.17
+    },
+    {
+      "pdb_id": "7Q5X",
+      "resolution": 1.21
+    },
+    {
+      "pdb_id": "8Q64",
+      "resolution": 1.36
+    },
+    {
+      "pdb_id": "8Q6E",
+      "resolution": 1.37
+    },
+    {
+      "pdb_id": "8RV1",
+      "resolution": 1.39
+    },
+    {
+      "pdb_id": "8Q6D",
+      "resolution": 1.4
+    },
+    {
+      "pdb_id": "8Q5S",
+      "resolution": 1.49
+    },
+    {
+      "pdb_id": "8RUT",
+      "resolution": 1.62
+    },
+    {
+      "pdb_id": "8RUV",
+      "resolution": 1.66
+    }
+  ],
+  "treatment": {
+    "pdb_id": "2HBT",
+    "resolution": 1.6,
+    "ligand": "UN9",
+    "n_heavy": 19,
+    "similarity": 0.549,
+    "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O"
+  },
+  "control": {
+    "pdb_id": "6YW4",
+    "resolution": 1.53,
+    "ligand": "DTY",
+    "n_heavy": 12,
+    "similarity": 0.1607,
+    "ligand_smiles": "N[C@H](Cc1ccc(O)cc1)C(O)=O"
+  },
+  "similarity_gap": 0.3883
+}
