@@ -1,0 +1,11 @@
+[*] boltz-2 컷오프 2023-06-01 · ~2026-12-25 · 해상도 ≤ 2.5 Å
+[1] 컷오프 이후 단백질 X선 복합체 entry 22,890개 (받아온 ID 5,000)
+[2] 표본 2500개에 리간드·동일성 필터 적용
+    [응답 예시] {"identifier": "5X04_1", "score": 0.5287769784172662, "services": [{"service_type": "text", "nodes": [{"node_id": 4516, "original_score": 1.0, "norm_score": 1.0}]}, {"service_type": "sequence", "nodes": [{"node_id": 16474, "original_score": 217.0, "norm_score": 0.05755395683453238, "match_context": [{"sequence_identity": 0.42100000000000004, "evalue": 1.75e-61, "bitscore": 217, "alignment_length": 280, "mismatches": 143, "gaps_opened": 6, "query_beg": 8, "query_end": 286, "subject_beg": 15, "subject_end": 276, "query_length": 295, "subject_length": 276, "query_aligned_seq": "GLSYKEKFVVRSYEVGSNKTATVETIANLLQEVGCNHAQSVGFSTDGFATTTTMRKLHLIWVTARMHIEIYKYPAWGDVVEIETWCQSEGRIGTRRDWILKDSVTGEVTGRATSKWVM
+    100/2500 — 유지 9 · 리간드 탈락 13 · 동일성 탈락 78 · 판정불가 0
+    350/2500 — 유지 22 · 리간드 탈락 54 · 동일성 탈락 273 · 판정불가 1
+    750/2500 — 유지 46 · 리간드 탈락 132 · 동일성 탈락 569 · 판정불가 3
+    950/2500 — 유지 60 · 리간드 탈락 176 · 동일성 탈락 711 · 판정불가 3
+    1275/2500 — 유지 80 · 리간드 탈락 230 · 동일성 탈락 962 · 판정불가 3
+    1725/2500 — 유지 111 · 리간드 탈락 308 · 동일성 탈락 1303 · 판정불가 3
+[3] 표본 유지율 6.4% → 전체 추정 1,476개 (n≥50 성립)
