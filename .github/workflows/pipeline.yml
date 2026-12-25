@@ -175,7 +175,8 @@ jobs:
           # 최대 5번 재시도하며, 끝내 실패하면 조용히 넘어가지 않고 실패시킨다.
           for i in 1 2 3 4 5; do
             git push --quiet origin ci-results && break
-            git pull --quiet --rebase --no-tags origin ci-results || exit 1
+            git -c user.name=joi-bio-ci -c user.email=ci@joi-bio \
+              pull --quiet --rebase --no-tags origin ci-results || exit 1
             sleep $((i*3))
           done
 
@@ -369,7 +370,8 @@ jobs:
           # 최대 5번 재시도하며, 끝내 실패하면 조용히 넘어가지 않고 실패시킨다.
           for i in 1 2 3 4 5; do
             git push --quiet origin ci-results && break
-            git pull --quiet --rebase --no-tags origin ci-results || exit 1
+            git -c user.name=joi-bio-ci -c user.email=ci@joi-bio \
+              pull --quiet --rebase --no-tags origin ci-results || exit 1
             sleep $((i*3))
           done
 
