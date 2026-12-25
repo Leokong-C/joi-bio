@@ -1,0 +1,59 @@
+{
+  "gene": "EGLN1",
+  "uniprot": "Q9GZT9",
+  "declared_pocket_mode": "metal_site",
+  "benchmark_smiles_found": [
+    "roxadustat",
+    "vadadustat",
+    "daprodustat",
+    "molidustat"
+  ],
+  "source": "RCSB",
+  "pdb_id": "2HBT",
+  "resolution": 1.6,
+  "ligand_match": {
+    "similarity": 0.549,
+    "ligand_smiles": "OC(=O)CNC(=O)c1nc(Cl)c2ccccc2c1O",
+    "matched_benchmark": 0
+  },
+  "structure_selection": "similarity",
+  "receptor": {
+    "chain": "A",
+    "n_atoms": 1772,
+    "cofactors": [
+      "FE2"
+    ],
+    "cocrystal_ligand": {
+      "resname": "UN9",
+      "n_heavy": 19,
+      "center": [
+        -40.759,
+        -19.387,
+        3.843
+      ]
+    }
+  },
+  "pocket": {
+    "mode": "cocrystal_ligand",
+    "reference_ligand": "UN9",
+    "center": [
+      -40.759,
+      -19.387,
+      3.843
+    ],
+    "size": [
+      20.3,
+      20.0,
+      20.0
+    ],
+    "confidence": "high",
+    "note": "UN9 (19 heavy atoms) 기준"
+  },
+  "benchmark_ligands": [
+    "roxadustat",
+    "vadadustat",
+    "daprodustat",
+    "molidustat"
+  ],
+  "declared_risk": "활성이 Fe2+ 를 킬레이트한다. Vina 계열은 금속 배위 채점이 약하다."
+}

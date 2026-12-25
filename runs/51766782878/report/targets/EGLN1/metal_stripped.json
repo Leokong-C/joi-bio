@@ -1,0 +1,11 @@
+{
+  "metal_stripped": false,
+  "removed": [
+    "FE2900"
+  ],
+  "reinserted": [
+    "FE2900"
+  ],
+  "still_missing": [],
+  "note": "obabel 변환은 금속 없이 하고 FE2900 를 PDBQT 에 다시 넣었다. 금속 원자는 수용체에 있다. 다만 Vina 에는 정전기 항이 없어 배위 결합 자체는 수소결합 항으로만 근사된다."
+}
