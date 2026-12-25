@@ -64,7 +64,9 @@ def _nodes(cutoff: str, until: str, max_res: float) -> list[dict]:
             "operator": "greater_or_equal", "value": 1}},
         {"type": "terminal", "service": "text", "parameters": {
             "attribute": "rcsb_entry_info.polymer_composition",
-            "operator": "exact_match", "value": "protein"}},
+            # 값 표기 주의: "protein" 이 아니라 "protein (only)" 다.
+            # 틀리면 검색 API 가 오류 없이 0 건을 돌려준다(실행 51796428629).
+            "operator": "exact_match", "value": "protein (only)"}},
     ]
 
 
