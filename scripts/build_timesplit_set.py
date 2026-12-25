@@ -89,27 +89,29 @@ def search_entries(cutoff: str, until: str, max_res: float, rows: int,
     return out or {"total_count": 0, "result_set": []}
 
 
-def cluster_has_earlier(cluster_id: int, cutoff: str) -> bool | None:
-    """이 95% 동일성 클러스터에 컷오프 **이전** entry 가 있는가.
+def has_earlier_homolog(seq: str, cutoff: str) -> bool | None:
+    """이 서열과 95% 이상 같은 단백질이 컷오프 **이전** entry 에 있는가.
 
-    있으면 그 구조는 '거의 같은 구조를 이미 본' 경우라 평가 집합에서 뺀다.
-    None 은 조회 실패(판정 불가) — 센 수에 섞지 않는다.
+    있으면 그 구조는 '거의 같은 것을 이미 본' 경우라 평가 집합에서 뺀다.
+    None 은 조회 실패나 서열이 너무 짧은 경우(판정 불가) — 센 수에 섞지 않는다.
+
+    왜 클러스터가 아니라 서열 검색인가: `rcsb_cluster_membership` 은 중첩
+    필드라 cluster_id 와 identity 를 평범한 AND 로 묶으면 서로 다른 멤버에
+    각각 걸려도 통과한다. 서열 서비스는 "동일성 95% 이상"을 그대로 묻는다.
     """
+    seq = "".join(ch for ch in (seq or "").upper() if ch.isalpha())
+    if len(seq) < 25:  # 서열 서비스의 하한
+        return None
     payload = {
         "query": {"type": "group", "logical_operator": "and", "nodes": [
-            {"type": "terminal", "service": "text", "parameters": {
-                "attribute": "rcsb_polymer_entity_container_identifiers."
-                             "rcsb_cluster_membership.cluster_id",
-                "operator": "equals", "value": cluster_id}},
-            {"type": "terminal", "service": "text", "parameters": {
-                "attribute": "rcsb_polymer_entity_container_identifiers."
-                             "rcsb_cluster_membership.identity",
-                "operator": "equals", "value": 95}},
+            {"type": "terminal", "service": "sequence", "parameters": {
+                "sequence_type": "protein", "value": seq,
+                "identity_cutoff": 0.95, "evalue_cutoff": 1}},
             {"type": "terminal", "service": "text", "parameters": {
                 "attribute": "rcsb_accession_info.initial_release_date",
                 "operator": "less", "value": cutoff}},
         ]},
-        "return_type": "polymer_entity",
+        "return_type": "entry",
         "request_options": {"paginate": {"start": 0, "rows": 1},
                             "results_content_type": ["experimental"]},
     }
@@ -221,23 +223,19 @@ def main() -> int:
             dropped_ligand += 1
             continue
 
-        # 95% 동일성 클러스터에 컷오프 이전 entry 가 있으면 뺀다.
+        # 컷오프 이전에 95% 이상 같은 단백질이 있으면 뺀다.
         earlier = None
         for eid in (ident.get("polymer_entity_ids") or [])[:4]:
             er = _get(DATA_ENTITY.format(pdb_id=pid, entity_id=eid))
             if er is None:
                 continue
-            cm = ((er.json().get("rcsb_polymer_entity_container_identifiers") or {})
-                  .get("rcsb_cluster_membership") or [])
-            for c in cm:
-                if c.get("identity") != 95:
-                    continue
-                res = cluster_has_earlier(c.get("cluster_id"), cutoff)
-                if res is None:
-                    continue
-                earlier = bool(earlier) or res
-                if earlier:
-                    break
+            poly = (er.json().get("entity_poly") or {})
+            seq = (poly.get("pdbx_seq_one_letter_code_can")
+                   or poly.get("pdbx_seq_one_letter_code") or "")
+            res = has_earlier_homolog(seq, cutoff)
+            if res is None:
+                continue
+            earlier = bool(earlier) or res
             if earlier:
                 break
         if earlier is None:
