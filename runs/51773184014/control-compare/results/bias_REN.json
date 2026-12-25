@@ -1,0 +1,55 @@
+{
+  "gene": "REN",
+  "treatment": {
+    "n": 198,
+    "n_active": 28,
+    "auc": 0.5101,
+    "ef1": 3.536,
+    "ef5": 2.121,
+    "bedroc": 0.2606,
+    "best_score": -11.086,
+    "median_active": -9.242,
+    "median_decoy": -9.195,
+    "benchmarks": {}
+  },
+  "control": {
+    "n": 198,
+    "n_active": 28,
+    "auc": 0.5508,
+    "ef1": 3.536,
+    "ef5": 1.414,
+    "bedroc": 0.2465,
+    "best_score": -11.419,
+    "median_active": -8.92,
+    "median_decoy": -8.808,
+    "benchmarks": {}
+  },
+  "auc_delta": -0.0407,
+  "ef1_ratio": 1.0,
+  "bedroc_ratio": 1.057,
+  "benchmark_ratio_median": null,
+  "early_recognition_ratios": {
+    "ef1": 1.0,
+    "bedroc": 1.057,
+    "benchmark_percentile": null
+  },
+  "verdict": "BIAS_LOW",
+  "verdict_reason": "조기 인식 지표 차이가 최대 1.1배에 그친다. 구조 선택이 순위를 거의 바꾸지 않았다.",
+  "benchmark_comparison": [],
+  "structures": {
+    "treatment": {
+      "pdb_id": "1HRN",
+      "resolution": 1.8,
+      "similarity": 0.5233,
+      "selection": "similarity",
+      "ligand": "03D"
+    },
+    "control": {
+      "pdb_id": "2FS4",
+      "resolution": 2.2,
+      "similarity": 0.127,
+      "selection": "forced",
+      "ligand": "PZ1"
+    }
+  }
+}

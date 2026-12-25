@@ -1,0 +1,56 @@
+{
+  "n_compounds": 198,
+  "n_screen_excluded": 0,
+  "n_known_active": 28,
+  "n_decoy": 170,
+  "ef1": 3.536,
+  "ef5": 1.414,
+  "ef10": 1.768,
+  "auc": 0.5508,
+  "bedroc": 0.2465,
+  "best_score": -11.419,
+  "thresholds": {
+    "nef1": 0.4,
+    "auc": 0.7,
+    "bedroc": 0.3
+  },
+  "min_actives_required": 10,
+  "benchmark_recovery": {
+    "checked": [],
+    "n_requested": 3,
+    "n_found_in_library": 0,
+    "n_in_top_pct": 0,
+    "top_pct": 1.0,
+    "missing": [
+      "aliskiren",
+      "remikiren",
+      "zankiren"
+    ]
+  },
+  "active_fraction": 0.1414,
+  "max_reachable_ef1": 7.071,
+  "nef1": 0.5001,
+  "nef5": 0.2,
+  "nef10": 0.25,
+  "ef1_threshold_unreachable": false,
+  "active_fraction_too_high": false,
+  "checks": {
+    "nef1": true,
+    "auc": false,
+    "bedroc": false
+  },
+  "arm": "control",
+  "thresholds_applied": false,
+  "verdict": "CONTROL_REFERENCE",
+  "verdict_reason": "음성 대조군 팔 — 절대 문턱의 PASS 요구를 적용하지 않는다. nEF1% 0.5001, AUC 0.5508, BEDROC 0.2465 는 편향 없는 하한으로 치료군과 같은 표에 싣는다. 대조군이 낮은 것은 설계대로이며 결함이 아니다 — 치료군이 이보다 유의하게 높은지가 판정 대상이다.",
+  "gene": "REN",
+  "pocket_confidence": "high",
+  "eval_set_coverage": {
+    "n_library": 210,
+    "n_docking_attempted": 198,
+    "n_scored": 198,
+    "coverage": 0.9429,
+    "threshold": 0.9,
+    "complete": true
+  }
+}

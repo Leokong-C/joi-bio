@@ -1,0 +1,11 @@
+[*] REN 구조 선택 편향 측정
+    treatment 1HRN (03D, 유사도 0.5233, 1.8 Å)
+    control   2FS4 (PZ1, 유사도 0.127, 2.2 Å)
+
+    AUC  treatment=0.5101  control=0.5508
+    차이 -0.0407
+
+
+    판정: BIAS_LOW
+    조기 인식 지표 차이가 최대 1.1배에 그친다. 구조 선택이 순위를 거의 바꾸지 않았다.
+[+] /home/runner/work/joi-bio/joi-bio/results/bias_REN.json
