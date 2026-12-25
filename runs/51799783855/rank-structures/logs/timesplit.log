@@ -1,0 +1,8 @@
+[*] boltz-2 컷오프 2023-06-01 · ~2026-12-25 · 해상도 ≤ 2.5 Å
+[1] 컷오프 이후 단백질 X선 복합체 entry 22,890개 (받아온 ID 5,000)
+[2] 표본 300개에 리간드·동일성 필터 적용
+    [응답 예시] {"identifier": "5X04_1", "score": 0.5287769784172662, "services": [{"service_type": "text", "nodes": [{"node_id": 31677, "original_score": 1.0, "norm_score": 1.0}]}, {"service_type": "sequence", "nodes": [{"node_id": 1389, "original_score": 217.0, "norm_score": 0.05755395683453238, "match_context": [{"sequence_identity": 0.42100000000000004, "evalue": 1.75e-61, "bitscore": 217, "alignment_length": 280, "mismatches": 143, "gaps_opened": 6, "query_beg": 8, "query_end": 286, "subject_beg": 15, "subject_end": 276, "query_length": 295, "subject_length": 276, "query_aligned_seq": "GLSYKEKFVVRSYEVGSNKTATVETIANLLQEVGCNHAQSVGFSTDGFATTTTMRKLHLIWVTARMHIEIYKYPAWGDVVEIETWCQSEGRIGTRRDWILKDSVTGEVTGRATSKWVM
+    100/300 — 유지 9 · 리간드 탈락 13 · 동일성 탈락 78 · 판정불가 0
+    200/300 — 유지 14 · 리간드 탈락 30 · 동일성 탈락 156 · 판정불가 0
+    275/300 — 유지 17 · 리간드 탈락 44 · 동일성 탈락 214 · 판정불가 0
+[3] 표본 유지율 5.7% → 전체 추정 1,297개 (n≥50 성립)
