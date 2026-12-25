@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""S1′ 시간 분할 평가 집합 — 성립하는지부터 센다.
+
+새 S1(`docs/s1-revision.md`): "학습 컷오프 이후 공개된 복합체에서 구조 예측이
+최근접 템플릿 좌표 복사(널)를 이기는가". 그 집합이 **n ≥ 50 으로 성립하는지**가
+통과 여부보다 먼저다. 이 스크립트는 세 가지를 센다.
+
+  1. 컷오프 이후 공개된 단백질–리간드 X선 구조가 몇 개인가
+  2. 그중 리간드가 실제 결합 리간드인 것(용매·이온·당 제외)이 몇 개인가
+  3. 그중 컷오프 이전 구조와 서열 동일성 95% 이상인 것을 빼면 몇 개 남는가
+
+왜 3번이 핵심인가
+  기억 베이스라인과 같은 문제다. 컷오프 이전에 거의 같은 구조가 있으면 예측
+  모델도 템플릿 복사도 둘 다 맞히고, 그 집합으로는 능력을 가를 수 없다.
+  RCSB 의 95% 동일성 클러스터로 "이 클러스터에 컷오프 이전 entry 가 있는가"를
+  물어 제외한다. 남은 것을 동일성 구간별로 보고하는 것은 다음 단계다.
+
+RCSB 는 Claude 컨테이너에서 프록시 403 이라 GitHub Actions 에서만 돈다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from core.structure.fetch import COFACTOR_KEEP, RCSB_SEARCH, SOLVENT, _get, _post
+
+DATA_ENTRY = "https://data.rcsb.org/rest/v1/core/entry/{pdb_id}"
+DATA_ENTITY = "https://data.rcsb.org/rest/v1/core/polymer_entity/{pdb_id}/{entity_id}"
+DATA_NONPOLY = "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/{pdb_id}/{entity_id}"
+DATA_COMP = "https://data.rcsb.org/rest/v1/core/chemcomp/{comp_id}"
+
+# 모델별 학습 컷오프. 측정 대상 모델을 바꾸면 여기만 바꾼다.
+# 출처: Boltz-2 논문 및 cofolding 벤치마크 문헌(2025). 인용은 docs 에 적는다.
+CUTOFFS = {
+    "boltz-2": "2023-06-01",
+    "boltz-1": "2021-09-30",
+    "af3": "2021-09-30",
+    "chai-1": "2021-09-30",
+    "protenix": "2021-09-30",
+}
+
+
+def search_entries(cutoff: str, until: str, max_res: float, rows: int) -> dict:
+    """컷오프 이후 공개된 단백질 X선 복합체 entry 를 센다."""
+    nodes = [
+        {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "rcsb_accession_info.initial_release_date",
+            "operator": "range",
+            "value": {"from": cutoff, "to": until,
+                      "include_lower": True, "include_upper": True}}},
+        {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "exptl.method", "operator": "exact_match",
+            "value": "X-RAY DIFFRACTION"}},
+        {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "rcsb_entry_info.resolution_combined",
+            "operator": "less_or_equal", "value": max_res}},
+        {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "rcsb_entry_info.nonpolymer_entity_count",
+            "operator": "greater_or_equal", "value": 1}},
+        {"type": "terminal", "service": "text", "parameters": {
+            "attribute": "rcsb_entry_info.polymer_composition",
+            "operator": "exact_match", "value": "protein"}},
+    ]
+    payload = {
+        "query": {"type": "group", "logical_operator": "and", "nodes": nodes},
+        "return_type": "entry",
+        "request_options": {"paginate": {"start": 0, "rows": rows},
+                            "results_content_type": ["experimental"]},
+    }
+    out = _post(RCSB_SEARCH, payload)
+    if out is None:
+        raise SystemExit("[!] RCSB 검색 실패 — 로그의 상태 코드를 볼 것")
+    return out or {"total_count": 0, "result_set": []}
+
+
+def cluster_has_earlier(cluster_id: int, cutoff: str) -> bool | None:
+    """이 95% 동일성 클러스터에 컷오프 **이전** entry 가 있는가.
+
+    있으면 그 구조는 '거의 같은 구조를 이미 본' 경우라 평가 집합에서 뺀다.
+    None 은 조회 실패(판정 불가) — 센 수에 섞지 않는다.
+    """
+    payload = {
+        "query": {"type": "group", "logical_operator": "and", "nodes": [
+            {"type": "terminal", "service": "text", "parameters": {
+                "attribute": "rcsb_polymer_entity_container_identifiers."
+                             "rcsb_cluster_membership.cluster_id",
+                "operator": "equals", "value": cluster_id}},
+            {"type": "terminal", "service": "text", "parameters": {
+                "attribute": "rcsb_polymer_entity_container_identifiers."
+                             "rcsb_cluster_membership.identity",
+                "operator": "equals", "value": 95}},
+            {"type": "terminal", "service": "text", "parameters": {
+                "attribute": "rcsb_accession_info.initial_release_date",
+                "operator": "less", "value": cutoff}},
+        ]},
+        "return_type": "polymer_entity",
+        "request_options": {"paginate": {"start": 0, "rows": 1},
+                            "results_content_type": ["experimental"]},
+    }
+    out = _post(RCSB_SEARCH, payload)
+    if out is None:
+        return None
+    return int(out.get("total_count", 0)) > 0
+
+
+def real_ligands(pdb_id: str, nonpoly_ids: list[str], min_heavy: int) -> list[dict]:
+    """용매·이온·보조인자를 뺀 실제 결합 리간드만 남긴다."""
+    keep = []
+    for eid in nonpoly_ids:
+        r = _get(DATA_NONPOLY.format(pdb_id=pdb_id, entity_id=eid))
+        if r is None:
+            continue
+        ident = (r.json().get("pdbx_entity_nonpoly") or {})
+        comp = ident.get("comp_id")
+        if not comp or comp in SOLVENT or comp in COFACTOR_KEEP:
+            continue
+        c = _get(DATA_COMP.format(comp_id=comp))
+        if c is None:
+            continue
+        cj = c.json()
+        info = cj.get("chem_comp") or {}
+        formula = (info.get("formula") or "").replace(" ", "")
+        heavy = (cj.get("rcsb_chem_comp_info") or {}).get("atom_count_heavy")
+        if heavy is None or heavy < min_heavy:
+            continue
+        keep.append({"comp_id": comp, "heavy": heavy, "formula": formula,
+                     "name": info.get("name"),
+                     "smiles": next((d.get("descriptor") for d in
+                                     (cj.get("rcsb_chem_comp_descriptor") or {}).get("SMILES", [])
+                                     if isinstance(d, dict)), None)})
+    return keep
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", default="boltz-2", choices=sorted(CUTOFFS))
+    ap.add_argument("--until", default=date.today().isoformat())
+    ap.add_argument("--max-res", type=float, default=2.5)
+    ap.add_argument("--min-heavy", type=int, default=10, help="리간드 최소 중원자 수")
+    ap.add_argument("--sample", type=int, default=150,
+                    help="리간드·동일성 필터를 실제로 적용해 볼 표본 크기 (0=전수)")
+    ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
+    ap.add_argument("--seed", type=int, default=1023)
+    ap.add_argument("--out-dir", default="exp/TIMESPLIT")
+    args = ap.parse_args()
+
+    cutoff = CUTOFFS[args.model]
+    random.seed(args.seed)
+    print(f"[*] {args.model} 컷오프 {cutoff} · ~{args.until} · 해상도 ≤ {args.max_res} Å")
+
+    hits = search_entries(cutoff, args.until, args.max_res, args.rows)
+    total = int(hits.get("total_count", 0))
+    ids = [r["identifier"] for r in hits.get("result_set", [])]
+    print(f"[1] 컷오프 이후 단백질 X선 복합체 entry {total:,}개 (받아온 ID {len(ids):,})")
+
+    pool = ids if args.sample in (0, None) or args.sample >= len(ids) else random.sample(ids, args.sample)
+    print(f"[2] 표본 {len(pool)}개에 리간드·동일성 필터 적용")
+
+    kept, dropped_ligand, dropped_identity, unknown = [], 0, 0, 0
+    for i, pid in enumerate(pool, 1):
+        r = _get(DATA_ENTRY.format(pdb_id=pid))
+        if r is None:
+            unknown += 1
+            continue
+        ej = r.json()
+        ident = ej.get("rcsb_entry_container_identifiers") or {}
+        info = ej.get("rcsb_entry_info") or {}
+        ligs = real_ligands(pid, ident.get("non_polymer_entity_ids") or [], args.min_heavy)
+        if not ligs:
+            dropped_ligand += 1
+            continue
+
+        # 95% 동일성 클러스터에 컷오프 이전 entry 가 있으면 뺀다.
+        earlier = None
+        for eid in (ident.get("polymer_entity_ids") or [])[:4]:
+            er = _get(DATA_ENTITY.format(pdb_id=pid, entity_id=eid))
+            if er is None:
+                continue
+            cm = ((er.json().get("rcsb_polymer_entity_container_identifiers") or {})
+                  .get("rcsb_cluster_membership") or [])
+            for c in cm:
+                if c.get("identity") != 95:
+                    continue
+                res = cluster_has_earlier(c.get("cluster_id"), cutoff)
+                if res is None:
+                    continue
+                earlier = bool(earlier) or res
+                if earlier:
+                    break
+            if earlier:
+                break
+        if earlier is None:
+            unknown += 1
+            continue
+        if earlier:
+            dropped_identity += 1
+            continue
+
+        kept.append({"pdb_id": pid, "release": (ej.get("rcsb_accession_info") or {}).get("initial_release_date"),
+                     "resolution": (info.get("resolution_combined") or [None])[0],
+                     "ligands": ligs})
+        if i % 25 == 0:
+            print(f"    {i}/{len(pool)} — 유지 {len(kept)} · 리간드 탈락 {dropped_ligand} "
+                  f"· 동일성 탈락 {dropped_identity} · 판정불가 {unknown}", flush=True)
+
+    checked = len(pool) - unknown
+    rate = len(kept) / checked if checked else 0.0
+    est = round(total * rate)
+    stats = {
+        "model": args.model, "cutoff": cutoff, "until": args.until,
+        "max_resolution": args.max_res, "min_heavy_atoms": args.min_heavy,
+        "n_entries_after_cutoff": total,
+        "sample": {"n": len(pool), "checked": checked, "kept": len(kept),
+                   "dropped_no_real_ligand": dropped_ligand,
+                   "dropped_identity_95_to_earlier": dropped_identity,
+                   "undetermined": unknown},
+        "keep_rate": round(rate, 4),
+        "estimated_eligible_entries": est,
+        "s1_feasible_n50": est >= 50,
+        "note": "동일성 탈락은 95% 클러스터에 컷오프 이전 entry 가 있는 경우. "
+                "구간별(30~50/50~70/70~95%) 분할은 다음 단계.",
+    }
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"timesplit_stats_{args.model}.json").write_text(
+        json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
+    with (out_dir / f"timesplit_kept_{args.model}.jsonl").open("w") as fh:
+        for row in kept:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+    print(f"[3] 표본 유지율 {rate:.1%} → 전체 추정 {est:,}개 "
+          f"({'n≥50 성립' if est >= 50 else 'n<50 — S1′ 보류'})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
