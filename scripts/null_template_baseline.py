@@ -569,8 +569,11 @@ def main() -> int:
                 continue
             tgt_prot = protein_atoms(tgt_lines)
 
-            # 사슬 짝 × 템플릿 리간드 사본을 모두 만들어 보고, 옮긴 포즈가
-            # **대상 단백질과 가장 많이 접촉하는** 것을 예측으로 삼는다.
+            # 선택 규칙: **중첩이 가장 좋은 사슬 짝부터** 보고, 그 템플릿
+            # 사슬에 가장 가까이 붙은 리간드 사본을 옮긴다. 옮긴 포즈가
+            # 단백질에 닿지 않으면 다음 짝으로 넘어간다.
+            # (접촉 수 최대화로 고르면 엉뚱한 자리에 깊이 묻힌 포즈를 집는다 —
+            # 실행 51802956960 에서 0.883 Å 이던 사례가 52.8 Å 으로 망가졌다.)
             cand_best = None  # (접촉 수, pred, truth_mol, truth_named, 메타)
             for r_ca, rot, cm, cr, used, tpl_cid, tpl_chain_ca, tgt_chain_ca in fits:
                 tgt_pick = pick_instance(ligand_instances(tgt_lines, comp), tgt_chain_ca)
@@ -584,7 +587,9 @@ def main() -> int:
 
                 comps = [comp] if mode == "same" else nonpolymer_comp_ids(tpl_lines)[:3]
                 for tcomp in comps:
-                    for key, atoms_xyz in ligand_instances(tpl_lines, tcomp):
+                    tpick = pick_instance(ligand_instances(tpl_lines, tcomp),
+                                          tpl_chain_ca)
+                    for key, atoms_xyz in ([(tpick[1], tpick[2])] if tpick else []):
                         tb = ligand_block(tpl_lines, tcomp, pick=key)
                         tmol = ligand_mol(tb, tcomp, cache) if tb else None
                         if tmol is None:
@@ -607,8 +612,11 @@ def main() -> int:
                                 "contacts": cn, "template_ligand": tcomp,
                                 "moved_named": {k: _apply(v, rot, cm, cr)
                                                 for k, v in atoms_xyz.items()}}
-                        if cand_best is None or cn > cand_best[0]:
+                        if cn > 0 and (cand_best is None
+                                       or n_mcs > cand_best[4]["mcs_atoms"]):
                             cand_best = (cn, pred, truth_here, truth_named_here, meta)
+                if cand_best is not None:
+                    break  # 중첩이 가장 좋은 짝에서 포즈를 얻었으면 끝
             if cand_best is None:
                 slot["reason"] = ("템플릿 리간드를 못 읽음" if mode == "same"
                                   else "공통 부분구조가 6원자 미만")
