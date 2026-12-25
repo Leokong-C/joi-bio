@@ -1,0 +1,9 @@
+===== EGLN1 =====
+[*] exp/EGLN1/library_eval_chembl.jsonl 에서 364행
+    묵은 도킹 필드 제거 0행
+    rotb 재계산 0행
+[+] /home/runner/work/joi-bio/joi-bio/targets/EGLN1/library.jsonl
+    총 364 (활성 52, decoy 312, screen 0)
+    활성비율 0.1429  EF1 천장 7.0
+    rotb 최대 9 중위 5
+    sha256 4b99499de5fe8977ada8af9efbf600668e71233bc5380ed9dc128f466a2af502

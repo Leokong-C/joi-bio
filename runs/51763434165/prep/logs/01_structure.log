@@ -1,0 +1,14 @@
+===== EGLN1 =====
+[*] EGLN1 (Q9GZT9) 구조 준비
+    벤치마크 SMILES 4개 확보 → 구조 선택 기준으로 사용
+    RCSB 검색 25건 (쿼리 형태 1)
+      6QGV: J2H (38 heavy) res=1.4 유사도=0.140
+      6YW1: DTY (12 heavy) res=1.46 유사도=0.161
+      6YW4: DTY (12 heavy) res=1.53 유사도=0.161
+      4BQY: FNT (20 heavy) res=1.53 유사도=0.367
+      6NMQ: KU1 (18 heavy) res=1.58 유사도=0.373
+      2HBT: UN9 (19 heavy) res=1.6 유사도=0.549
+    source=RCSB pdb=2HBT res=1.6 chain=A atoms=1772
+    pocket=cocrystal_ligand (high) center=[-40.759, -19.387, 3.843] size=[20.3, 20.0, 20.0]
+    UN9 (19 heavy atoms) 기준
+    cofactors: ['FE2']
