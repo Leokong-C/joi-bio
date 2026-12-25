@@ -89,10 +89,13 @@ def search_entries(cutoff: str, until: str, max_res: float, rows: int,
     return out or {"total_count": 0, "result_set": []}
 
 
-def has_earlier_homolog(seq: str, cutoff: str) -> bool | None:
-    """이 서열과 95% 이상 같은 단백질이 컷오프 **이전** entry 에 있는가.
+def earlier_homolog_identity(seq: str, cutoff: str) -> float | None | bool:
+    """컷오프 **이전** entry 중 가장 닮은 단백질의 서열 동일성.
 
-    있으면 그 구조는 '거의 같은 것을 이미 본' 경우라 평가 집합에서 뺀다.
+    0.95 이상이면 '거의 같은 것을 이미 본' 경우라 평가 집합에서 뺀다. 그 아래는
+    남기되 동일성 구간(30~50/50~70/70~95%)으로 나눠 보고한다 — 구간이 낮을수록
+    템플릿 복사가 불리하므로, 예측이 이기는 구간이 어디인지가 S1′ 의 핵심이다.
+    False 는 30% 이상 닮은 이전 구조가 아예 없는 경우.
     None 은 조회 실패나 서열이 너무 짧은 경우(판정 불가) — 센 수에 섞지 않는다.
 
     왜 클러스터가 아니라 서열 검색인가: `rcsb_cluster_membership` 은 중첩
@@ -106,19 +109,53 @@ def has_earlier_homolog(seq: str, cutoff: str) -> bool | None:
         "query": {"type": "group", "logical_operator": "and", "nodes": [
             {"type": "terminal", "service": "sequence", "parameters": {
                 "sequence_type": "protein", "value": seq,
-                "identity_cutoff": 0.95, "evalue_cutoff": 1}},
+                "identity_cutoff": 0.30, "evalue_cutoff": 1}},
             {"type": "terminal", "service": "text", "parameters": {
                 "attribute": "rcsb_accession_info.initial_release_date",
                 "operator": "less", "value": cutoff}},
         ]},
         "return_type": "entry",
         "request_options": {"paginate": {"start": 0, "rows": 1},
-                            "results_content_type": ["experimental"]},
+                            "results_content_type": ["experimental"],
+                            "return_all_hits": False},
     }
     out = _post(RCSB_SEARCH, payload)
     if out is None:
         return None
-    return int(out.get("total_count", 0)) > 0
+    if not int(out.get("total_count", 0)):
+        return False  # 컷오프 이전에 닮은 구조 없음
+    # 가장 닮은 이전 구조의 동일성. 구간 보고(30~50/50~70/70~95%)에 쓴다.
+    best = 0.0
+    for row in out.get("result_set", [])[:5]:
+        for svc in row.get("services", []):
+            for node in svc.get("nodes", []):
+                for mc in node.get("match_context", []):
+                    v = mc.get("sequence_identity")
+                    if isinstance(v, (int, float)):
+                        best = max(best, float(v))
+    return best or True
+
+
+# 보조인자·기질·당·펩타이드 등 "결합을 재는 리간드"가 아닌 흔한 성분.
+# 약물 유사 집합으로 좁힐 때 뺀다(S1′ 는 리간드 포즈 예측을 재는 것이므로
+# 이들이 남으면 "약물 같은 분자" 능력이 아니라 보조인자 재현을 재게 된다).
+COFACTOR_LIKE = {
+    "ATP", "ADP", "AMP", "ANP", "AGS", "ACP", "GTP", "GDP", "GNP", "GSP",
+    "NAD", "NAI", "NAP", "NDP", "NAX", "FAD", "FMN", "SAM", "SAH", "COA",
+    "ACO", "HEM", "HEC", "HEA", "SF4", "FES", "F3S", "PLP", "TPP", "THF",
+    "B12", "BTN", "MTE", "MGD", "UDP", "UTP", "UMP", "CMP", "CTP", "TTP",
+    "APR", "AR6", "NMN", "PPS", "FPS", "GSH", "GDS", "RET", "CLA", "BCL",
+    "NAG", "NDG", "BMA", "MAN", "GAL", "GLC", "BGC", "FUC", "SIA", "XYS",
+    "SUC", "TRE", "MLT", "LMT", "DMU", "C8E", "OLC", "PLM", "STE", "CHD",
+    "CLR", "Y01", "PC1", "PEE", "PGT", "POV", "D10", "HEZ", "SPM", "SPD",
+}
+
+
+def is_drug_like(lig: dict, min_heavy: int, max_heavy: int) -> bool:
+    """약물 유사 리간드인가 — 중원자 수와 흔한 보조인자 목록만으로 거른다."""
+    if lig["comp_id"] in COFACTOR_LIKE:
+        return False
+    return min_heavy <= lig["heavy"] <= max_heavy
 
 
 def real_ligands(pdb_id: str, nonpoly_ids: list[str], min_heavy: int) -> list[dict]:
@@ -156,6 +193,9 @@ def main() -> int:
     ap.add_argument("--until", default=date.today().isoformat())
     ap.add_argument("--max-res", type=float, default=2.5)
     ap.add_argument("--min-heavy", type=int, default=10, help="리간드 최소 중원자 수")
+    ap.add_argument("--max-heavy", type=int, default=60, help="리간드 최대 중원자 수")
+    ap.add_argument("--drug-like", action="store_true",
+                    help="흔한 보조인자·당·지질을 빼고 중원자 상한도 건다")
     ap.add_argument("--sample", type=int, default=150,
                     help="리간드·동일성 필터를 실제로 적용해 볼 표본 크기 (0=전수)")
     ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
@@ -210,6 +250,7 @@ def main() -> int:
     print(f"[2] 표본 {len(pool)}개에 리간드·동일성 필터 적용")
 
     kept, dropped_ligand, dropped_identity, unknown = [], 0, 0, 0
+    bands: dict[str, int] = {}
     for i, pid in enumerate(pool, 1):
         r = _get(DATA_ENTRY.format(pdb_id=pid))
         if r is None:
@@ -219,12 +260,17 @@ def main() -> int:
         ident = ej.get("rcsb_entry_container_identifiers") or {}
         info = ej.get("rcsb_entry_info") or {}
         ligs = real_ligands(pid, ident.get("non_polymer_entity_ids") or [], args.min_heavy)
+        if args.drug_like:
+            ligs = [l for l in ligs if is_drug_like(l, args.min_heavy, args.max_heavy)]
         if not ligs:
             dropped_ligand += 1
             continue
+        # 채점 대상은 중원자가 가장 많은 리간드 하나로 고정한다(entry 당 1계).
+        ligs.sort(key=lambda l: -l["heavy"])
 
         # 컷오프 이전에 95% 이상 같은 단백질이 있으면 뺀다.
         earlier = None
+        best_identity = 0.0
         for eid in (ident.get("polymer_entity_ids") or [])[:4]:
             er = _get(DATA_ENTITY.format(pdb_id=pid, entity_id=eid))
             if er is None:
@@ -232,21 +278,31 @@ def main() -> int:
             poly = (er.json().get("entity_poly") or {})
             seq = (poly.get("pdbx_seq_one_letter_code_can")
                    or poly.get("pdbx_seq_one_letter_code") or "")
-            res = has_earlier_homolog(seq, cutoff)
+            res = earlier_homolog_identity(seq, cutoff)
             if res is None:
                 continue
-            earlier = bool(earlier) or res
-            if earlier:
+            ident_val = 0.0 if res is False else (1.0 if res is True else float(res))
+            best_identity = max(best_identity, ident_val)
+            earlier = (earlier or 0.0) if earlier is not None else 0.0
+            earlier = max(earlier, ident_val)
+            if ident_val >= 0.95:
                 break
         if earlier is None:
             unknown += 1
             continue
-        if earlier:
+        if earlier >= 0.95:
             dropped_identity += 1
             continue
 
+        band = ("<30%" if best_identity < 0.30 else
+                "30-50%" if best_identity < 0.50 else
+                "50-70%" if best_identity < 0.70 else "70-95%")
+        bands[band] = bands.get(band, 0) + 1
         kept.append({"pdb_id": pid, "release": (ej.get("rcsb_accession_info") or {}).get("initial_release_date"),
                      "resolution": (info.get("resolution_combined") or [None])[0],
+                     "max_identity_to_earlier": round(best_identity, 3),
+                     "identity_band": band,
+                     "scored_ligand": ligs[0]["comp_id"],
                      "ligands": ligs})
         if i % 25 == 0:
             print(f"    {i}/{len(pool)} — 유지 {len(kept)} · 리간드 탈락 {dropped_ligand} "
@@ -258,16 +314,20 @@ def main() -> int:
     stats = {
         "model": args.model, "cutoff": cutoff, "until": args.until,
         "max_resolution": args.max_res, "min_heavy_atoms": args.min_heavy,
+        "max_heavy_atoms": args.max_heavy if args.drug_like else None,
+        "drug_like_filter": bool(args.drug_like),
         "n_entries_after_cutoff": total,
         "sample": {"n": len(pool), "checked": checked, "kept": len(kept),
                    "dropped_no_real_ligand": dropped_ligand,
                    "dropped_identity_95_to_earlier": dropped_identity,
                    "undetermined": unknown},
+        "identity_bands": bands,
         "keep_rate": round(rate, 4),
         "estimated_eligible_entries": est,
         "s1_feasible_n50": est >= 50,
-        "note": "동일성 탈락은 95% 클러스터에 컷오프 이전 entry 가 있는 경우. "
-                "구간별(30~50/50~70/70~95%) 분할은 다음 단계.",
+        "note": "동일성 탈락 = 컷오프 이전에 서열 동일성 95% 이상인 entry 가 있는 "
+                "경우. identity_bands 는 남은 것들의 '이전 구조와의 최대 동일성' "
+                "구간이며, 낮을수록 템플릿 복사에 불리하다.",
     }
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
