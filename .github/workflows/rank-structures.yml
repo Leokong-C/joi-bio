@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "rank(구조 순위) · timesplit(집합 집계) · nullbase(널 베이스라인)"
+        description: "rank · timesplit · nullbase · boltzinput(예측 입력 만들기)"
         required: false
         default: "rank"
       model:
@@ -91,6 +91,16 @@ jobs:
           python -u scripts/null_template_baseline.py \
             --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
             --out out/null_template_baseline.json 2>&1 | tee logs/nullbase.log
+
+      - name: 예측 입력 만들기 (서열 + SMILES)
+        if: inputs.mode == 'boltzinput'
+        shell: bash
+        run: |
+          mkdir -p logs out
+          set -o pipefail
+          python -u scripts/build_boltz_inputs.py \
+            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
+            --out out/boltz_inputs.jsonl 2>&1 | tee logs/boltzinput.log
 
       - name: 결과를 ci-results 로
         if: always()
