@@ -172,7 +172,12 @@ def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) ->
 
     rmsd, how = rmsd_with_fallback(pmol, tmol)
     if rmsd is None:
-        return {**out, "status": "RMSD 계산 실패(채점 불가)", "ca_rmsd": round(ca_rmsd, 3)}
+        from rdkit import Chem
+        return {**out, "status": "RMSD 계산 실패(채점 불가)",
+                "ca_rmsd": round(ca_rmsd, 3),
+                "pred_atoms": pmol.GetNumAtoms(), "truth_atoms": tmol.GetNumAtoms(),
+                "pred_smiles": Chem.MolToSmiles(Chem.RemoveHs(pmol, sanitize=False)),
+                "truth_smiles": Chem.MolToSmiles(Chem.RemoveHs(tmol, sanitize=False))}
     return {**out, "status": "채점됨", "ca_rmsd": round(ca_rmsd, 3),
             "pocket_ca_rmsd": round(pocket_rmsd, 3), "n_ca_pairs": int(n_pairs),
             "rmsd": round(rmsd, 3), "rmsd_method": how,
