@@ -1,0 +1,189 @@
+{"pdb_id": "10QG", "comp_id": "DAN", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 13.52, "pocket_ca_rmsd": 1.753, "n_ca_pairs": 16, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "10UF", "comp_id": "PAP", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 19.875, "pocket_ca_rmsd": 0.827, "n_ca_pairs": 28, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "10ZG", "comp_id": "NOV", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.331, "pocket_ca_rmsd": 1.145, "n_ca_pairs": 16, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "10ZI", "comp_id": "LAE", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 15.056, "pocket_ca_rmsd": 0.608, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "11BM", "comp_id": "LAE", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 14.978, "pocket_ca_rmsd": 0.506, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "11EJ", "comp_id": "MPO", "identity_band": "<30%", "buffer_like": true, "status": "채점됨", "ca_rmsd": 1.181, "pocket_ca_rmsd": 1.328, "n_ca_pairs": 33, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "11HY", "comp_id": "PEF", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 15.453, "pocket_ca_rmsd": 11.02, "n_ca_pairs": 107, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "11MQ", "comp_id": "A1DMM", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.744, "pocket_ca_rmsd": 0.744, "n_ca_pairs": 104, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "13FI", "comp_id": "ADN", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 20.092, "pocket_ca_rmsd": 0.987, "n_ca_pairs": 28, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "13GN", "comp_id": "1GP", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.34, "pocket_ca_rmsd": 1.146, "n_ca_pairs": 46, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "20YI", "comp_id": "GYP", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 17.994, "pocket_ca_rmsd": 11.914, "n_ca_pairs": 15, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21CF", "comp_id": "A1E1Y", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 22.359, "pocket_ca_rmsd": 17.685, "n_ca_pairs": 83, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21HO", "comp_id": "A1E2V", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.983, "pocket_ca_rmsd": 1.372, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21KV", "comp_id": "A1E2W", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 21.97, "pocket_ca_rmsd": 12.47, "n_ca_pairs": 69, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21KW", "comp_id": "A1E2Y", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.438, "pocket_ca_rmsd": 1.498, "n_ca_pairs": 56, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21LE", "comp_id": "I4E", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.232, "pocket_ca_rmsd": 1.614, "n_ca_pairs": 38, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21WF", "comp_id": "92L", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 23.036, "pocket_ca_rmsd": 12.816, "n_ca_pairs": 85, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21ZE", "comp_id": "F8W", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.026, "pocket_ca_rmsd": 1.5, "n_ca_pairs": 14, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "21ZF", "comp_id": "A1MDH", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.5, "pocket_ca_rmsd": 1.396, "n_ca_pairs": 16, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "22GA", "comp_id": "A3P", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 11.909, "pocket_ca_rmsd": 8.811, "n_ca_pairs": 88, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "22ZW", "comp_id": "P", "identity_band": "70-95%", "status": "실제 구조에 채점 리간드 없음"}
+{"pdb_id": "23KS", "comp_id": "SAO", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.414, "pocket_ca_rmsd": 0.878, "n_ca_pairs": 58, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "24AQ", "comp_id": "C5P", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 17.552, "pocket_ca_rmsd": 7.445, "n_ca_pairs": 51, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "24BS", "comp_id": "D5M", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 20.847, "pocket_ca_rmsd": 7.443, "n_ca_pairs": 50, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "24BU", "comp_id": "DGP", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 18.196, "pocket_ca_rmsd": 7.556, "n_ca_pairs": 50, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "24ZP", "comp_id": "B3P", "identity_band": "30-50%", "buffer_like": true, "status": "채점됨", "ca_rmsd": 15.362, "pocket_ca_rmsd": 11.184, "n_ca_pairs": 33, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "25UB", "comp_id": "UV3", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 19.996, "pocket_ca_rmsd": 14.361, "n_ca_pairs": 87, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "25UE", "comp_id": "UV3", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 21.022, "pocket_ca_rmsd": 12.786, "n_ca_pairs": 79, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "27JO", "comp_id": "MK1", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.901, "pocket_ca_rmsd": 1.636, "n_ca_pairs": 23, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "27JX", "comp_id": "A1E05", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 21.367, "pocket_ca_rmsd": 16.342, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "28EH", "comp_id": "A1FBS", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 0.817, "pocket_ca_rmsd": 0.426, "n_ca_pairs": 29, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "28LK", "comp_id": "LPP", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 18.833, "pocket_ca_rmsd": 1.614, "n_ca_pairs": 26, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29KJ", "comp_id": "A1IHK", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.678, "pocket_ca_rmsd": 0.53, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29KX", "comp_id": "A1IHK", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.252, "pocket_ca_rmsd": 1.559, "n_ca_pairs": 23, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29LE", "comp_id": "A1J2Y", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 15.341, "pocket_ca_rmsd": 12.501, "n_ca_pairs": 55, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29MD", "comp_id": "A1J26", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 15.291, "pocket_ca_rmsd": 1.25, "n_ca_pairs": 13, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29MV", "comp_id": "A1JI6", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 18.921, "pocket_ca_rmsd": 11.982, "n_ca_pairs": 110, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29MX", "comp_id": "TOP", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 1.282, "pocket_ca_rmsd": 1.172, "n_ca_pairs": 59, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29OJ", "comp_id": "A1J33", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 12.574, "pocket_ca_rmsd": 0.885, "n_ca_pairs": 20, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29OO", "comp_id": "A1J34", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.728, "pocket_ca_rmsd": 0.681, "n_ca_pairs": 90, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29PW", "comp_id": "PYQ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 13.582, "pocket_ca_rmsd": 0.79, "n_ca_pairs": 20, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29PZ", "comp_id": "6SL", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.084, "pocket_ca_rmsd": 1.829, "n_ca_pairs": 13, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29QU", "comp_id": "A1I3E", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.675, "pocket_ca_rmsd": 0.487, "n_ca_pairs": 62, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29QX", "comp_id": "A1IGO", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.647, "pocket_ca_rmsd": 0.571, "n_ca_pairs": 72, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29RS", "comp_id": "TYZ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.69, "pocket_ca_rmsd": 0.36, "n_ca_pairs": 46, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29RU", "comp_id": "A1I3S", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.685, "pocket_ca_rmsd": 0.556, "n_ca_pairs": 69, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29RW", "comp_id": "A1I21", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.716, "pocket_ca_rmsd": 0.31, "n_ca_pairs": 38, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29ZY", "comp_id": "A1IMR", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 32.116, "pocket_ca_rmsd": 20.36, "n_ca_pairs": 79, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "29ZZ", "comp_id": "A1IMH", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 32.387, "pocket_ca_rmsd": 18.114, "n_ca_pairs": 82, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30CT", "comp_id": "2DB", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 22.953, "pocket_ca_rmsd": 15.684, "n_ca_pairs": 62, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30CW", "comp_id": "2DB", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 0.612, "pocket_ca_rmsd": 0.53, "n_ca_pairs": 64, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30FO", "comp_id": "PMS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.617, "pocket_ca_rmsd": 9.463, "n_ca_pairs": 58, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30HF", "comp_id": "A1J6N", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 14.681, "pocket_ca_rmsd": 10.127, "n_ca_pairs": 82, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30JK", "comp_id": "402", "identity_band": "30-50%", "status": "분자 해석 실패(채점 불가)", "ca_rmsd": 19.927}
+{"pdb_id": "30OB", "comp_id": "A1IGO", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 16.799, "pocket_ca_rmsd": 14.157, "n_ca_pairs": 75, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30OM", "comp_id": "231", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 21.825, "pocket_ca_rmsd": 15.729, "n_ca_pairs": 65, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30PJ", "comp_id": "UYY", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 15.186, "pocket_ca_rmsd": 10.643, "n_ca_pairs": 71, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30PL", "comp_id": "M0W", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 17.004, "pocket_ca_rmsd": 10.83, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30QW", "comp_id": "A1J7A", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 17.27, "pocket_ca_rmsd": 11.96, "n_ca_pairs": 74, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30RD", "comp_id": "A1J7G", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.771, "pocket_ca_rmsd": 7.886, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30SX", "comp_id": "A1J80", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 19.963, "pocket_ca_rmsd": 16.51, "n_ca_pairs": 99, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30SY", "comp_id": "A1J81", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.8, "pocket_ca_rmsd": 1.093, "n_ca_pairs": 32, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30TU", "comp_id": "A1J7U", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 13.979, "pocket_ca_rmsd": 10.952, "n_ca_pairs": 83, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30VA", "comp_id": "A1J7U", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.755, "pocket_ca_rmsd": 0.542, "n_ca_pairs": 76, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30ZO", "comp_id": "PMS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 20.938, "pocket_ca_rmsd": 11.65, "n_ca_pairs": 83, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30ZQ", "comp_id": "A1J75", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 22.406, "pocket_ca_rmsd": 14.932, "n_ca_pairs": 93, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "30ZT", "comp_id": "PMS", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 13.734, "pocket_ca_rmsd": 1.141, "n_ca_pairs": 23, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "32LV", "comp_id": "ACD", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 1.338, "pocket_ca_rmsd": 1.023, "n_ca_pairs": 31, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "32LW", "comp_id": "8XI", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 1.677, "pocket_ca_rmsd": 0.706, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "32MA", "comp_id": "NPS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.545, "pocket_ca_rmsd": 0.691, "n_ca_pairs": 76, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "33CV", "comp_id": "A1KN5", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 15.79, "pocket_ca_rmsd": 9.805, "n_ca_pairs": 91, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "33FE", "comp_id": "CBU", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 1.105, "pocket_ca_rmsd": 0.652, "n_ca_pairs": 55, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "36CA", "comp_id": "A1DI0", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 18.901, "pocket_ca_rmsd": 16.55, "n_ca_pairs": 106, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "36ZL", "comp_id": "3PO", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 16.369, "pocket_ca_rmsd": 9.577, "n_ca_pairs": 20, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "37ET", "comp_id": "GSU", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.903, "pocket_ca_rmsd": 1.035, "n_ca_pairs": 45, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "37LY", "comp_id": "A1CDW", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.274, "pocket_ca_rmsd": 1.314, "n_ca_pairs": 18, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "37TH", "comp_id": "A1AEP", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 1.756, "pocket_ca_rmsd": 7.85, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "38YV", "comp_id": "GUN", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 20.725, "pocket_ca_rmsd": 11.74, "n_ca_pairs": 45, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "39CY", "comp_id": "4NP", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 0.86, "pocket_ca_rmsd": 0.52, "n_ca_pairs": 21, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "39PS", "comp_id": "C5P", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 1.077, "pocket_ca_rmsd": 1.278, "n_ca_pairs": 13, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "43EA", "comp_id": "LBH", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 17.696, "pocket_ca_rmsd": 0.524, "n_ca_pairs": 13, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "44YL", "comp_id": "G5I", "identity_band": "50-70%", "status": "채점됨", "ca_rmsd": 17.653, "pocket_ca_rmsd": 11.326, "n_ca_pairs": 87, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "46DZ", "comp_id": "A8S", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.731, "pocket_ca_rmsd": 13.117, "n_ca_pairs": 75, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "47PO", "comp_id": "BLV", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 1.96, "pocket_ca_rmsd": 1.427, "n_ca_pairs": 58, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FWV", "comp_id": "Q1I", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.326, "pocket_ca_rmsd": 0.227, "n_ca_pairs": 84, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FWX", "comp_id": "IZ7", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.459, "pocket_ca_rmsd": 0.476, "n_ca_pairs": 84, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FX7", "comp_id": "QLL", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.29, "pocket_ca_rmsd": 0.252, "n_ca_pairs": 81, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FYM", "comp_id": "W8N", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.534, "pocket_ca_rmsd": 0.548, "n_ca_pairs": 79, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FZT", "comp_id": "WHZ", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.338, "pocket_ca_rmsd": 0.297, "n_ca_pairs": 80, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7G0C", "comp_id": "WA9", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.409, "pocket_ca_rmsd": 0.374, "n_ca_pairs": 86, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7G0O", "comp_id": "WKW", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.374, "pocket_ca_rmsd": 0.371, "n_ca_pairs": 86, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7G12", "comp_id": "WER", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.419, "pocket_ca_rmsd": 0.378, "n_ca_pairs": 83, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7G15", "comp_id": "WYO", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 0.303, "pocket_ca_rmsd": 0.259, "n_ca_pairs": 81, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQR", "comp_id": "5RG", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.973, "pocket_ca_rmsd": 0.596, "n_ca_pairs": 44, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQS", "comp_id": "ABV", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.934, "pocket_ca_rmsd": 0.633, "n_ca_pairs": 53, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQT", "comp_id": "CHB", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.021, "pocket_ca_rmsd": 0.718, "n_ca_pairs": 43, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQU", "comp_id": "EVE", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.966, "pocket_ca_rmsd": 0.868, "n_ca_pairs": 23, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQW", "comp_id": "0NX", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.088, "pocket_ca_rmsd": 0.972, "n_ca_pairs": 67, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HQZ", "comp_id": "JG8", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.078, "pocket_ca_rmsd": 1.234, "n_ca_pairs": 40, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HR2", "comp_id": "5RG", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.803, "pocket_ca_rmsd": 0.585, "n_ca_pairs": 44, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HR4", "comp_id": "CHB", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.934, "pocket_ca_rmsd": 0.562, "n_ca_pairs": 42, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HR5", "comp_id": "EVE", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 15.213, "pocket_ca_rmsd": 7.325, "n_ca_pairs": 23, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HR7", "comp_id": "8EJ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.899, "pocket_ca_rmsd": 0.567, "n_ca_pairs": 51, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HR9", "comp_id": "56K", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.837, "pocket_ca_rmsd": 0.949, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRA", "comp_id": "FBV", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.928, "pocket_ca_rmsd": 0.728, "n_ca_pairs": 60, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRD", "comp_id": "5H1", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.983, "pocket_ca_rmsd": 0.863, "n_ca_pairs": 48, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRG", "comp_id": "3BZ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.814, "pocket_ca_rmsd": 0.592, "n_ca_pairs": 48, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRH", "comp_id": "DMD", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.954, "pocket_ca_rmsd": 0.506, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRI", "comp_id": "7HQ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.953, "pocket_ca_rmsd": 0.572, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRJ", "comp_id": "MOK", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.896, "pocket_ca_rmsd": 0.878, "n_ca_pairs": 62, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRL", "comp_id": "3AQ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.042, "pocket_ca_rmsd": 0.904, "n_ca_pairs": 51, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRM", "comp_id": "MWP", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.948, "pocket_ca_rmsd": 1.052, "n_ca_pairs": 60, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRP", "comp_id": "4FS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.005, "pocket_ca_rmsd": 0.461, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRR", "comp_id": "3M0", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.735, "pocket_ca_rmsd": 0.739, "n_ca_pairs": 60, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HRZ", "comp_id": "SZY", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.917, "pocket_ca_rmsd": 0.751, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HS0", "comp_id": "T6J", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.935, "pocket_ca_rmsd": 0.861, "n_ca_pairs": 65, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HS1", "comp_id": "A1BMN", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.93, "pocket_ca_rmsd": 0.844, "n_ca_pairs": 67, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HS3", "comp_id": "A1AJ2", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.019, "pocket_ca_rmsd": 1.252, "n_ca_pairs": 41, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HS7", "comp_id": "A1BMO", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.791, "pocket_ca_rmsd": 0.791, "n_ca_pairs": 64, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HS9", "comp_id": "R60", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.763, "pocket_ca_rmsd": 0.756, "n_ca_pairs": 70, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSA", "comp_id": "W0G", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.892, "pocket_ca_rmsd": 0.802, "n_ca_pairs": 67, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSF", "comp_id": "UV1", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.018, "pocket_ca_rmsd": 0.906, "n_ca_pairs": 61, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSG", "comp_id": "W17", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.87, "pocket_ca_rmsd": 0.808, "n_ca_pairs": 42, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSH", "comp_id": "ZC9", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.924, "pocket_ca_rmsd": 0.741, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSJ", "comp_id": "PK4", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.787, "pocket_ca_rmsd": 0.684, "n_ca_pairs": 65, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSK", "comp_id": "A1BMQ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.003, "pocket_ca_rmsd": 0.927, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSM", "comp_id": "LQP", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.045, "pocket_ca_rmsd": 0.675, "n_ca_pairs": 61, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSO", "comp_id": "A1AJ9", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.836, "pocket_ca_rmsd": 0.819, "n_ca_pairs": 42, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSP", "comp_id": "O1D", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.009, "pocket_ca_rmsd": 0.867, "n_ca_pairs": 59, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSQ", "comp_id": "WNS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.168, "pocket_ca_rmsd": 0.835, "n_ca_pairs": 65, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSR", "comp_id": "6SU", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.921, "pocket_ca_rmsd": 0.981, "n_ca_pairs": 50, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSS", "comp_id": "YDG", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.048, "pocket_ca_rmsd": 0.858, "n_ca_pairs": 61, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSU", "comp_id": "A1BMS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.978, "pocket_ca_rmsd": 0.862, "n_ca_pairs": 68, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSV", "comp_id": "JGY", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.844, "pocket_ca_rmsd": 0.968, "n_ca_pairs": 42, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSW", "comp_id": "A1A4A", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.912, "pocket_ca_rmsd": 0.718, "n_ca_pairs": 70, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSY", "comp_id": "WNY", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.918, "pocket_ca_rmsd": 1.015, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HSZ", "comp_id": "KB3", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.889, "pocket_ca_rmsd": 1.051, "n_ca_pairs": 39, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT0", "comp_id": "A1BMT", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 19.567, "pocket_ca_rmsd": 11.09, "n_ca_pairs": 69, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT1", "comp_id": "RXS", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.982, "pocket_ca_rmsd": 0.889, "n_ca_pairs": 21, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT3", "comp_id": "NVJ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.146, "pocket_ca_rmsd": 0.735, "n_ca_pairs": 61, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT5", "comp_id": "NZJ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.021, "pocket_ca_rmsd": 0.885, "n_ca_pairs": 28, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT7", "comp_id": "GVV", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.005, "pocket_ca_rmsd": 0.824, "n_ca_pairs": 59, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HT9", "comp_id": "A1BFZ", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.85, "pocket_ca_rmsd": 0.908, "n_ca_pairs": 45, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTA", "comp_id": "A1BMW", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 18.85, "pocket_ca_rmsd": 13.202, "n_ca_pairs": 72, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTB", "comp_id": "LL0", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.922, "pocket_ca_rmsd": 0.774, "n_ca_pairs": 60, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTH", "comp_id": "UWV", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.964, "pocket_ca_rmsd": 0.654, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTI", "comp_id": "U1X", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.842, "pocket_ca_rmsd": 1.009, "n_ca_pairs": 50, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTJ", "comp_id": "K0G", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.009, "pocket_ca_rmsd": 0.675, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTL", "comp_id": "W1P", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 18.711, "pocket_ca_rmsd": 15.655, "n_ca_pairs": 52, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTO", "comp_id": "UUY", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.006, "pocket_ca_rmsd": 0.781, "n_ca_pairs": 60, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTQ", "comp_id": "A1ANC", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.939, "pocket_ca_rmsd": 1.087, "n_ca_pairs": 28, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTR", "comp_id": "GT7", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.893, "pocket_ca_rmsd": 0.764, "n_ca_pairs": 63, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTU", "comp_id": "U2R", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 20.378, "pocket_ca_rmsd": 12.963, "n_ca_pairs": 42, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HTY", "comp_id": "A1BM2", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.873, "pocket_ca_rmsd": 0.85, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HU1", "comp_id": "A1BM3", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.079, "pocket_ca_rmsd": 0.933, "n_ca_pairs": 68, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HU2", "comp_id": "A1BM4", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.863, "pocket_ca_rmsd": 0.655, "n_ca_pairs": 66, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HU3", "comp_id": "ZUG", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.048, "pocket_ca_rmsd": 0.919, "n_ca_pairs": 64, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HU4", "comp_id": "WN4", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 0.866, "pocket_ca_rmsd": 0.937, "n_ca_pairs": 41, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7HUB", "comp_id": "A1BM5", "identity_band": "30-50%", "status": "채점됨", "ca_rmsd": 1.008, "pocket_ca_rmsd": 0.595, "n_ca_pairs": 57, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{
+  "n_pred": 159,
+  "n_scored": 155,
+  "n_success": 155,
+  "success_rate": 1.0,
+  "median_rmsd": 0.0,
+  "by_band": {
+    "30-50%": {
+      "n": 106,
+      "success": 106
+    },
+    "50-70%": {
+      "n": 9,
+      "success": 9
+    },
+    "70-95%": {
+      "n": 22,
+      "success": 22
+    },
+    "<30%": {
+      "n": 18,
+      "success": 18
+    }
+  },
+  "n_buffer_like_excluded": 2,
+  "not_scored": {
+    "실제 구조에 채점 리간드 없음": 1,
+    "분자 해석 실패(채점 불가)": 1
+  }
+}
