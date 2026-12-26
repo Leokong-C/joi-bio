@@ -1,0 +1,23 @@
+{"pdb_id": "11EJ", "comp_id": "MPO", "identity_band": "<30%", "status": "채점됨", "ca_rmsd": 1.181, "n_ca_pairs": 41, "rmsd": 23.75, "success": false}
+{"pdb_id": "29MD", "comp_id": "A1J26", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 15.291, "n_ca_pairs": 119, "rmsd": 5.241, "success": false}
+{"pdb_id": "7FYM", "comp_id": "W8N", "identity_band": "70-95%", "status": "RMSD 계산 실패(채점 불가)", "ca_rmsd": 0.5340853748118582}
+{
+  "n_pred": 3,
+  "n_scored": 2,
+  "n_success": 0,
+  "success_rate": 0.0,
+  "median_rmsd": 14.4955,
+  "by_band": {
+    "70-95%": {
+      "n": 1,
+      "success": 0
+    },
+    "<30%": {
+      "n": 1,
+      "success": 0
+    }
+  },
+  "not_scored": {
+    "RMSD 계산 실패(채점 불가)": 1
+  }
+}
