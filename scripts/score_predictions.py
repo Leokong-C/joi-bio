@@ -119,7 +119,7 @@ def score_one(entry: dict, pred: Path, cache: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--eval-set", default="exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl")
+    ap.add_argument("--eval-set", default="exp/TIMESPLIT/boltz_inputs.jsonl")
     ap.add_argument("--pred-dir", required=True,
                     help="예측 구조 디렉터리. 파일 이름이 <PDBID>_<COMPID> 로 시작해야 한다.")
     ap.add_argument("--out", default="exp/TIMESPLIT/scores.json")
@@ -128,8 +128,14 @@ def main() -> int:
 
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
-    entries = {f"{json.loads(l)['pdb_id']}_{json.loads(l)['comp_id']}": json.loads(l)
-               for l in Path(a.eval_set).read_text().splitlines() if l.strip()}
+    entries = {}
+    for line in Path(a.eval_set).read_text().splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)
+        # 평가 집합 파일은 `scored_ligand`, 예측 입력 파일은 `comp_id` 로 적는다.
+        e["comp_id"] = e.get("comp_id") or e.get("scored_ligand")
+        entries[f"{e['pdb_id']}_{e['comp_id']}"] = e
 
     preds: dict[str, Path] = {}
     for p in sorted(Path(a.pred_dir).rglob("*")):

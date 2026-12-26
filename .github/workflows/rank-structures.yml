@@ -109,7 +109,7 @@ jobs:
           mkdir -p logs out
           set -o pipefail
           python -u scripts/score_predictions.py \
-            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
+            --eval-set exp/TIMESPLIT/boltz_inputs.jsonl \
             --pred-dir exp/TIMESPLIT/pred \
             --out out/scores.json 2>&1 | tee logs/score.log
 
