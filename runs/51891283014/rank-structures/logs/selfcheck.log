@@ -1,0 +1,20 @@
+{"pdb_id": "11EJ", "comp_id": "MPO", "identity_band": "<30%", "buffer_like": true, "status": "원자 수 불일치(채점 불가)", "ca_rmsd": 1.181, "n_pred": 28, "n_mol": 13}
+{"pdb_id": "29MD", "comp_id": "A1J26", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 15.291, "pocket_ca_rmsd": 1.25, "n_ca_pairs": 13, "rmsd": 0.0, "rmsd_method": "CalcRMS", "success": true}
+{"pdb_id": "7FYM", "comp_id": "W8N", "identity_band": "70-95%", "status": "원자 수 불일치(채점 불가)", "ca_rmsd": 0.534, "n_pred": 34, "n_mol": 18}
+{
+  "n_pred": 3,
+  "n_scored": 1,
+  "n_success": 1,
+  "success_rate": 1.0,
+  "median_rmsd": 0.0,
+  "by_band": {
+    "70-95%": {
+      "n": 1,
+      "success": 1
+    }
+  },
+  "n_buffer_like_excluded": 0,
+  "not_scored": {
+    "원자 수 불일치(채점 불가)": 2
+  }
+}

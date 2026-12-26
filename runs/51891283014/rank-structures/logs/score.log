@@ -1,0 +1,20 @@
+{"pdb_id": "11EJ", "comp_id": "MPO", "identity_band": "<30%", "buffer_like": true, "status": "채점됨", "ca_rmsd": 1.181, "pocket_ca_rmsd": 1.328, "n_ca_pairs": 33, "rmsd": 23.334, "rmsd_method": "CalcRMS", "success": false}
+{"pdb_id": "29MD", "comp_id": "A1J26", "identity_band": "70-95%", "status": "채점됨", "ca_rmsd": 15.291, "pocket_ca_rmsd": 1.25, "n_ca_pairs": 13, "rmsd": 6.719, "rmsd_method": "CalcRMS", "success": false}
+{"pdb_id": "7FYM", "comp_id": "W8N", "identity_band": "70-95%", "status": "RMSD 계산 실패(채점 불가)", "ca_rmsd": 0.534, "pred_atoms": 18, "truth_atoms": 18, "pred_smiles": "Cc1ccc(C(=O)CC(C)(C)CC(=O)O)cc1Br", "truth_smiles": "CC1CCC(C(O)CC(C)(C)CC([O-])O)CC1Br"}
+{
+  "n_pred": 3,
+  "n_scored": 1,
+  "n_success": 0,
+  "success_rate": 0.0,
+  "median_rmsd": 6.719,
+  "by_band": {
+    "70-95%": {
+      "n": 1,
+      "success": 0
+    }
+  },
+  "n_buffer_like_excluded": 1,
+  "not_scored": {
+    "RMSD 계산 실패(채점 불가)": 1
+  }
+}
