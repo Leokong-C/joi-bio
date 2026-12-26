@@ -1,0 +1,807 @@
+[
+  {
+    "pdb_id": "7HR5",
+    "comp_id": "EVE",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30OM",
+    "comp_id": "231",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29ZZ",
+    "comp_id": "A1IMH",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30FO",
+    "comp_id": "PMS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTL",
+    "comp_id": "W1P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30JK",
+    "comp_id": "402",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTA",
+    "comp_id": "A1BMW",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "13GN",
+    "comp_id": "1GP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTU",
+    "comp_id": "U2R",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21WF",
+    "comp_id": "92L",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30PL",
+    "comp_id": "M0W",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21KV",
+    "comp_id": "A1E2W",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT0",
+    "comp_id": "A1BMT",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29KX",
+    "comp_id": "A1IHK",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQS",
+    "comp_id": "ABV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HS1",
+    "comp_id": "A1BMN",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT5",
+    "comp_id": "NZJ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSA",
+    "comp_id": "W0G",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "37ET",
+    "comp_id": "GSU",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29MD",
+    "comp_id": "A1J26",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HS3",
+    "comp_id": "A1AJ2",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "43EA",
+    "comp_id": "LBH",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT3",
+    "comp_id": "NVJ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSY",
+    "comp_id": "WNY",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSM",
+    "comp_id": "LQP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSJ",
+    "comp_id": "PK4",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRM",
+    "comp_id": "MWP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HU1",
+    "comp_id": "A1BM3",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT7",
+    "comp_id": "GVV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRR",
+    "comp_id": "3M0",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "32LV",
+    "comp_id": "ACD",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSQ",
+    "comp_id": "WNS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "33FE",
+    "comp_id": "CBU",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21CF",
+    "comp_id": "A1E1Y",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSW",
+    "comp_id": "A1A4A",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30ZQ",
+    "comp_id": "A1J75",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "11EJ",
+    "comp_id": "MPO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQT",
+    "comp_id": "CHB",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQU",
+    "comp_id": "EVE",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "39PS",
+    "comp_id": "C5P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "46DZ",
+    "comp_id": "A8S",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HR7",
+    "comp_id": "8EJ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "47PO",
+    "comp_id": "BLV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSU",
+    "comp_id": "A1BMS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10ZI",
+    "comp_id": "LAE",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10UF",
+    "comp_id": "PAP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT1",
+    "comp_id": "RXS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30OB",
+    "comp_id": "A1IGO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30ZO",
+    "comp_id": "PMS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21ZE",
+    "comp_id": "F8W",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29OJ",
+    "comp_id": "A1J33",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "22ZW",
+    "comp_id": "P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTR",
+    "comp_id": "GT7",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HUB",
+    "comp_id": "A1BM5",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30TU",
+    "comp_id": "A1J7U",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRD",
+    "comp_id": "5H1",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "11BM",
+    "comp_id": "LAE",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30CW",
+    "comp_id": "2DB",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "20YI",
+    "comp_id": "GYP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRL",
+    "comp_id": "3AQ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7FYM",
+    "comp_id": "W8N",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "39CY",
+    "comp_id": "4NP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "36CA",
+    "comp_id": "A1DI0",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HS9",
+    "comp_id": "R60",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTB",
+    "comp_id": "LL0",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29PZ",
+    "comp_id": "6SL",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "37TH",
+    "comp_id": "A1AEP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRZ",
+    "comp_id": "SZY",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HU3",
+    "comp_id": "ZUG",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HT9",
+    "comp_id": "A1BFZ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQR",
+    "comp_id": "5RG",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21LE",
+    "comp_id": "I4E",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "13FI",
+    "comp_id": "ADN",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSV",
+    "comp_id": "JGY",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "24BU",
+    "comp_id": "DGP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "24BS",
+    "comp_id": "D5M",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7FX7",
+    "comp_id": "QLL",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HR4",
+    "comp_id": "CHB",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSF",
+    "comp_id": "UV1",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30RD",
+    "comp_id": "A1J7G",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "11HY",
+    "comp_id": "PEF",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7G12",
+    "comp_id": "WER",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30SX",
+    "comp_id": "A1J80",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29PW",
+    "comp_id": "PYQ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7G0O",
+    "comp_id": "WKW",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRI",
+    "comp_id": "7HQ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10YP",
+    "comp_id": "A1C87",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21KW",
+    "comp_id": "A1E2Y",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29RS",
+    "comp_id": "TYZ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "32MA",
+    "comp_id": "NPS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSG",
+    "comp_id": "W17",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSS",
+    "comp_id": "YDG",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "37LY",
+    "comp_id": "A1CDW",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7FZT",
+    "comp_id": "WHZ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSR",
+    "comp_id": "6SU",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTJ",
+    "comp_id": "K0G",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "38YV",
+    "comp_id": "GUN",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21HO",
+    "comp_id": "A1E2V",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "23KS",
+    "comp_id": "SAO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30ZT",
+    "comp_id": "PMS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "28EH",
+    "comp_id": "A1FBS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10QG",
+    "comp_id": "DAN",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRP",
+    "comp_id": "4FS",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29OO",
+    "comp_id": "A1J34",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29KJ",
+    "comp_id": "A1IHK",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29LE",
+    "comp_id": "A1J2Y",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTQ",
+    "comp_id": "A1ANC",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "27JO",
+    "comp_id": "MK1",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "24ZP",
+    "comp_id": "B3P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HR9",
+    "comp_id": "56K",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTO",
+    "comp_id": "UUY",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30SY",
+    "comp_id": "A1J81",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30VA",
+    "comp_id": "A1J7U",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRJ",
+    "comp_id": "MOK",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "21ZF",
+    "comp_id": "A1MDH",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HS0",
+    "comp_id": "T6J",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29MV",
+    "comp_id": "A1JI6",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29QU",
+    "comp_id": "A1I3E",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "33CV",
+    "comp_id": "A1KN5",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "22GA",
+    "comp_id": "A3P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30HF",
+    "comp_id": "A1J6N",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HS7",
+    "comp_id": "A1BMO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7G15",
+    "comp_id": "WYO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30PJ",
+    "comp_id": "UYY",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "27JX",
+    "comp_id": "A1E05",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29MX",
+    "comp_id": "TOP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30CT",
+    "comp_id": "2DB",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQW",
+    "comp_id": "0NX",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSK",
+    "comp_id": "A1BMQ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSH",
+    "comp_id": "ZC9",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29RU",
+    "comp_id": "A1I3S",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29QX",
+    "comp_id": "A1IGO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRH",
+    "comp_id": "DMD",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HR2",
+    "comp_id": "5RG",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSZ",
+    "comp_id": "KB3",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "11MQ",
+    "comp_id": "A1DMM",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7FWV",
+    "comp_id": "Q1I",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "25UE",
+    "comp_id": "UV3",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "44YL",
+    "comp_id": "G5I",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10YM",
+    "comp_id": "A1C87",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "32LW",
+    "comp_id": "8XI",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29RW",
+    "comp_id": "A1I21",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7G0C",
+    "comp_id": "WA9",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HU4",
+    "comp_id": "WN4",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "30QW",
+    "comp_id": "A1J7A",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "24AQ",
+    "comp_id": "C5P",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "25UB",
+    "comp_id": "UV3",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HQZ",
+    "comp_id": "JG8",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "10ZG",
+    "comp_id": "NOV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRA",
+    "comp_id": "FBV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "28LK",
+    "comp_id": "LPP",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTI",
+    "comp_id": "U1X",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "36ZL",
+    "comp_id": "3PO",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HRG",
+    "comp_id": "3BZ",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "29ZY",
+    "comp_id": "A1IMR",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSO",
+    "comp_id": "A1AJ9",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HSP",
+    "comp_id": "O1D",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7FWX",
+    "comp_id": "IZ7",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTY",
+    "comp_id": "A1BM2",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HTH",
+    "comp_id": "UWV",
+    "why": "SMILES 없음"
+  },
+  {
+    "pdb_id": "7HU2",
+    "comp_id": "A1BM4",
+    "why": "SMILES 없음"
+  }
+]
