@@ -433,6 +433,16 @@ def ligand_mol(block: str, comp_id: str, cache: Path):
     mol = Chem.MolFromPDBBlock(block, removeHs=True, sanitize=False)
     if mol is None or ref is None:
         return None
+    # **수소를 먼저 떼어낸다.** MolFromPDBBlock 의 removeHs 는 sanitize=False 면
+    # 동작하지 않고, 수소가 남아 있으면 AssignBondOrdersFromTemplate 가 실패해
+    # 방향족 고리가 포화 고리로 읽힌다 — 그러면 같은 분자인데도 RMSD 가
+    # 계산되지 않는다(7FYM: 정답이 CC1CCC(...)로 읽혔다).
+    if any(a.GetAtomicNum() == 1 for a in mol.GetAtoms()):
+        rw = Chem.RWMol(mol)
+        for idx in sorted((a.GetIdx() for a in mol.GetAtoms()
+                           if a.GetAtomicNum() == 1), reverse=True):
+            rw.RemoveAtom(idx)
+        mol = rw.GetMol()
     try:
         mol = AllChem.AssignBondOrdersFromTemplate(ref, mol)
     except (ValueError, RuntimeError):
@@ -440,20 +450,6 @@ def ligand_mol(block: str, comp_id: str, cache: Path):
             Chem.SanitizeMol(mol)
         except Exception:  # noqa: BLE001 — 구조 파일 품질은 우리 손 밖이다
             return None
-    # **수소를 반드시 떼어낸다.** MolFromPDBBlock 의 removeHs 는 sanitize=False
-    # 면 동작하지 않아, 수소가 기탁된 구조는 원자 수가 어긋나 RMSD 가 그냥
-    # 실패한다(7FYM: 예측 18원자 대 정답 34원자 = 18 + 수소 16). 널 베이스라인의
-    # 'RMSD 계산 실패' 9건도 상당수가 이것이었다.
-    try:
-        mol = Chem.RemoveHs(mol, sanitize=False)
-    except (ValueError, RuntimeError):
-        pass
-    if any(a.GetAtomicNum() == 1 for a in mol.GetAtoms()):
-        mol = Chem.RWMol(mol)
-        for idx in sorted((a.GetIdx() for a in mol.GetAtoms()
-                           if a.GetAtomicNum() == 1), reverse=True):
-            mol.RemoveAtom(idx)
-        mol = mol.GetMol()
     return mol
 
 

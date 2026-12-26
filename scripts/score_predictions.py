@@ -109,7 +109,7 @@ def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) ->
         out["buffer_like"] = True
 
     plines = pred_lines(pred)
-    pblock, pxyz = pred_ligand_block(plines)
+    pblock, _ = pred_ligand_block(plines)
     if pblock is None:
         return {**out, "status": "예측에 리간드 없음"}
 
@@ -166,7 +166,7 @@ def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) ->
 
     if self_check:
         # 채점기 자체 검증 — 정답 리간드를 예측 자리에 넣는다. 0 Å 이 나와야 한다.
-        pblock, pxyz = tblock, np.array(list(chosen[2].values()))
+        pblock = tblock
         rot = np.eye(3); cm = cr = np.zeros(3)
 
     tmol = ligand_mol(tblock, comp_id, cache)
@@ -174,12 +174,10 @@ def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) ->
     if tmol is None or pmol is None:
         return {**out, "status": "분자 해석 실패(채점 불가)", "ca_rmsd": round(ca_rmsd, 3)}
 
-    moved = _apply(pxyz, rot, cm, cr)
+    # 좌표는 분자 객체에서 가져온다 — 원본 블록에서 가져오면 수소를 떼어낸 뒤
+    # 원자 수가 어긋난다.
     conf = pmol.GetConformer()
-    if conf.GetNumAtoms() != len(moved):
-        # 수소 제거 등으로 원자 수가 어긋나면 좌표를 믿을 수 없다.
-        return {**out, "status": "원자 수 불일치(채점 불가)", "ca_rmsd": round(ca_rmsd, 3),
-                "n_pred": int(len(moved)), "n_mol": int(conf.GetNumAtoms())}
+    moved = _apply(conf.GetPositions(), rot, cm, cr)
     for i, p in enumerate(moved):
         conf.SetAtomPosition(i, (float(p[0]), float(p[1]), float(p[2])))
 
