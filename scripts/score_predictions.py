@@ -36,6 +36,42 @@ from scripts.null_template_baseline import (  # noqa: E402
 SUCCESS_A = 2.0
 
 
+def rmsd_with_fallback(pmol, tmol) -> tuple[float | None, str]:
+    """대칭 보정 RMSD. CalcRMS 가 실패하면 부분구조 대응으로 직접 센다.
+
+    예측 리간드는 SMILES 에서, 정답은 성분 사전에서 오므로 결합 인식이 조금만
+    달라도 CalcRMS 가 '같은 분자가 아니다'로 떨어진다(시범 3건 중 1건).
+    그런 건을 전부 '채점 불가'로 버리면 쉬운 건만 남아 성적이 부풀 수 있다.
+    """
+    from rdkit import Chem
+    from rdkit.Chem import rdMolAlign
+    r = symm_rmsd(pmol, tmol)
+    if r is not None:
+        return r, "CalcRMS"
+    pc = pmol.GetConformer().GetPositions()
+    tc = tmol.GetConformer().GetPositions()
+    for a, b, swap in ((pmol, tmol, False), (tmol, pmol, True)):
+        try:
+            matches = a.GetSubstructMatches(b, uniquify=False, useChirality=False,
+                                           maxMatches=2000)
+        except (ValueError, RuntimeError):
+            matches = ()
+        best = None
+        for m in matches:
+            if len(m) < min(pmol.GetNumAtoms(), tmol.GetNumAtoms()):
+                continue
+            x = (pc[list(m)], tc) if not swap else (pc, tc[list(m)])
+            if len(x[0]) != len(x[1]):
+                continue
+            d = float(np.sqrt(((x[0] - x[1]) ** 2).sum(1).mean()))
+            if best is None or d < best:
+                best = d
+        if best is not None:
+            return best, "부분구조 대응"
+    # 마지막 수단: 원소별로 가장 가까운 원자끼리(하한값이라 성공 쪽으로 치우친다)
+    return None, "실패"
+
+
 def pred_lines(path: Path) -> list[str]:
     text = path.read_text()
     if path.suffix.lower() in (".cif", ".mmcif"):
@@ -54,7 +90,7 @@ def pred_ligand_block(lines: list[str]) -> tuple[str | None, np.ndarray | None]:
     return "\n".join(keep) + "\nEND\n", xyz
 
 
-def score_one(entry: dict, pred: Path, cache: Path) -> dict:
+def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) -> dict:
     pdb_id, comp_id = entry["pdb_id"], entry["comp_id"]
     out = {"pdb_id": pdb_id, "comp_id": comp_id,
            "identity_band": entry.get("identity_band")}
@@ -69,8 +105,19 @@ def score_one(entry: dict, pred: Path, cache: Path) -> dict:
         return {**out, "status": "실제 좌표 없음"}
 
     tca, pca = chains_ca(tlines), chains_ca(plines)
+
+    # 채점 리간드 사본을 먼저 고른다 — 포켓 기준 중첩에 필요하다.
+    insts0 = ligand_instances(tlines, comp_id)
+    if not insts0:
+        return {**out, "status": "실제 구조에 채점 리간드 없음"}
+
     best = None
     for tk, tv in tca.items():
+        tarr = np.array([x[2] for x in tv])
+        # 이 사슬이 채점 리간드를 감싸고 있는가 — 가장 가까운 사본까지의 거리.
+        dmin = min(np.linalg.norm(np.array(list(at.values()))[:, None, :]
+                                  - tarr[None, :, :], axis=2).min()
+                   for _, at in insts0)
         for pk, pv in pca.items():
             a, b = aligned_ca(pv, tv)
             if len(a) < 30:
@@ -79,40 +126,56 @@ def score_one(entry: dict, pred: Path, cache: Path) -> dict:
             if fit is None or fit[0] is None:
                 continue
             rot, cm, cr, rms, n = fit
-            if best is None or rms < best[0]:
-                best = (rms, n, rot, cm, cr, tk)
+            score = (dmin, rms)
+            if best is None or score < best[0]:
+                best = (score, rms, n, rot, cm, cr, tk, pk, a, b)
     if best is None:
         return {**out, "status": "중첩 실패"}
-    ca_rmsd, n_pairs, rot, cm, cr, tchain = best
+    _, ca_rmsd, n_pairs, rot, cm, cr, tchain, pchain, pa, pb = best
 
-    insts = ligand_instances(tlines, comp_id)
-    if not insts:
-        return {**out, "status": "실제 구조에 채점 리간드 없음", "ca_rmsd": ca_rmsd}
+    # 전체 중첩은 도메인 운동·사슬 길이 차이로 수십 Å 까지 벌어진다.
+    # 포즈 정확도는 **포켓 기준 중첩**으로 재는 것이 표준이다(리간드 12 Å 이내 Cα).
     chain_ca = np.array([x[2] for x in tca[tchain]])
-    chosen = pick_instance(insts, chain_ca)
+    chosen = pick_instance(insts0, chain_ca)
     if chosen is None:
-        return {**out, "status": "채점 리간드 사본 선택 실패", "ca_rmsd": ca_rmsd}
+        return {**out, "status": "채점 리간드 사본 선택 실패"}
+    lig_xyz = np.array(list(chosen[2].values()))
+    near = np.linalg.norm(pb[:, None, :] - lig_xyz[None, :, :], axis=2).min(1) <= 12.0
+    pocket_rmsd = None
+    if near.sum() >= 15:
+        fit = kabsch_trimmed(pa[near], pb[near], keep_min=12)
+        if fit is not None and fit[0] is not None:
+            rot, cm, cr, pocket_rmsd, n_pairs = fit
+    if pocket_rmsd is None:
+        pocket_rmsd = ca_rmsd
+
     tblock = ligand_block(tlines, comp_id, chosen[1])
+
+    if self_check:
+        # 채점기 자체 검증 — 정답 리간드를 예측 자리에 넣는다. 0 Å 이 나와야 한다.
+        pblock, pxyz = tblock, np.array(list(chosen[2].values()))
+        rot = np.eye(3); cm = cr = np.zeros(3)
 
     tmol = ligand_mol(tblock, comp_id, cache)
     pmol = ligand_mol(pblock, comp_id, cache)
     if tmol is None or pmol is None:
-        return {**out, "status": "분자 해석 실패(채점 불가)", "ca_rmsd": ca_rmsd}
+        return {**out, "status": "분자 해석 실패(채점 불가)", "ca_rmsd": round(ca_rmsd, 3)}
 
     moved = _apply(pxyz, rot, cm, cr)
     conf = pmol.GetConformer()
     if conf.GetNumAtoms() != len(moved):
         # 수소 제거 등으로 원자 수가 어긋나면 좌표를 믿을 수 없다.
-        return {**out, "status": "원자 수 불일치(채점 불가)", "ca_rmsd": ca_rmsd,
+        return {**out, "status": "원자 수 불일치(채점 불가)", "ca_rmsd": round(ca_rmsd, 3),
                 "n_pred": int(len(moved)), "n_mol": int(conf.GetNumAtoms())}
     for i, p in enumerate(moved):
         conf.SetAtomPosition(i, (float(p[0]), float(p[1]), float(p[2])))
 
-    rmsd = symm_rmsd(pmol, tmol)
+    rmsd, how = rmsd_with_fallback(pmol, tmol)
     if rmsd is None:
-        return {**out, "status": "RMSD 계산 실패(채점 불가)", "ca_rmsd": ca_rmsd}
+        return {**out, "status": "RMSD 계산 실패(채점 불가)", "ca_rmsd": round(ca_rmsd, 3)}
     return {**out, "status": "채점됨", "ca_rmsd": round(ca_rmsd, 3),
-            "n_ca_pairs": int(n_pairs), "rmsd": round(rmsd, 3),
+            "pocket_ca_rmsd": round(pocket_rmsd, 3), "n_ca_pairs": int(n_pairs),
+            "rmsd": round(rmsd, 3), "rmsd_method": how,
             "success": bool(rmsd <= SUCCESS_A)}
 
 
@@ -124,6 +187,8 @@ def main() -> int:
                     help="예측 구조 디렉터리. 파일 이름이 <PDBID>_<COMPID> 로 시작해야 한다.")
     ap.add_argument("--out", default="exp/TIMESPLIT/scores.json")
     ap.add_argument("--cache", default=".cache/score")
+    ap.add_argument("--self-check", action="store_true",
+                    help="정답 리간드를 예측 자리에 넣어 채점기를 검증한다(0 Å 이어야 한다).")
     a = ap.parse_args()
 
     cache = Path(a.cache)
@@ -147,7 +212,7 @@ def main() -> int:
 
     rows = []
     for key, p in preds.items():
-        r = score_one(entries[key], p, cache)
+        r = score_one(entries[key], p, cache, self_check=a.self_check)
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False), flush=True)
 

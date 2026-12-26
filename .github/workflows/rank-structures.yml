@@ -108,6 +108,12 @@ jobs:
         run: |
           mkdir -p logs out
           set -o pipefail
+          # 자체 검증 먼저 — 정답 리간드를 예측 자리에 넣으면 0 Å 이 나와야 한다.
+          # 채점기를 못 믿으면 성적도 못 믿는다. 캐시를 공유해 비용은 0.
+          python -u scripts/score_predictions.py \
+            --eval-set exp/TIMESPLIT/boltz_inputs.jsonl \
+            --pred-dir exp/TIMESPLIT/pred --self-check \
+            --out out/selfcheck.json 2>&1 | tee logs/selfcheck.log
           python -u scripts/score_predictions.py \
             --eval-set exp/TIMESPLIT/boltz_inputs.jsonl \
             --pred-dir exp/TIMESPLIT/pred \
