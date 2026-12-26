@@ -1,0 +1,54 @@
+[1] 벤치마크 리간드 ['roxadustat', 'vadadustat', 'daprodustat', 'molidustat']
+    [+] 벤치마크 확보: roxadustat → CHEMBL2338329
+    [+] 벤치마크 확보: vadadustat → CHEMBL3646221
+    [+] 벤치마크 확보: daprodustat → CHEMBL3544988
+    [+] 벤치마크 확보: molidustat → CHEMBL3646118
+    roxadustat       → CHEMBL2338329  Cc1nc(C(=O)NCC(=O)O)c(O)c2ccc(Oc3ccccc3)cc12
+    vadadustat       → CHEMBL3646221  O=C(O)CNC(=O)c1ncc(-c2cccc(Cl)c2)cc1O
+    daprodustat      → CHEMBL3544988  O=C(O)CNC(=O)C1C(=O)N(C2CCCCC2)C(=O)N(C2CCCCC2)C1=O
+    molidustat       → CHEMBL3646118  O=c1c(-n2ccnn2)c[nH]n1-c1cc(N2CCOCC2)ncn1
+
+[2] Q9GZT9 구조 전수 평가 (최대 30개)
+    RCSB 검색 25건 (쿼리 형태 1)
+    RCSB 후보 25개
+      6QGV  J2H   heavy  38  res 1.4  유사도 0.140
+      6YW1  DTY   heavy  12  res 1.46  유사도 0.161
+      6YW4  DTY   heavy  12  res 1.53  유사도 0.161
+      4BQY  FNT   heavy  20  res 1.53  유사도 0.367
+      6NMQ  KU1   heavy  18  res 1.58  유사도 0.373
+      2HBT  UN9   heavy  19  res 1.6  유사도 0.549
+      2G19  4HG   heavy  19  res 1.7  유사도 0.463
+      3OUI  42Z   heavy  18  res 1.7  유사도 0.333
+      5LB6  UN9   heavy  19  res 1.7  유사도 0.549
+      5LBB  UN9   heavy  19  res 1.7  유사도 0.549
+      4UWD  UN9   heavy  19  res 1.72  유사도 0.549
+      5LBE  UN9   heavy  19  res 1.75  유사도 0.549
+      4BQW  QNM   heavy  20  res 1.79  유사도 0.339
+      4BQX  UN9   heavy  19  res 1.79  유사도 0.549
+      6ZBO  QEQ   heavy  23  res 1.79  유사도 0.569
+      6YVX  2JP   heavy  18  res 1.8  유사도 0.258
+
+[3] 순위 — 파이프라인 선택 기준 (유사도 구간 → 해상도 → 유사도)
+      순위 PDB    리간드        해상도     유사도    구간
+       1 2HBT   UN9        1.6   0.549     0  ← 치료군
+       2 5LB6   UN9        1.7   0.549     0
+       3 5LBB   UN9        1.7   0.549     0
+       4 4UWD   UN9       1.72   0.549     0
+       5 2G19   4HG        1.7   0.463     0
+       6 6ZBO   QEQ       1.79   0.569     0
+       7 5LBE   UN9       1.75   0.549     0
+       8 4BQX   UN9       1.79   0.549     0
+       9 4BQY   FNT       1.53   0.367     1
+      10 6NMQ   KU1       1.58   0.373     1
+      11 3OUI   42Z        1.7   0.333     1
+      12 4BQW   QNM       1.79   0.339     1
+      13 6YVX   2JP        1.8   0.258     1
+      14 6QGV   J2H        1.4   0.140     2
+      15 6YW1   DTY       1.46   0.161     2
+      16 6YW4   DTY       1.53   0.161     2  ← 대조군 후보
+
+[4] 양팔 제안
+    치료군  2HBT  UN9  res 1.6  유사도 0.549
+    대조군  6YW4  DTY  res 1.53  유사도 0.161
+    유사도 차이 0.388
+    → out/structure_ranking_EGLN1.json
