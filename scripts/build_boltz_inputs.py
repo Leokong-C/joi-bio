@@ -30,7 +30,9 @@ def smiles_of(comp_id: str) -> str | None:
     desc = (r.json().get("rcsb_chem_comp_descriptor") or {})
     # 표준 SMILES 가 여러 프로그램 것으로 들어 있다. OpenEye/CACTVS 중 아무
     # 것이나 쓰되 이성질체 표기가 있는 쪽을 먼저 고른다.
-    for key in ("smilesstereo", "smiles"):
+    # 키는 대문자다: SMILES_stereo / SMILES. 소문자로 찾으면 전부 '없음'이
+    # 된다(실행 51888475394 에서 161건 전부 그렇게 날아갔다).
+    for key in ("SMILES_stereo", "SMILES", "smiles_stereo", "smiles"):
         v = desc.get(key)
         if isinstance(v, str) and v:
             return v
