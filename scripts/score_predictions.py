@@ -35,6 +35,17 @@ from scripts.null_template_baseline import (  # noqa: E402
 
 SUCCESS_A = 2.0
 
+# 결정화 첨가제(완충액·침전제)는 결합 리간드가 아니다 — 그 자리를 맞히는 일에
+# 생물학적 의미가 없어 머릿수 성적에서 따로 센다. 시범 3건 중 1건(11EJ/MPO =
+# MOPS 완충액)이 이것이라 드러났다. 161건 중 2건뿐이라 결론은 바뀌지 않는다.
+BUFFER_LIKE = {
+    "MPO", "MES", "EPE", "TRS", "B3P", "BTB", "TAM", "NHE", "CXS",
+    "PGE", "PG4", "1PE", "P6G", "PEG", "2PE", "XPE", "7PE", "12P", "15P",
+    "EDO", "GOL", "PGO", "DMS", "IMD", "CIT", "FLC", "ACT", "ACY", "FMT",
+    "MRD", "MPD", "BU1", "BU3", "BME", "DTT", "DTU", "SIN", "IPA", "TAR",
+    "MLA", "MLI", "SPM", "SPD", "HEZ", "PDO", "PGR", "SBT", "EOH", "MOH",
+}
+
 
 def rmsd_with_fallback(pmol, tmol) -> tuple[float | None, str]:
     """대칭 보정 RMSD. CalcRMS 가 실패하면 부분구조 대응으로 직접 센다.
@@ -94,6 +105,8 @@ def score_one(entry: dict, pred: Path, cache: Path, self_check: bool = False) ->
     pdb_id, comp_id = entry["pdb_id"], entry["comp_id"]
     out = {"pdb_id": pdb_id, "comp_id": comp_id,
            "identity_band": entry.get("identity_band")}
+    if comp_id.upper() in BUFFER_LIKE:
+        out["buffer_like"] = True
 
     plines = pred_lines(pred)
     pblock, pxyz = pred_ligand_block(plines)
@@ -221,7 +234,8 @@ def main() -> int:
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False), flush=True)
 
-    scored = [r for r in rows if r["status"] == "채점됨"]
+    scored_all = [r for r in rows if r["status"] == "채점됨"]
+    scored = [r for r in scored_all if not r.get("buffer_like")]
     ok = [r for r in scored if r["success"]]
     bands: dict[str, list] = {}
     for r in scored:
@@ -232,6 +246,7 @@ def main() -> int:
         "median_rmsd": float(np.median([r["rmsd"] for r in scored])) if scored else None,
         "by_band": {k: {"n": len(v), "success": sum(1 for x in v if x["success"])}
                     for k, v in sorted(bands.items())},
+        "n_buffer_like_excluded": len(scored_all) - len(scored),
         "not_scored": {},
         "rows": rows,
     }
