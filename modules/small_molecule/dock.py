@@ -165,16 +165,88 @@ def strip_monatomic_ions(
     return out, sorted(set(removed))
 
 
-def _record_metal_stripped(pdbqt: Path, removed: list[str]) -> None:
-    """촉매 금속을 뺐다는 사실을 수용체 옆에 남긴다. 보고서가 읽어 간다."""
+def _record_metal_stripped(pdbqt: Path, removed: list[str],
+                           reinserted: list[str] | None = None) -> None:
+    """촉매 금속 처리 결과를 수용체 옆에 남긴다. 보고서가 읽어 간다."""
+    reinserted = reinserted or []
+    still_missing = [m for m in removed if m not in reinserted]
+    note = ("촉매 금속을 제거하고 변환했다. 금속 배위는 모델링되지 않으므로 "
+            "절대값 해석에 반영할 것.")
+    if reinserted:
+        note = (f"obabel 변환은 금속 없이 하고 {', '.join(reinserted)} 를 PDBQT 에 "
+                "다시 넣었다. 금속 원자는 수용체에 있다. "
+                "다만 Vina 에는 정전기 항이 없어 배위 결합 자체는 "
+                "수소결합 항으로만 근사된다.")
     try:
         (pdbqt.parent / "metal_stripped.json").write_text(
-            json.dumps({"metal_stripped": True, "removed": removed,
-                        "note": "촉매 금속을 제거하고 변환했다. 금속 배위는 "
-                                "모델링되지 않으므로 절대값 해석에 반영할 것."},
+            json.dumps({"metal_stripped": bool(still_missing),
+                        "removed": removed,
+                        "reinserted": reinserted,
+                        "still_missing": still_missing,
+                        "note": note},
                        ensure_ascii=False, indent=2))
     except Exception:
         pass
+
+
+# 금속 이온에 매길 형식 전하. Vina 의 스코어 함수에는 정전기 항이 없으므로
+# 이 값은 채점에 쓰이지 않는다(원자 타입과 위치만 쓰인다). PDBQT 형식을
+# 채우기 위한 값이고, 다른 도구가 이 파일을 읽을 때를 위해 형식 전하로 둔다.
+METAL_FORMAL_CHARGE = {"CU1": 1.0, "NA": 1.0, "K": 1.0}
+
+
+def _reinsert_catalytic_metals(pdbqt: Path, pdb: Path) -> list[str]:
+    """금속을 뺀 채 변환한 PDBQT 에 촉매 금속 원자를 다시 넣는다.
+
+    왜
+      2026-12-25 EGLN1(PHD2, 2HBT)에서 obabel 이 Fe2+ 를 남긴 채로는 변환에
+      실패해 폴백이 철을 지웠다. 철 배위가 결합의 본질인 타깃에서 철 없는
+      수용체로 도킹하면 "금속 배위를 채점 못 한다"가 아니라 "금속이 거기
+      없다"를 재는 것이 된다 — 그 두 가지는 전혀 다른 결론이다.
+
+    어떻게
+      깨지는 것은 obabel 의 Gasteiger 전하 할당뿐이다. 그러니 변환은 금속
+      없이 끝내고, 금속 원자 줄만 PDBQT 에 직접 덧붙인다. Vina 가 받는
+      AD4 타입(FE·ZN·MG…)을 쓰고 전하는 형식 전하로 적는다.
+      Vina 는 금속을 수소결합 주개 쪽으로 취급하므로, 배위하는 받개 원자가
+      가까이 오면 점수에 반영된다.
+    """
+    added = []
+    lines = []
+    for line in pdb.read_text().splitlines():
+        if not line.startswith("HETATM"):
+            continue
+        res = line[17:20].strip().upper()
+        if res not in CATALYTIC_METALS:
+            continue
+        el = (line[76:78].strip().upper() or res)[:2]
+        if el not in AD4_RECEPTOR_TYPES:
+            el = res[:2]
+        if el not in AD4_RECEPTOR_TYPES:
+            continue
+        # AutoDock 타입은 대소문자를 가린다. 금속은 원소 기호 표기(Fe·Zn·Mg)만
+        # 받는다 — 2026-12-25 실행 51766518955 에서 FE 로 썼다가 Vina 파서가
+        # "Atom type FE is not a valid AutoDock type" 으로 거부했다.
+        ad4 = el.capitalize() if len(el) == 2 else el
+        q = METAL_FORMAL_CHARGE.get(res, 2.0)
+        lines.append(
+            f"{line[:54]:<54s}{1.00:6.2f}{0.00:6.2f}    {q:+6.3f} {ad4:<2s}"
+        )
+        added.append(f"{res}{line[22:26].strip()}")
+    if not lines:
+        return []
+
+    body = pdbqt.read_text().splitlines()
+    out, inserted = [], False
+    for line in body:
+        if not inserted and line.startswith(("TER", "END")):
+            out.extend(lines)
+            inserted = True
+        out.append(line)
+    if not inserted:
+        out.extend(lines)
+    pdbqt.write_text("\n".join(out) + "\n")
+    return sorted(set(added))
 
 
 def prep_receptor(pdb: Path, pdbqt: Path) -> bool:
@@ -203,10 +275,8 @@ def prep_receptor(pdb: Path, pdbqt: Path) -> bool:
             print(f"    단원자 이온 {len(removed)}개 제외: {', '.join(removed)}",
                   flush=True)
         if not keep_catalytic:
-            print("    [!] 촉매 금속까지 제외하고 재시도한다 — 금속 배위가 "
-                  "모델링되지 않는다. 절대값 해석에 반드시 반영할 것.",
-                  file=sys.stderr, flush=True)
-            _record_metal_stripped(pdbqt, removed)
+            print("    [!] 촉매 금속을 뺀 채로 변환하고, 변환 뒤 금속 원자를 "
+                  "PDBQT 에 다시 넣는다.", file=sys.stderr, flush=True)
 
         cmd = [
             "obabel", str(src), "-O", str(pdbqt),
@@ -220,6 +290,15 @@ def prep_receptor(pdb: Path, pdbqt: Path) -> bool:
 
         size = pdbqt.stat().st_size if pdbqt.exists() else 0
         if r.returncode == 0 and size > 0:
+            if not keep_catalytic:
+                back = _reinsert_catalytic_metals(pdbqt, pdb)
+                if back:
+                    print(f"    촉매 금속 {len(back)}개를 PDBQT 에 복원: "
+                          f"{', '.join(back)}", flush=True)
+                else:
+                    print("    [!] 촉매 금속을 복원하지 못했다 — 금속 배위가 "
+                          "모델링되지 않는다.", file=sys.stderr, flush=True)
+                _record_metal_stripped(pdbqt, removed, back)
             break
         if keep_catalytic:
             print("[!] 촉매 금속을 남긴 채로는 변환이 실패했다 — 금속을 빼고 재시도",

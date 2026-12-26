@@ -60,7 +60,46 @@ def arm_metrics(rows: list[dict], benchmarks: list[str]) -> dict:
         "median_active": _median([r["score"] for r, l in zip(rows, labels) if l]),
         "median_decoy": _median([r["score"] for r, l in zip(rows, labels) if not l]),
         "benchmarks": {f["name"]: f["percentile"] for f in br.get("checked", [])},
+        "top20": [{"id": _row_id(r), "label": r.get("label"), "score": r["score"]}
+                  for r in rows[:20]],
     }
+
+
+def _row_id(r: dict) -> str:
+    for k in ("chembl_id", "name", "id", "compound", "smiles"):
+        if r.get(k):
+            return str(r[k])
+    return "?"
+
+
+def _spearman(xs: list[float], ys: list[float]) -> float | None:
+    """두 팔의 순위 상관. scipy 없이 계산한다 (동점은 평균 순위)."""
+    n = len(xs)
+    if n < 3:
+        return None
+
+    def ranks(v):
+        order = sorted(range(n), key=lambda i: v[i])
+        out = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            avg = (i + j) / 2 + 1
+            for k in range(i, j + 1):
+                out[order[k]] = avg
+            i = j + 1
+        return out
+
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    dx = sum((a - mx) ** 2 for a in rx) ** 0.5
+    dy = sum((b - my) ** 2 for b in ry) ** 0.5
+    if dx == 0 or dy == 0:
+        return None
+    return round(num / (dx * dy), 4)
 
 
 def _median(xs: list[float]) -> float | None:
@@ -91,6 +130,35 @@ def compare(treat: dict, ctrl: dict) -> dict:
     )
     out["ef1_ratio"] = ratio(t["ef1"], c["ef1"])
     out["bedroc_ratio"] = ratio(t["bedroc"], c["bedroc"])
+
+    # 상위권이 같은 화합물인지 본다.
+    #
+    # 왜 필요한가 (2026-12-25 REN)
+    #   치료군·대조군의 EF1% 가 3.536 으로 똑같이 나왔다. 평가셋이 198종이라
+    #   EF1% 는 상위 2종만 보므로, "같은 값"은 두 수용체에서 **같은 화합물이
+    #   1등을 했다**는 뜻일 수 있다. 그렇다면 이 농축은 포켓 인식이 아니라
+    #   수용체와 무관한 리간드 성질(크기·소수성)이 만든 것이다. 지표 비율만
+    #   보면 이 둘을 구분할 수 없어서, 순위 상관과 상위 20 겹침을 함께 남긴다.
+    tt, ct = t.get("top20") or [], c.get("top20") or []
+    t_ids = [r["id"] for r in tt]
+    c_ids = [r["id"] for r in ct]
+    inter = set(t_ids) & set(c_ids)
+    union = set(t_ids) | set(c_ids)
+    out["top_agreement"] = {
+        "top1_same": bool(t_ids and c_ids and t_ids[0] == c_ids[0]),
+        "top1_treatment": (tt[0] if tt else None),
+        "top1_control": (ct[0] if ct else None),
+        "top20_overlap": len(inter),
+        "top20_jaccard": round(len(inter) / len(union), 3) if union else None,
+        "note": "상위권이 겹칠수록 순위가 수용체가 아니라 리간드 성질에서 온다",
+    }
+    if treat.get("scores") and ctrl.get("scores"):
+        common = sorted(set(treat["scores"]) & set(ctrl["scores"]))
+        if len(common) >= 3:
+            out["score_rank_correlation"] = _spearman(
+                [treat["scores"][k] for k in common],
+                [ctrl["scores"][k] for k in common])
+            out["n_common_compounds"] = len(common)
 
     # 벤치마크 백분위 개선 배수 (control 백분위 / treatment 백분위)
     bench_ratios = []
@@ -170,6 +238,7 @@ def arm(tdir: Path, benchmarks: list[str] | None = None) -> dict:
     rows = load_rows(tdir)
     return {
         "metrics": arm_metrics(rows, bench),
+        "scores": {_row_id(r): r["score"] for r in rows},
         "structure": {
             "pdb_id": meta.get("pdb_id"),
             "resolution": meta.get("resolution"),

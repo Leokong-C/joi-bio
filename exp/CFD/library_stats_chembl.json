@@ -1,0 +1,38 @@
+{
+  "gene": "CFD",
+  "target_chembl_id": "CHEMBL2176771",
+  "seed": 1023,
+  "source": "ChEMBL CHEMBL2176771 — 활성과 decoy 를 같은 타깃에서 뽑았다",
+  "activity_types": [
+    "Ki",
+    "IC50",
+    "Kd"
+  ],
+  "n_activity_rows": 6186,
+  "n_active_candidates": 644,
+  "n_weak_pool": 2082,
+  "n_active_after_diversity": 36,
+  "n_active_unmatched": 1,
+  "thresholds_nm": {
+    "potent_max": 100.0,
+    "weak_min": 1000.0
+  },
+  "matching": {
+    "k": 6,
+    "mw_tol": 25.0,
+    "rotb_tol": 1,
+    "diversity_cap": 0.45,
+    "leak_cap": null
+  },
+  "property_only_auc": {
+    "mw": 0.5027,
+    "rotb": 0.5585
+  },
+  "eval": {
+    "n_total": 245,
+    "n_active": 35,
+    "active_fraction": 0.14286,
+    "sha256": "ddd4badc0584b5b378da21fd5a8abd201a3893d1f6975f56ee0549abb308cafd",
+    "file": "library_eval_chembl.jsonl"
+  }
+}

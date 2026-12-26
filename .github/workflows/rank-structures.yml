@@ -7,10 +7,34 @@ name: Joi_bio 구조 순위 (양팔 선정)
 # 멈추지 않고 전부 평가해야 한다. 그 역할의 스크립트를 돌린다.
 #
 # RCSB·ChEMBL 이 Claude 컨테이너에서 프록시 403 이라 여기서만 된다.
+#
+# 같은 이유로 **새 S1 의 시간 분할 집합 집계**도 여기 붙였다(mode=timesplit).
+# 새 워크플로 파일은 main 에 들어가기 전까지 dispatch 가 404 라, RCSB 를 쓰는
+# 기존 워크플로에 모드로 얹는 편이 PR 병합을 기다리지 않는 유일한 길이다.
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "rank · timesplit · nullbase · boltzinput(예측 입력 만들기)"
+        required: false
+        default: "rank"
+      model:
+        description: "timesplit 전용 — 학습 컷오프를 쓸 모델"
+        required: false
+        default: "boltz-2"
+      sample:
+        description: "timesplit 전용 — 필터를 실제로 적용할 표본 크기(0=전수)"
+        required: false
+        default: "150"
+      drug_like:
+        description: "timesplit 전용 — 약물 유사 리간드로 좁힌다 (true/false)"
+        required: false
+        default: "true"
+      diagnose:
+        description: "timesplit 전용 — 조건별 건수만 센다 (true/false)"
+        required: false
+        default: "false"
       gene:
         description: "config/targets.yaml 의 gene"
         required: true
@@ -27,15 +51,16 @@ jobs:
   rank:
     name: 구조 순위
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: 의존성
-        run: pip install --quiet "numpy<2" "rdkit<2024.3.1" requests pyyaml
+        run: pip install --quiet "numpy<2" "rdkit<2024.3.1" requests pyyaml biopython
       - name: 순위
+        if: inputs.mode != 'timesplit'
         shell: bash
         run: |
           mkdir -p logs out
@@ -44,6 +69,39 @@ jobs:
             --max-download "${{ inputs.max_download }}" \
             --out "out/structure_ranking_${{ inputs.gene }}.json" 2>&1 \
             | tee logs/rank.log
+      - name: 시간 분할 집합 집계 (새 S1)
+        if: inputs.mode == 'timesplit'
+        shell: bash
+        run: |
+          mkdir -p logs out
+          set -o pipefail
+          python -u scripts/build_timesplit_set.py \
+            --model "${{ inputs.model }}" \
+            --sample "${{ inputs.sample }}" \
+            ${{ inputs.drug_like == 'true' && '--drug-like' || '' }} \
+            ${{ inputs.diagnose == 'true' && '--diagnose' || '' }} \
+            --out-dir out 2>&1 | tee logs/timesplit.log
+
+      - name: 널 베이스라인 (템플릿 좌표 복사)
+        if: inputs.mode == 'nullbase'
+        shell: bash
+        run: |
+          mkdir -p logs out
+          set -o pipefail
+          python -u scripts/null_template_baseline.py \
+            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
+            --out out/null_template_baseline.json 2>&1 | tee logs/nullbase.log
+
+      - name: 예측 입력 만들기 (서열 + SMILES)
+        if: inputs.mode == 'boltzinput'
+        shell: bash
+        run: |
+          mkdir -p logs out
+          set -o pipefail
+          python -u scripts/build_boltz_inputs.py \
+            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
+            --out out/boltz_inputs.jsonl 2>&1 | tee logs/boltzinput.log
+
       - name: 결과를 ci-results 로
         if: always()
         shell: bash
