@@ -35,6 +35,18 @@ on:
         description: "timesplit 전용 — 조건별 건수만 센다 (true/false)"
         required: false
         default: "false"
+      seed:
+        description: "timesplit 전용 — 표본 추출 시드"
+        required: false
+        default: "1023"
+      exclude_used:
+        description: "timesplit 전용 — 기존 161건 평가 집합을 후보에서 뺀다 (true/false)"
+        required: false
+        default: "false"
+      tag:
+        description: "timesplit 전용 — 출력 파일 이름 꼬리표 (예: v2)"
+        required: false
+        default: ""
       gene:
         description: "config/targets.yaml 의 gene"
         required: true
@@ -78,6 +90,9 @@ jobs:
           python -u scripts/build_timesplit_set.py \
             --model "${{ inputs.model }}" \
             --sample "${{ inputs.sample }}" \
+            --seed "${{ inputs.seed }}" \
+            ${{ inputs.tag != '' && format('--tag {0}', inputs.tag) || '' }} \
+            ${{ inputs.exclude_used == 'true' && '--exclude exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl' || '' }} \
             ${{ inputs.drug_like == 'true' && '--drug-like' || '' }} \
             ${{ inputs.diagnose == 'true' && '--diagnose' || '' }} \
             --out-dir out 2>&1 | tee logs/timesplit.log

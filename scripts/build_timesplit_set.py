@@ -215,7 +215,11 @@ def main() -> int:
                     help="리간드·동일성 필터를 실제로 적용해 볼 표본 크기 (0=전수)")
     ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
     ap.add_argument("--seed", type=int, default=1023)
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="이미 쓴 평가 집합 jsonl (pdb_id 를 후보에서 뺀다). 여러 번 줄 수 있다")
     ap.add_argument("--out-dir", default="exp/TIMESPLIT")
+    ap.add_argument("--tag", default="",
+                    help="출력 파일 이름에 붙일 꼬리표 (예: v2 → timesplit_kept_boltz-2_v2.jsonl)")
     ap.add_argument("--diagnose", action="store_true",
                     help="조건을 하나씩 더해 가며 건수만 센다(0 의 원인 찾기)")
     args = ap.parse_args()
@@ -260,6 +264,21 @@ def main() -> int:
     total = int(hits.get("total_count", 0))
     ids = [r["identifier"] for r in hits.get("result_set", [])]
     print(f"[1] 컷오프 이후 단백질 X선 복합체 entry {total:,}개 (받아온 ID {len(ids):,})")
+
+    # 이미 쓴 평가 집합을 빼고 뽑는다. 같은 집합에서 고른 문턱을 같은 집합에서
+    # 다시 재면 그건 재측정이 아니다 — 겹치지 않는 집합이어야 검증이 된다.
+    if args.exclude:
+        used = set()
+        for path in args.exclude:
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    used.add(json.loads(line)["pdb_id"].upper())
+        before = len(ids)
+        ids = [i for i in ids if i.upper() not in used]
+        print(f"[1b] 기존 평가 집합 {len(used)}건 제외 → 후보 {before:,} → {len(ids):,}")
 
     pool = ids if args.sample in (0, None) or args.sample >= len(ids) else random.sample(ids, args.sample)
     print(f"[2] 표본 {len(pool)}개에 리간드·동일성 필터 적용")
@@ -356,9 +375,10 @@ def main() -> int:
     }
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"timesplit_stats_{args.model}.json").write_text(
+    suffix = f"_{args.tag}" if args.tag else ""
+    (out_dir / f"timesplit_stats_{args.model}{suffix}.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
-    with (out_dir / f"timesplit_kept_{args.model}.jsonl").open("w") as fh:
+    with (out_dir / f"timesplit_kept_{args.model}{suffix}.jsonl").open("w") as fh:
         for row in kept:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
