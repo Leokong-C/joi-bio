@@ -111,8 +111,11 @@ jobs:
         run: |
           mkdir -p logs out
           set -o pipefail
+          # tag 를 주면 그 꼬리표가 붙은 집합을 쓴다(S1″ 재측정용). 입력 10개 제한
+          # 때문에 경로를 따로 받지 않는다.
+          SUF="${{ inputs.tag }}"
           python -u scripts/null_template_baseline.py \
-            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
+            --eval-set "exp/TIMESPLIT/timesplit_kept_boltz-2${SUF:+_$SUF}.jsonl" \
             --out out/null_template_baseline.json 2>&1 | tee logs/nullbase.log
 
       - name: 예측 입력 만들기 (서열 + SMILES)
@@ -121,9 +124,10 @@ jobs:
         run: |
           mkdir -p logs out
           set -o pipefail
+          SUF="${{ inputs.tag }}"
           python -u scripts/build_boltz_inputs.py \
-            --eval-set exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl \
-            --out out/boltz_inputs.jsonl 2>&1 | tee logs/boltzinput.log
+            --eval-set "exp/TIMESPLIT/timesplit_kept_boltz-2${SUF:+_$SUF}.jsonl" \
+            --out "out/boltz_inputs${SUF:+_$SUF}.jsonl" 2>&1 | tee logs/boltzinput.log
 
       - name: S1′ 예측 채점
         if: inputs.mode == 'score'
@@ -133,13 +137,14 @@ jobs:
           set -o pipefail
           # 자체 검증 먼저 — 정답 리간드를 예측 자리에 넣으면 0 Å 이 나와야 한다.
           # 채점기를 못 믿으면 성적도 못 믿는다. 캐시를 공유해 비용은 0.
+          SUF="${{ inputs.tag }}"
           python -u scripts/score_predictions.py \
-            --eval-set exp/TIMESPLIT/boltz_inputs.jsonl \
-            --pred-dir exp/TIMESPLIT/pred --self-check \
+            --eval-set "exp/TIMESPLIT/boltz_inputs${SUF:+_$SUF}.jsonl" \
+            --pred-dir "exp/TIMESPLIT/pred${SUF:+_$SUF}" --self-check \
             --out out/selfcheck.json 2>&1 | tee logs/selfcheck.log
           python -u scripts/score_predictions.py \
-            --eval-set exp/TIMESPLIT/boltz_inputs.jsonl \
-            --pred-dir exp/TIMESPLIT/pred \
+            --eval-set "exp/TIMESPLIT/boltz_inputs${SUF:+_$SUF}.jsonl" \
+            --pred-dir "exp/TIMESPLIT/pred${SUF:+_$SUF}" \
             --out out/scores.json 2>&1 | tee logs/score.log
 
       - name: 결과를 ci-results 로
