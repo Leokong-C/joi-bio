@@ -1,0 +1,1129 @@
+[
+ {
+  "key": "10QG_DAN",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "10UF_PAP",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "10YM_A1C87",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "예측 없음"
+ },
+ {
+  "key": "10YP_A1C87",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "예측 없음"
+ },
+ {
+  "key": "10ZG_NOV",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "10ZI_LAE",
+  "band": "<30%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "11BM_LAE",
+  "band": "<30%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "11EJ_MPO",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "11HY_PEF",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "RMSD 계산 실패(채점 불가)"
+ },
+ {
+  "key": "11MQ_A1DMM",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "13FI_ADN",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "13GN_1GP",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "20YI_GYP",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21CF_A1E1Y",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21HO_A1E2V",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "RMSD 계산 실패(채점 불가)"
+ },
+ {
+  "key": "21KV_A1E2W",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21KW_A1E2Y",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21LE_I4E",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21WF_92L",
+  "band": "70-95%",
+  "null_a": true,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21ZE_F8W",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "21ZF_A1MDH",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "22GA_A3P",
+  "band": "30-50%",
+  "null_a": true,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "22ZW_P",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "실제 구조에 채점 리간드 없음"
+ },
+ {
+  "key": "23KS_SAO",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "24AQ_C5P",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "24BS_D5M",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "24BU_DGP",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "24ZP_B3P",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "25UB_UV3",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "25UE_UV3",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "27JO_MK1",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "27JX_A1E05",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "28EH_A1FBS",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "28LK_LPP",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29KJ_A1IHK",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29KX_A1IHK",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29LE_A1J2Y",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29MD_A1J26",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29MV_A1JI6",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29MX_TOP",
+  "band": "50-70%",
+  "null_a": true,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29OJ_A1J33",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29OO_A1J34",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29PW_PYQ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29PZ_6SL",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29QU_A1I3E",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29QX_A1IGO",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29RS_TYZ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29RU_A1I3S",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29RW_A1I21",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29ZY_A1IMR",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "29ZZ_A1IMH",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30CT_2DB",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30CW_2DB",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30FO_PMS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "RMSD 계산 실패(채점 불가)"
+ },
+ {
+  "key": "30HF_A1J6N",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30JK_402",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "분자 해석 실패(채점 불가)"
+ },
+ {
+  "key": "30OB_A1IGO",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30OM_231",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30PJ_UYY",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30PL_M0W",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30QW_A1J7A",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30RD_A1J7G",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30SX_A1J80",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30SY_A1J81",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30TU_A1J7U",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30VA_A1J7U",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30ZO_PMS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "RMSD 계산 실패(채점 불가)"
+ },
+ {
+  "key": "30ZQ_A1J75",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "30ZT_PMS",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "RMSD 계산 실패(채점 불가)"
+ },
+ {
+  "key": "32LV_ACD",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "32LW_8XI",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "32MA_NPS",
+  "band": "30-50%",
+  "null_a": true,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "33CV_A1KN5",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "33FE_CBU",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "36CA_A1DI0",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "36ZL_3PO",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "37ET_GSU",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "37LY_A1CDW",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "37TH_A1AEP",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "38YV_GUN",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "39CY_4NP",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "39PS_C5P",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "43EA_LBH",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "44YL_G5I",
+  "band": "50-70%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "46DZ_A8S",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "47PO_BLV",
+  "band": "<30%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7FWV_Q1I",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7FWX_IZ7",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7FX7_QLL",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7FYM_W8N",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7FZT_WHZ",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7G0C_WA9",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7G0O_WKW",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7G12_WER",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7G15_WYO",
+  "band": "70-95%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQR_5RG",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQS_ABV",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQT_CHB",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQU_EVE",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQW_0NX",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HQZ_JG8",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HR2_5RG",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HR4_CHB",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HR5_EVE",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HR7_8EJ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HR9_56K",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRA_FBV",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRD_5H1",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRG_3BZ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRH_DMD",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRI_7HQ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRJ_MOK",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRL_3AQ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRM_MWP",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRP_4FS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRR_3M0",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HRZ_SZY",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HS0_T6J",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HS1_A1BMN",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HS3_A1AJ2",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HS7_A1BMO",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HS9_R60",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSA_W0G",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": true,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSF_UV1",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSG_W17",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSH_ZC9",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSJ_PK4",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSK_A1BMQ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSM_LQP",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSO_A1AJ9",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSP_O1D",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSQ_WNS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSR_6SU",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSS_YDG",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSU_A1BMS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSV_JGY",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSW_A1A4A",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSY_WNY",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HSZ_KB3",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT0_A1BMT",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT1_RXS",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT3_NVJ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT5_NZJ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT7_GVV",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HT9_A1BFZ",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTA_A1BMW",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTB_LL0",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTH_UWV",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTI_U1X",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTJ_K0G",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTL_W1P",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTO_UUY",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTQ_A1ANC",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTR_GT7",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTU_U2R",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HTY_A1BM2",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HU1_A1BM3",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HU2_A1BM4",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HU3_ZUG",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HU4_WN4",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ },
+ {
+  "key": "7HUB_A1BM5",
+  "band": "30-50%",
+  "null_a": false,
+  "pred": false,
+  "status": "채점됨"
+ }
+]

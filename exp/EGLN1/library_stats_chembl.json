@@ -1,0 +1,38 @@
+{
+  "gene": "EGLN1",
+  "target_chembl_id": "CHEMBL5697",
+  "seed": 1023,
+  "source": "ChEMBL CHEMBL5697 — 활성과 decoy 를 같은 타깃에서 뽑았다",
+  "activity_types": [
+    "Ki",
+    "IC50",
+    "Kd"
+  ],
+  "n_activity_rows": 3003,
+  "n_active_candidates": 882,
+  "n_weak_pool": 816,
+  "n_active_after_diversity": 58,
+  "n_active_unmatched": 6,
+  "thresholds_nm": {
+    "potent_max": 100.0,
+    "weak_min": 1000.0
+  },
+  "matching": {
+    "k": 6,
+    "mw_tol": 25.0,
+    "rotb_tol": 1,
+    "diversity_cap": 0.45,
+    "leak_cap": null
+  },
+  "property_only_auc": {
+    "mw": 0.5033,
+    "rotb": 0.517
+  },
+  "eval": {
+    "n_total": 364,
+    "n_active": 52,
+    "active_fraction": 0.14286,
+    "sha256": "eb5254ac0ae29b4b89f78828ac24b1c757da627b736561017fc27b7315d9ab4d",
+    "file": "library_eval_chembl.jsonl"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "boltz-2",
+  "cutoff": "2023-06-01",
+  "until": "2026-12-25",
+  "max_resolution": 2.5,
+  "min_heavy_atoms": 10,
+  "max_heavy_atoms": 60,
+  "drug_like_filter": true,
+  "n_entries_after_cutoff": 22890,
+  "sample": {
+    "n": 2500,
+    "checked": 2497,
+    "kept": 161,
+    "dropped_no_real_ligand": 455,
+    "dropped_identity_95_to_earlier": 1881,
+    "undetermined": 3
+  },
+  "identity_bands": {
+    "30-50%": 108,
+    "70-95%": 25,
+    "<30%": 19,
+    "50-70%": 9
+  },
+  "keep_rate": 0.0645,
+  "estimated_eligible_entries": 1476,
+  "s1_feasible_n50": true,
+  "note": "동일성 탈락 = 컷오프 이전에 서열 동일성 95% 이상인 entry 가 있는 경우. identity_bands 는 남은 것들의 '이전 구조와의 최대 동일성' 구간이며, 낮을수록 템플릿 복사에 불리하다."
+}

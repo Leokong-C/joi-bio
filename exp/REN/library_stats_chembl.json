@@ -1,0 +1,38 @@
+{
+  "gene": "REN",
+  "target_chembl_id": "CHEMBL286",
+  "seed": 1023,
+  "source": "ChEMBL CHEMBL286 — 활성과 decoy 를 같은 타깃에서 뽑았다",
+  "activity_types": [
+    "Ki",
+    "IC50",
+    "Kd"
+  ],
+  "n_activity_rows": 4905,
+  "n_active_candidates": 813,
+  "n_weak_pool": 371,
+  "n_active_after_diversity": 73,
+  "n_active_unmatched": 43,
+  "thresholds_nm": {
+    "potent_max": 100.0,
+    "weak_min": 1000.0
+  },
+  "matching": {
+    "k": 6,
+    "mw_tol": 25.0,
+    "rotb_tol": 1,
+    "diversity_cap": 0.45,
+    "leak_cap": null
+  },
+  "property_only_auc": {
+    "mw": 0.5017,
+    "rotb": 0.5504
+  },
+  "eval": {
+    "n_total": 210,
+    "n_active": 30,
+    "active_fraction": 0.14286,
+    "sha256": "9507b021f850465940c1eed541359ad08fce534648cae83d7fd6898811cfb87c",
+    "file": "library_eval_chembl.jsonl"
+  }
+}

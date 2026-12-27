@@ -1,0 +1,12 @@
+# Curieus Boltz-2 jobs — S1' 161건 예측 (2026-12-26)
+batch01  8668c130-2d4e-4311-8258-a94a6dc298b5  20
+batch02  a73ea934-c61a-498b-90c3-3a47d34cb279  18  (Mn-salen 2건 제외)
+batch03  282d3c7d-f071-474d-99ea-b805ee07fd59  20
+batch04  b4800cda-16d9-4a15-b283-a0a5baf39f4b  20
+batch05  9a0093a9-db1a-4b75-a6b9-c1e72582f915  20
+batch06  73182bbd-dd73-45dc-b3a3-cfeba6e47aed  20
+batch07  a6c99157-9699-420e-a1ff-59f8a6aabcd5  20
+batch08  061da288-7c6e-426c-80d6-508bdd69dd48  16
+batch09  2d97d80f-d620-4965-972e-59355bf9988b   2  (복수 사슬: 30CW_2DB, 30SY_A1J81)
+# 시범 3건: f171f1ba-2c68-437b-98b0-2d3334204e0b (7FYM, 29MD, 11EJ)
+# 입력 거부 2건: 10YM_A1C87, 10YP_A1C87 (Mn-salen, Invalid SMILES)

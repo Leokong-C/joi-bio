@@ -96,7 +96,15 @@ jobs:
           cd "$DEST" && git add -A
           git -c user.name=joi-bio-ci -c user.email=ci@joi-bio \
             commit -q -m "zinc probe" || exit 0
-          git push --quiet origin ci-results
+          # 여러 실행이 동시에 끝나면 ci-results 푸시가 경쟁한다. 12-25 에
+          # 구조 순위 결과 하나가 그렇게 조용히 사라졌다. 다시 받아 얹고
+          # 최대 5번 재시도하며, 끝내 실패하면 조용히 넘어가지 않고 실패시킨다.
+          for i in 1 2 3 4 5; do
+            git push --quiet origin ci-results && break
+            git -c user.name=joi-bio-ci -c user.email=ci@joi-bio \
+              pull --quiet --rebase --no-tags origin ci-results || exit 1
+            sleep $((i*3))
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
