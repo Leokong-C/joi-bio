@@ -75,13 +75,13 @@ def _nodes(cutoff: str, until: str, max_res: float) -> list[dict]:
 
 
 def search_entries(cutoff: str, until: str, max_res: float, rows: int,
-                   nodes: list[dict] | None = None) -> dict:
+                   nodes: list[dict] | None = None, start: int = 0) -> dict:
     """컷오프 이후 공개된 단백질 X선 복합체 entry 를 센다."""
     nodes = nodes if nodes is not None else _nodes(cutoff, until, max_res)
     payload = {
         "query": {"type": "group", "logical_operator": "and", "nodes": nodes},
         "return_type": "entry",
-        "request_options": {"paginate": {"start": 0, "rows": rows},
+        "request_options": {"paginate": {"start": start, "rows": rows},
                             "results_content_type": ["experimental"]},
     }
     out = _post(RCSB_SEARCH, payload)
@@ -214,6 +214,8 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=150,
                     help="리간드·동일성 필터를 실제로 적용해 볼 표본 크기 (0=전수)")
     ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
+    ap.add_argument("--start", type=int, default=0,
+                    help="검색 결과에서 건너뛸 개수 (앞선 측정이 안 건드린 구간에서 뽑을 때)")
     ap.add_argument("--seed", type=int, default=1023)
     ap.add_argument("--exclude", action="append", default=[],
                     help="이미 쓴 평가 집합 jsonl (pdb_id 를 후보에서 뺀다). 여러 번 줄 수 있다")
@@ -260,7 +262,10 @@ def main() -> int:
             print(f"    [진단] {label}: {n}")
         return 0
 
-    hits = search_entries(cutoff, args.until, args.max_res, args.rows)
+    # start 를 옮기면 앞선 측정이 건드리지 않은 구간에서 뽑을 수 있다. 같은
+    # 구간을 다시 뽑으면 이미 유지된 건이 빠져 유지율이 떨어진다(실측 6.5% → 2.6%).
+    hits = search_entries(cutoff, args.until, args.max_res, args.rows,
+                          start=args.start)
     total = int(hits.get("total_count", 0))
     ids = [r["identifier"] for r in hits.get("result_set", [])]
     print(f"[1] 컷오프 이후 단백질 X선 복합체 entry {total:,}개 (받아온 ID {len(ids):,})")
