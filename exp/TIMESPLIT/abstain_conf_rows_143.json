@@ -1,0 +1,1146 @@
+[
+ {
+  "key": "10QH_SLB",
+  "plddt": 25.03,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "11IF_PEF",
+  "plddt": 25.7,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "21DW_08D",
+  "plddt": 18.49,
+  "status": "채점됨",
+  "rmsd": 9.033,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "24AO_5GP",
+  "plddt": 30.21,
+  "status": "채점됨",
+  "rmsd": 8.396,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "24AP_U5P",
+  "plddt": 24.49,
+  "status": "채점됨",
+  "rmsd": 11.191,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "24AW_DNR",
+  "plddt": 29.41,
+  "status": "채점됨",
+  "rmsd": 8.577,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "25UA_64X",
+  "plddt": 93.34,
+  "status": "채점됨",
+  "rmsd": 47.862,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "26WV_FNR",
+  "plddt": 16.63,
+  "status": "채점됨",
+  "rmsd": 27.152,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "29KZ_DAH",
+  "plddt": 31.29,
+  "status": "채점됨",
+  "rmsd": 5.045,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "29LY_A1J28",
+  "plddt": 35.57,
+  "status": "채점됨",
+  "rmsd": 7.623,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "29MC_A1J27",
+  "plddt": 31.7,
+  "status": "채점됨",
+  "rmsd": 5.435,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "29MQ_A1J29",
+  "plddt": 64.23,
+  "status": "채점됨",
+  "rmsd": 43.454,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "29NS_LML",
+  "plddt": 32.1,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "29NW_NPO",
+  "plddt": 26.79,
+  "status": "채점됨",
+  "rmsd": 2.365,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "29QS_A1J39",
+  "plddt": 28.4,
+  "status": "채점됨",
+  "rmsd": 9.911,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30CX_A1KEB",
+  "plddt": 26.36,
+  "status": "채점됨",
+  "rmsd": 8.907,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "30GR_A1J6R",
+  "plddt": 51.11,
+  "status": "채점됨",
+  "rmsd": 16.314,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "30HG_A1J6O",
+  "plddt": 17.04,
+  "status": "채점됨",
+  "rmsd": 17.167,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30OC_A1IGQ",
+  "plddt": 13.82,
+  "status": "채점됨",
+  "rmsd": 11.649,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30OP_A1I14",
+  "plddt": 14.65,
+  "status": "채점됨",
+  "rmsd": 15.205,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30QO_A1J69",
+  "plddt": 14.8,
+  "status": "채점됨",
+  "rmsd": 16.546,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30TV_A1J7V",
+  "plddt": 28.13,
+  "status": "채점됨",
+  "rmsd": 3.664,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "30ZR_A1J76",
+  "plddt": 13.15,
+  "status": "채점됨",
+  "rmsd": 30.898,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "31GL_A1J91",
+  "plddt": 13.78,
+  "status": "채점됨",
+  "rmsd": 11.815,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "31LR_A1KC6",
+  "plddt": 13.73,
+  "status": "채점됨",
+  "rmsd": 14.26,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "34HX_GLU",
+  "plddt": 10.54,
+  "status": "채점됨",
+  "rmsd": 41.064,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "34WN_PMS",
+  "plddt": 47.27,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "36IQ_DM2",
+  "plddt": 41.18,
+  "status": "채점됨",
+  "rmsd": 40.359,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "36YK_A2G",
+  "plddt": 47.9,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "37JY_A1AEP",
+  "plddt": 23.98,
+  "status": "채점됨",
+  "rmsd": 1.257,
+  "band": "<30%",
+  "success": true
+ },
+ {
+  "key": "37LW_IMP",
+  "plddt": 35.31,
+  "status": "채점됨",
+  "rmsd": 9.869,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "37LZ_DCF",
+  "plddt": 33.37,
+  "status": "채점됨",
+  "rmsd": 5.695,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "37OH_OJC",
+  "plddt": 98.54,
+  "status": "채점됨",
+  "rmsd": 0.791,
+  "band": "30-50%",
+  "success": true
+ },
+ {
+  "key": "37TG_A1AEP",
+  "plddt": 10.49,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "7FWF_MQF",
+  "plddt": 96.53,
+  "status": "채점됨",
+  "rmsd": 0.914,
+  "band": "70-95%",
+  "success": true
+ },
+ {
+  "key": "7FY9_K7C",
+  "plddt": 68.87,
+  "status": "채점됨",
+  "rmsd": 5.493,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7FYH_FBB",
+  "plddt": 57.17,
+  "status": "채점됨",
+  "rmsd": 6.433,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7G0X_WLX",
+  "plddt": 76.62,
+  "status": "채점됨",
+  "rmsd": 6.57,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7G0Z_WMB",
+  "plddt": 83.47,
+  "status": "채점됨",
+  "rmsd": 2.096,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7G1M_WOU",
+  "plddt": 66.33,
+  "status": "채점됨",
+  "rmsd": 1.939,
+  "band": "70-95%",
+  "success": true
+ },
+ {
+  "key": "7G1P_WPK",
+  "plddt": 81.72,
+  "status": "채점됨",
+  "rmsd": 6.827,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7G1W_W90",
+  "plddt": 82.08,
+  "status": "채점됨",
+  "rmsd": 4.544,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "7HQX_HLR",
+  "plddt": 15.93,
+  "status": "채점됨",
+  "rmsd": 16.205,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HQY_A1BML",
+  "plddt": 17.17,
+  "status": "채점됨",
+  "rmsd": 13.23,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRE_2D0",
+  "plddt": 13.56,
+  "status": "채점됨",
+  "rmsd": 22.208,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRF_WCE",
+  "plddt": 13.6,
+  "status": "채점됨",
+  "rmsd": 20.444,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRN_A1AQJ",
+  "plddt": 14.92,
+  "status": "채점됨",
+  "rmsd": 23.796,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRS_W6D",
+  "plddt": 14.78,
+  "status": "채점됨",
+  "rmsd": 33.606,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRW_4JQ",
+  "plddt": 53.99,
+  "status": "채점됨",
+  "rmsd": 41.475,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HRX_A1IU1",
+  "plddt": 69.38,
+  "status": "채점됨",
+  "rmsd": 41.107,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HS4_A1BT4",
+  "plddt": 45.8,
+  "status": "채점됨",
+  "rmsd": 4.75,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HS5_YZK",
+  "plddt": 53.88,
+  "status": "채점됨",
+  "rmsd": 42.402,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HSB_UXG",
+  "plddt": 73.88,
+  "status": "채점됨",
+  "rmsd": 1.004,
+  "band": "30-50%",
+  "success": true
+ },
+ {
+  "key": "7HSI_A1BMP",
+  "plddt": 59.96,
+  "status": "채점됨",
+  "rmsd": 11.27,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HSL_Q4L",
+  "plddt": 30.16,
+  "status": "채점됨",
+  "rmsd": 40.409,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HST_WJG",
+  "plddt": 39.83,
+  "status": "채점됨",
+  "rmsd": 16.509,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HT6_A1BMV",
+  "plddt": 66.42,
+  "status": "채점됨",
+  "rmsd": 25.031,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HTG_WVD",
+  "plddt": 61.25,
+  "status": "채점됨",
+  "rmsd": 37.131,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HTK_S9S",
+  "plddt": 61.71,
+  "status": "채점됨",
+  "rmsd": 40.862,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HTM_8BT",
+  "plddt": 66.02,
+  "status": "채점됨",
+  "rmsd": 41.564,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HTN_NX7",
+  "plddt": 69.87,
+  "status": "채점됨",
+  "rmsd": 44.77,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HTT_A1BNE",
+  "plddt": 41.05,
+  "status": "채점됨",
+  "rmsd": 43.948,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HU6_K3J",
+  "plddt": 54.63,
+  "status": "채점됨",
+  "rmsd": 3.704,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HU8_A1BM6",
+  "plddt": 72.22,
+  "status": "채점됨",
+  "rmsd": 12.977,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7HUA_T9X",
+  "plddt": 44.47,
+  "status": "채점됨",
+  "rmsd": 42.106,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7YS9_UPG",
+  "plddt": 65.49,
+  "status": "채점됨",
+  "rmsd": 16.912,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7YSA_UPG",
+  "plddt": 62.17,
+  "status": "채점됨",
+  "rmsd": 15.778,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7YSM_UD2",
+  "plddt": 55.21,
+  "status": "채점됨",
+  "rmsd": 39.469,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7YSY_UD2",
+  "plddt": 52.11,
+  "status": "채점됨",
+  "rmsd": 15.721,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "7YW4_TAR",
+  "plddt": 15.07,
+  "status": "채점됨",
+  "rmsd": 16.262,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8AGA_PHB",
+  "plddt": 29.38,
+  "status": "채점됨",
+  "rmsd": 6.43,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8AII_ADE",
+  "plddt": 46.42,
+  "status": "채점됨",
+  "rmsd": 5.393,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8AVQ_UDX",
+  "plddt": 12.13,
+  "status": "채점됨",
+  "rmsd": 27.824,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8B1D_D12",
+  "plddt": 15.47,
+  "status": "채점됨",
+  "rmsd": 28.531,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8B35_NAR",
+  "plddt": 21.3,
+  "status": "채점됨",
+  "rmsd": 22.016,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8B50_P0M",
+  "plddt": 67.08,
+  "status": "채점됨",
+  "rmsd": 4.074,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8BIY_CXS",
+  "plddt": 20.68,
+  "status": "채점됨",
+  "rmsd": 35.913,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8C5O_4D6",
+  "plddt": 16.29,
+  "status": "채점됨",
+  "rmsd": 12.061,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8C8U_MRC",
+  "plddt": 15.88,
+  "status": "채점됨",
+  "rmsd": 22.51,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8C8W_ILA",
+  "plddt": 18.48,
+  "status": "채점됨",
+  "rmsd": 18.159,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8CIW_ZKK",
+  "plddt": 15.38,
+  "status": "채점됨",
+  "rmsd": 16.714,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8CRH_VIL",
+  "plddt": 72.82,
+  "status": "채점됨",
+  "rmsd": 47.214,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8CV9_HYO",
+  "plddt": 79.15,
+  "status": "채점됨",
+  "rmsd": 0.55,
+  "band": "70-95%",
+  "success": true
+ },
+ {
+  "key": "8CVG_OVR",
+  "plddt": 17.32,
+  "status": "채점됨",
+  "rmsd": 6.399,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8DE5_J0M",
+  "plddt": 19.21,
+  "status": "채점됨",
+  "rmsd": 13.575,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8DQD_UD2",
+  "plddt": 16.97,
+  "status": "채점됨",
+  "rmsd": 15.538,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8DVW_UD2",
+  "plddt": 29.92,
+  "status": "채점됨",
+  "rmsd": 9.395,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8EBB_TAR",
+  "plddt": 36.86,
+  "status": "채점됨",
+  "rmsd": 44.17,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8EVX_DS0",
+  "plddt": 24.38,
+  "status": "채점됨",
+  "rmsd": 35.765,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FIC_NE4",
+  "plddt": 23.8,
+  "status": "채점됨",
+  "rmsd": 7.131,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FID_NE4",
+  "plddt": 19.03,
+  "status": "채점됨",
+  "rmsd": 9.36,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FIO_NAR",
+  "plddt": 21.28,
+  "status": "채점됨",
+  "rmsd": 8.618,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FMF_Y4F",
+  "plddt": 13.93,
+  "status": "채점됨",
+  "rmsd": 81.435,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8FTR_MTA",
+  "plddt": 45.68,
+  "status": "채점됨",
+  "rmsd": 1.208,
+  "band": "30-50%",
+  "success": true
+ },
+ {
+  "key": "8FTV_Y9E",
+  "plddt": 27.35,
+  "status": "채점됨",
+  "rmsd": 4.5,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FXU_YDQ",
+  "plddt": 17.62,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8FZ8_OCA",
+  "plddt": 16.11,
+  "status": "채점됨",
+  "rmsd": 9.171,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8GM3_HEB",
+  "plddt": 16.89,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8GYA_SFG",
+  "plddt": 38.42,
+  "status": "채점됨",
+  "rmsd": 33.92,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8H4J_1IE",
+  "plddt": 14.69,
+  "status": "채점됨",
+  "rmsd": 31.11,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8H7I_WYN",
+  "plddt": 61.27,
+  "status": "채점됨",
+  "rmsd": 38.555,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8H7M_WYS",
+  "plddt": 30.51,
+  "status": "채점됨",
+  "rmsd": 39.824,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8HAP_NA7",
+  "plddt": 17.66,
+  "status": "채점됨",
+  "rmsd": 9.359,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8HJL_POG",
+  "plddt": 23.15,
+  "status": "채점됨",
+  "rmsd": 13.45,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8ID0_7P6",
+  "plddt": 16.73,
+  "status": "채점됨",
+  "rmsd": 7.083,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8IS8_GST",
+  "plddt": 81.79,
+  "status": "채점됨",
+  "rmsd": 6.772,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8IVH_R4O",
+  "plddt": 24.02,
+  "status": "채점됨",
+  "rmsd": 41.343,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8IVP_FUD",
+  "plddt": 53.22,
+  "status": "채점됨",
+  "rmsd": 46.261,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "8IW3_CIE",
+  "plddt": 32.7,
+  "status": "채점됨",
+  "rmsd": 8.109,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8IW6_1SM",
+  "plddt": 26.14,
+  "status": "채점됨",
+  "rmsd": 33.149,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8IYB_FER",
+  "plddt": 32.3,
+  "status": "채점됨",
+  "rmsd": 4.749,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8J2X_BLA",
+  "plddt": 27.54,
+  "status": "채점됨",
+  "rmsd": 13.742,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8J6H_NOS",
+  "plddt": 85.76,
+  "status": "채점됨",
+  "rmsd": 24.575,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8J7G_60G",
+  "plddt": 21.87,
+  "status": "채점됨",
+  "rmsd": 8.561,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8J7I_1SM",
+  "plddt": 25.46,
+  "status": "채점됨",
+  "rmsd": 11.518,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8JBR_PNS",
+  "plddt": 17.42,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8JI6_TRP",
+  "plddt": 15.07,
+  "status": "채점됨",
+  "rmsd": 16.1,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8JNO_E8T",
+  "plddt": 16.91,
+  "status": "채점됨",
+  "rmsd": 29.841,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8JOO_EIA",
+  "plddt": 18.36,
+  "status": "채점됨",
+  "rmsd": 25.616,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8JSC_6FA",
+  "plddt": 27.95,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8JU9_KDP",
+  "plddt": 37.65,
+  "status": "채점됨",
+  "rmsd": 4.648,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8K5I_AVJ",
+  "plddt": 26.12,
+  "status": "채점됨",
+  "rmsd": 9.969,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8KI0_MQP",
+  "plddt": 27.15,
+  "status": "채점됨",
+  "rmsd": 10.563,
+  "band": "70-95%",
+  "success": false
+ },
+ {
+  "key": "8KIH_FGG",
+  "plddt": 32.9,
+  "status": "채점됨",
+  "rmsd": 8.006,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8OO2_AV8",
+  "plddt": 22.57,
+  "status": "채점됨",
+  "rmsd": 10.975,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8OVV_BNG",
+  "plddt": 15.85,
+  "status": "채점됨",
+  "rmsd": 24.592,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8P37_XMP",
+  "plddt": 41.89,
+  "status": "채점됨",
+  "rmsd": 5.287,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8PAK_PG6",
+  "plddt": 28.94,
+  "status": "채점됨",
+  "rmsd": 19.586,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8PB6_XPN",
+  "plddt": 32.1,
+  "status": "채점됨",
+  "rmsd": 13.036,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8PB7_SFG",
+  "plddt": 58.86,
+  "status": "채점됨",
+  "rmsd": 1.14,
+  "band": "30-50%",
+  "success": true
+ },
+ {
+  "key": "8PNH_TSA",
+  "plddt": 43.35,
+  "status": "채점됨",
+  "rmsd": 24.606,
+  "band": "50-70%",
+  "success": false
+ },
+ {
+  "key": "8PNS_CO8",
+  "plddt": 15.53,
+  "status": "채점됨",
+  "rmsd": 11.752,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8PNX_PMP",
+  "plddt": 34.22,
+  "status": "채점됨",
+  "rmsd": 6.334,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8POR_EYT",
+  "plddt": 24.0,
+  "status": "채점됨",
+  "rmsd": 18.09,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8PU1_APC",
+  "plddt": 21.06,
+  "status": "채점됨",
+  "rmsd": 6.609,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8QB6_GC2",
+  "plddt": 30.0,
+  "status": "채점됨",
+  "rmsd": 5.761,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8QC0_RIB",
+  "plddt": 13.57,
+  "status": "채점됨",
+  "rmsd": 8.907,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8QD4_PMS",
+  "plddt": 54.34,
+  "status": "RMSD 계산 실패(채점 불가)",
+  "rmsd": null,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8QFR_LW8",
+  "plddt": 21.46,
+  "status": "채점됨",
+  "rmsd": 8.184,
+  "band": "<30%",
+  "success": false
+ },
+ {
+  "key": "8QJM_C5P",
+  "plddt": 30.77,
+  "status": "채점됨",
+  "rmsd": 30.601,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8QJQ_C5P",
+  "plddt": 26.86,
+  "status": "채점됨",
+  "rmsd": 11.24,
+  "band": "30-50%",
+  "success": false
+ },
+ {
+  "key": "8QK9_VQ9",
+  "plddt": 89.51,
+  "status": "채점됨",
+  "rmsd": 1.721,
+  "band": "70-95%",
+  "success": true
+ },
+ {
+  "key": "8QLE_LFA",
+  "plddt": 38.35,
+  "status": "채점됨",
+  "rmsd": 14.014,
+  "band": "30-50%",
+  "success": false
+ }
+]

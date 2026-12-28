@@ -43,3 +43,11 @@ big11  a964fbd6-3ca4-4ed0-805b-ca0dd76c1665  1  (8P4Q_XMP)
 # 수거 2차 (12-28): 143/150건.
 #   big10(8QCH_EIF)·big11(8P4Q_XMP) 은 잡이 status=error 로 끝났다(CU 과금 0).
 #   job12~16(8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)은 아직 제출 못 했다.
+# 재제출/막혔던 제출 (12-28, 성주 승인 "마저 돌린다"):
+big12 8IOF_87I  65deca31-01a5-4d81-b827-130cb4c4f403
+big16 8KAR_AKG  221eddfd-b2b6-482c-bda0-27c68e3c7c9e
+big13 8IQ5_BCN  fb70b79c-9d52-48a1-9548-8349fa07a926
+big14 8BZ6_UPG  c794f778-fbb2-4397-b233-e6ed11a48956
+big15 8PN5_A2G  460752be-e653-4fa2-b862-f31fd8f59a5f
+big10 재제출 8QCH_EIF  ff10bafb-09a1-4548-a1da-db58916d1546
+big11 재제출 8P4Q_XMP  e0e59f3b-8653-4042-a554-3c2d913dc0ed
