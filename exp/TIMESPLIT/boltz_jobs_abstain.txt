@@ -16,3 +16,13 @@ probe3   051c916d-480b-4d74-a6d2-456cb09c6794   1  (3사슬, 8EBB_TAR)
 #   error_type=internal 로 거절된다(미리보기는 통과). 같은 3사슬이라도 복합체 1개짜리
 #   잡(probe3)은 통과했으므로 사슬 수가 아니라 잡 하나의 총량이 문제로 보인다.
 #   → 남은 다중사슬 건은 1~3건씩 쪼개 제출할 것.
+# 큰 복합체 19건 (성주 승인 "마저 돌린다", 12-28). 잡 하나에 큰 복합체를 여럿
+# 담으면 거절당하므로 1,300 잔기 넘는 것은 한 잡에 하나씩 쪼갰다. 파일은 /tmp/batches3/.
+big01  ca27cac2-fd76-4492-90ab-00fc46dec239  3  (8BIY_CXS, 37TG_A1AEP, 8QC0_RIB)
+big02  0ba76614-006e-4094-b14a-675a5ea0e13f  1  (37JY_A1AEP)
+big03  b5478e7e-6480-418b-8c4c-ccb61177efbd  2  (25UA_64X, 8AVQ_UDX)
+big04  613e58a2-03a0-4689-beb9-ace83fb03bf4  1  (8IVP_FUD)
+big05  64f809d5-67bc-4cf6-8269-6dc7466c953a  1  (8FMF_Y4F)
+big06  6fb779f1-14f9-43bc-b975-a3cc38c025f7  1  (8H4J_1IE)
+# 아직 제출 안 함: /tmp/batches3/job07~16.json (8QD4_PMS · 8J6H_NOS · 29MQ_A1J29 ·
+#   8QCH_EIF · 8P4Q_XMP · 8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)
