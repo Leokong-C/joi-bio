@@ -30,3 +30,5 @@ big06  6fb779f1-14f9-43bc-b975-a3cc38c025f7  1  (8H4J_1IE)
 #   probe3(8EBB_TAR) 잡 자체가 status=error (9분 40초, CU 0)
 #   29KZ_DAH · 8QK9_VQ9 — batch01 잡은 done 인데 이 두 건만 predictions/ 가
 #     아예 만들어지지 않았다(processed/ 입력 파일만 있음). 재시도해도 안 온다.
+retry1  18bb8008-2770-4694-a337-aa969d9264d1  2  (8QK9_VQ9, 29KZ_DAH — 1사슬 재제출)
+# 대기: /tmp/batches3/retry_3chain.json (8EBB_TAR) 과 job07~16.json
