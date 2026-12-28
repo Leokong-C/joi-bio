@@ -26,3 +26,7 @@ big05  64f809d5-67bc-4cf6-8269-6dc7466c953a  1  (8FMF_Y4F)
 big06  6fb779f1-14f9-43bc-b975-a3cc38c025f7  1  (8H4J_1IE)
 # 아직 제출 안 함: /tmp/batches3/job07~16.json (8QD4_PMS · 8J6H_NOS · 29MQ_A1J29 ·
 #   8QCH_EIF · 8P4Q_XMP · 8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)
+# 수거 1차 (12-28): 128/130건. 실패 3건은 다시 돌려야 한다.
+#   probe3(8EBB_TAR) 잡 자체가 status=error (9분 40초, CU 0)
+#   29KZ_DAH · 8QK9_VQ9 — batch01 잡은 done 인데 이 두 건만 predictions/ 가
+#     아예 만들어지지 않았다(processed/ 입력 파일만 있음). 재시도해도 안 온다.
