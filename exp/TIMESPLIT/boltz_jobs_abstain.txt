@@ -40,3 +40,6 @@ big10  ce0b1191-e879-4452-a05e-60bb8c686870  1  (8QCH_EIF)
 big11  a964fbd6-3ca4-4ed0-805b-ca0dd76c1665  1  (8P4Q_XMP)
 # 큰 복합체도 생각보다 싸다: big01(3건·524~616잔기) 50.8 CU, big06(1,680잔기) 108.3 CU.
 # 남은 제출: /tmp/batches3/job12~16.json (8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)
+# 수거 2차 (12-28): 143/150건.
+#   big10(8QCH_EIF)·big11(8P4Q_XMP) 은 잡이 status=error 로 끝났다(CU 과금 0).
+#   job12~16(8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)은 아직 제출 못 했다.
