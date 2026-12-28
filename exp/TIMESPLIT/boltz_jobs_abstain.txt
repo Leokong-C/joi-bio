@@ -32,3 +32,11 @@ big06  6fb779f1-14f9-43bc-b975-a3cc38c025f7  1  (8H4J_1IE)
 #     아예 만들어지지 않았다(processed/ 입력 파일만 있음). 재시도해도 안 온다.
 retry1  18bb8008-2770-4694-a337-aa969d9264d1  2  (8QK9_VQ9, 29KZ_DAH — 1사슬 재제출)
 # 대기: /tmp/batches3/retry_3chain.json (8EBB_TAR) 과 job07~16.json
+retry3 43b3240b-6e85-4f9a-9af6-3f474b10d008  1  (8EBB_TAR, 3사슬 재제출)
+big07  607209af-e49e-4393-ac77-936924392939  1  (8QD4_PMS)
+big08  16c07cbb-4fe7-4db3-b490-c147c0775cb8  1  (8J6H_NOS)
+big09  685f6225-edd7-4a9c-ac0e-6327a3fde44d  1  (29MQ_A1J29)
+big10  ce0b1191-e879-4452-a05e-60bb8c686870  1  (8QCH_EIF)
+big11  a964fbd6-3ca4-4ed0-805b-ca0dd76c1665  1  (8P4Q_XMP)
+# 큰 복합체도 생각보다 싸다: big01(3건·524~616잔기) 50.8 CU, big06(1,680잔기) 108.3 CU.
+# 남은 제출: /tmp/batches3/job12~16.json (8IOF_87I · 8IQ5_BCN · 8BZ6_UPG · 8PN5_A2G · 8KAR_AKG)
