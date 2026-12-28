@@ -1,0 +1,3363 @@
+{
+  "eval_set": "exp/TIMESPLIT/timesplit_kept_boltz-2_abstain.jsonl",
+  "cutoff": "2023-06-01",
+  "rmsd_pass_angstrom": 2.0,
+  "n": 150,
+  "nulls": {
+    "same": {
+      "n_success": 10,
+      "success_rate": 0.0667,
+      "n_with_pose": 20,
+      "median_rmsd": 2.157
+    },
+    "mcs": {
+      "n_success": 4,
+      "success_rate": 0.0267,
+      "n_with_pose": 33,
+      "median_rmsd": 11.721
+    }
+  },
+  "by_band": {
+    "30-50%": {
+      "n": 100,
+      "same": 7,
+      "mcs": 1
+    },
+    "<30%": {
+      "n": 18,
+      "same": 0,
+      "mcs": 0
+    },
+    "70-95%": {
+      "n": 24,
+      "same": 3,
+      "mcs": 3
+    },
+    "50-70%": {
+      "n": 8,
+      "same": 0,
+      "mcs": 0
+    }
+  },
+  "results": [
+    {
+      "pdb_id": "10QH",
+      "comp_id": "SLB",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7QY9",
+        "identity": 0.306,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "11IF",
+      "comp_id": "PEF",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "2QGU",
+        "identity": 0.435,
+        "rmsd": 2.911,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.897,
+        "ca_pairs": 152,
+        "template_chain": "A",
+        "mcs_atoms": 47,
+        "contacts": 130,
+        "template_ligand": "PEF",
+        "rmsd_method": "원자 이름 대응(대칭 미보정)"
+      },
+      "mcs": {
+        "template": "2QGU",
+        "identity": 0.435,
+        "rmsd": null,
+        "mcs_atoms": 47,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 0.897,
+        "ca_pairs": 152,
+        "template_chain": "A",
+        "contacts": 568,
+        "template_ligand": "PEF"
+      }
+    },
+    {
+      "pdb_id": "21DW",
+      "comp_id": "08D",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5LVU",
+        "identity": 0.319,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "24AO",
+      "comp_id": "5GP",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "24AP",
+      "comp_id": "U5P",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "24AW",
+      "comp_id": "DNR",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "25UA",
+      "comp_id": "64X",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "26WV",
+      "comp_id": "FNR",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7SUX",
+        "identity": 0.726,
+        "rmsd": 15.484,
+        "mcs_atoms": 31,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.84,
+        "ca_pairs": 386,
+        "template_chain": "A",
+        "contacts": 269,
+        "template_ligand": "FAD"
+      }
+    },
+    {
+      "pdb_id": "29KZ",
+      "comp_id": "DAH",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2PW6",
+        "identity": 0.347,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "29LY",
+      "comp_id": "A1J28",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6NBN",
+        "identity": 0.739,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "29MC",
+      "comp_id": "A1J27",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6NBN",
+        "identity": 0.739,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "29MQ",
+      "comp_id": "A1J29",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "29NS",
+      "comp_id": "LML",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4TMB",
+        "identity": 0.564,
+        "rmsd": null,
+        "mcs_atoms": 6,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 0.705,
+        "ca_pairs": 365,
+        "template_chain": "A",
+        "contacts": 61,
+        "template_ligand": "FMN"
+      }
+    },
+    {
+      "pdb_id": "29NW",
+      "comp_id": "NPO",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7W1J",
+        "identity": 0.36,
+        "rmsd": 8.907,
+        "mcs_atoms": 6,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.308,
+        "ca_pairs": 325,
+        "template_chain": "A",
+        "contacts": 88,
+        "template_ligand": "J1K"
+      }
+    },
+    {
+      "pdb_id": "29QS",
+      "comp_id": "A1J39",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7W1J",
+        "identity": 0.36,
+        "rmsd": 17.031,
+        "mcs_atoms": 6,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.302,
+        "ca_pairs": 323,
+        "template_chain": "A",
+        "contacts": 86,
+        "template_ligand": "J1K"
+      }
+    },
+    {
+      "pdb_id": "30CX",
+      "comp_id": "A1KEB",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7OS3",
+        "identity": 0.65,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30GR",
+      "comp_id": "A1J6R",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7U5B",
+        "identity": 0.889,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30HG",
+      "comp_id": "A1J6O",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3KFU",
+        "identity": 0.46,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30OC",
+      "comp_id": "A1IGQ",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3KFU",
+        "identity": 0.454,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30OP",
+      "comp_id": "A1I14",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3KFU",
+        "identity": 0.454,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30QO",
+      "comp_id": "A1J69",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3KFU",
+        "identity": 0.46,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "30TV",
+      "comp_id": "A1J7V",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7W1J",
+        "identity": 0.36,
+        "rmsd": 10.035,
+        "mcs_atoms": 7,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.314,
+        "ca_pairs": 327,
+        "template_chain": "A",
+        "contacts": 345,
+        "template_ligand": "J1K"
+      }
+    },
+    {
+      "pdb_id": "30ZR",
+      "comp_id": "A1J76",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3A2Q",
+        "identity": 0.352,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "31GL",
+      "comp_id": "A1J91",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3A2Q",
+        "identity": 0.352,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "31LR",
+      "comp_id": "A1KC6",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2O08",
+        "identity": 0.605,
+        "rmsd": 12.421,
+        "mcs_atoms": 24,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.984,
+        "ca_pairs": 183,
+        "template_chain": "B",
+        "contacts": 624,
+        "template_ligand": "DGI"
+      }
+    },
+    {
+      "pdb_id": "34HX",
+      "comp_id": "GLU",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5BRQ",
+        "identity": 0.564,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "34WN",
+      "comp_id": "PMS",
+      "identity_band": "50-70%",
+      "same": {
+        "template": "3H17",
+        "identity": 0.536,
+        "rmsd": 2.519,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.862,
+        "ca_pairs": 262,
+        "template_chain": "A",
+        "mcs_atoms": 10,
+        "contacts": 77,
+        "template_ligand": "PMS"
+      },
+      "mcs": {
+        "template": "7AT0",
+        "identity": 0.605,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "36IQ",
+      "comp_id": "DM2",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "36YK",
+      "comp_id": "A2G",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7YX8",
+        "identity": 0.528,
+        "rmsd": null,
+        "mcs_atoms": 13,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 1.145,
+        "ca_pairs": 406,
+        "template_chain": "A",
+        "contacts": 128,
+        "template_ligand": "A2G"
+      }
+    },
+    {
+      "pdb_id": "37JY",
+      "comp_id": "A1AEP",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "37LW",
+      "comp_id": "IMP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3LGD",
+        "identity": 0.397,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "37LZ",
+      "comp_id": "DCF",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3LGD",
+        "identity": 0.397,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "37OH",
+      "comp_id": "OJC",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5GO9",
+        "identity": 0.487,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "37TG",
+      "comp_id": "A1AEP",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7FWF",
+      "comp_id": "MQF",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7FY9",
+      "comp_id": "K7C",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7FYH",
+      "comp_id": "FBB",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7G0X",
+      "comp_id": "WLX",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7G0Z",
+      "comp_id": "WMB",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7G1M",
+      "comp_id": "WOU",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7G1P",
+      "comp_id": "WPK",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7G1W",
+      "comp_id": "W90",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2HNX",
+        "identity": 0.94,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "7HQX",
+      "comp_id": "HLR",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HQY",
+      "comp_id": "A1BML",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRE",
+      "comp_id": "2D0",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRF",
+      "comp_id": "WCE",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRN",
+      "comp_id": "A1AQJ",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRS",
+      "comp_id": "W6D",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRW",
+      "comp_id": "4JQ",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HRX",
+      "comp_id": "A1IU1",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HS4",
+      "comp_id": "A1BT4",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HS5",
+      "comp_id": "YZK",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HSB",
+      "comp_id": "UXG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HSI",
+      "comp_id": "A1BMP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HSL",
+      "comp_id": "Q4L",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HST",
+      "comp_id": "WJG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HT6",
+      "comp_id": "A1BMV",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HTG",
+      "comp_id": "WVD",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HTK",
+      "comp_id": "S9S",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HTM",
+      "comp_id": "8BT",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HTN",
+      "comp_id": "NX7",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HTT",
+      "comp_id": "A1BNE",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HU6",
+      "comp_id": "K3J",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HU8",
+      "comp_id": "A1BM6",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7HUA",
+      "comp_id": "T9X",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "7YS9",
+      "comp_id": "UPG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4ZRN",
+        "identity": 0.456,
+        "rmsd": 46.119,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.945,
+        "ca_pairs": 281,
+        "template_chain": "A",
+        "mcs_atoms": 36,
+        "contacts": 243,
+        "template_ligand": "UPG"
+      },
+      "mcs": {
+        "template": "4ZRM",
+        "identity": 0.456,
+        "rmsd": 39.012,
+        "mcs_atoms": 23,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.898,
+        "ca_pairs": 277,
+        "template_chain": "A",
+        "contacts": 307,
+        "template_ligand": "NAD"
+      }
+    },
+    {
+      "pdb_id": "7YSA",
+      "comp_id": "UPG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4ZRN",
+        "identity": 0.456,
+        "rmsd": 46.069,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.932,
+        "ca_pairs": 281,
+        "template_chain": "A",
+        "mcs_atoms": 36,
+        "contacts": 240,
+        "template_ligand": "UPG"
+      },
+      "mcs": {
+        "template": "4ZRM",
+        "identity": 0.456,
+        "rmsd": 38.963,
+        "mcs_atoms": 23,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.891,
+        "ca_pairs": 277,
+        "template_chain": "A",
+        "contacts": 304,
+        "template_ligand": "NAD"
+      }
+    },
+    {
+      "pdb_id": "7YSM",
+      "comp_id": "UD2",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "6WJA",
+        "identity": 0.385,
+        "rmsd": 1.612,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.422,
+        "ca_pairs": 270,
+        "template_chain": "B",
+        "mcs_atoms": 26,
+        "contacts": 219,
+        "template_ligand": "UD2",
+        "rmsd_method": "원자 이름 대응(대칭 미보정)"
+      },
+      "mcs": {
+        "template": "4ZRM",
+        "identity": 0.456,
+        "rmsd": 16.547,
+        "mcs_atoms": 23,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.907,
+        "ca_pairs": 278,
+        "template_chain": "A",
+        "contacts": 334,
+        "template_ligand": "NAD"
+      }
+    },
+    {
+      "pdb_id": "7YSY",
+      "comp_id": "UD2",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "6WJA",
+        "identity": 0.385,
+        "rmsd": 1.794,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.403,
+        "ca_pairs": 250,
+        "template_chain": "B",
+        "mcs_atoms": 26,
+        "contacts": 222,
+        "template_ligand": "UD2",
+        "rmsd_method": "원자 이름 대응(대칭 미보정)"
+      },
+      "mcs": {
+        "template": "4ZRM",
+        "identity": 0.456,
+        "rmsd": 16.557,
+        "mcs_atoms": 23,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.899,
+        "ca_pairs": 281,
+        "template_chain": "A",
+        "contacts": 339,
+        "template_ligand": "NAD"
+      }
+    },
+    {
+      "pdb_id": "7YW4",
+      "comp_id": "TAR",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7KW9",
+        "identity": 0.345,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8AGA",
+      "comp_id": "PHB",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5AIP",
+        "identity": 0.348,
+        "rmsd": 20.617,
+        "mcs_atoms": 8,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.96,
+        "ca_pairs": 50,
+        "template_chain": "A",
+        "contacts": 11,
+        "template_ligand": "4HP"
+      }
+    },
+    {
+      "pdb_id": "8AII",
+      "comp_id": "ADE",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4YMI",
+        "identity": 0.339,
+        "rmsd": 22.008,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.279,
+        "ca_pairs": 151,
+        "template_chain": "B",
+        "mcs_atoms": 10,
+        "contacts": 51,
+        "template_ligand": "ADE"
+      },
+      "mcs": {
+        "template": "2QTM",
+        "identity": 0.481,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8AVQ",
+      "comp_id": "UDX",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8B1D",
+      "comp_id": "D12",
+      "identity_band": "70-95%",
+      "same": {
+        "template": "8SBB",
+        "identity": 0.728,
+        "rmsd": null,
+        "success": false,
+        "reason": "템플릿 리간드를 못 읽음"
+      },
+      "mcs": {
+        "template": "4TVS",
+        "identity": 0.778,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8B35",
+      "comp_id": "NAR",
+      "identity_band": "70-95%",
+      "same": {
+        "template": "7BUR",
+        "identity": 0.732,
+        "rmsd": 0.417,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.424,
+        "ca_pairs": 373,
+        "template_chain": "A",
+        "mcs_atoms": 20,
+        "contacts": 155,
+        "template_ligand": "NAR"
+      },
+      "mcs": {
+        "template": "7BUR",
+        "identity": 0.732,
+        "rmsd": 0.389,
+        "mcs_atoms": 20,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.424,
+        "ca_pairs": 373,
+        "template_chain": "A",
+        "contacts": 154,
+        "template_ligand": "NAR"
+      }
+    },
+    {
+      "pdb_id": "8B50",
+      "comp_id": "P0M",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6E4Y",
+        "identity": 0.904,
+        "rmsd": 13.762,
+        "mcs_atoms": 7,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.809,
+        "ca_pairs": 130,
+        "template_chain": "H",
+        "contacts": 189,
+        "template_ligand": "NEP"
+      }
+    },
+    {
+      "pdb_id": "8BIY",
+      "comp_id": "CXS",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2J80",
+        "identity": 0.385,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8BZ6",
+      "comp_id": "UPG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5TZE",
+        "identity": 0.309,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8C5O",
+      "comp_id": "4D6",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3VSL",
+        "identity": 0.846,
+        "rmsd": 6.621,
+        "mcs_atoms": 8,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.555,
+        "ca_pairs": 105,
+        "template_chain": "B",
+        "contacts": 302,
+        "template_ligand": "CEF"
+      }
+    },
+    {
+      "pdb_id": "8C8U",
+      "comp_id": "MRC",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "1JZS",
+        "identity": 0.488,
+        "rmsd": 2.826,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.154,
+        "ca_pairs": 390,
+        "template_chain": "A",
+        "mcs_atoms": 35,
+        "contacts": 202,
+        "template_ligand": "MRC"
+      },
+      "mcs": {
+        "template": "1ILE",
+        "identity": 0.488,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8C8W",
+      "comp_id": "ILA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "1JZQ",
+        "identity": 0.486,
+        "rmsd": 0.847,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.273,
+        "ca_pairs": 576,
+        "template_chain": "A",
+        "mcs_atoms": 31,
+        "contacts": 231,
+        "template_ligand": "ILA"
+      },
+      "mcs": {
+        "template": "1ILE",
+        "identity": 0.486,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8CIW",
+      "comp_id": "ZKK",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6ES9",
+        "identity": 0.409,
+        "rmsd": 16.616,
+        "mcs_atoms": 32,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.989,
+        "ca_pairs": 336,
+        "template_chain": "B",
+        "contacts": 590,
+        "template_ligand": "FAD"
+      }
+    },
+    {
+      "pdb_id": "8CRH",
+      "comp_id": "VIL",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "1AI9",
+        "identity": 0.434,
+        "rmsd": 17.242,
+        "mcs_atoms": 10,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.764,
+        "ca_pairs": 152,
+        "template_chain": "B",
+        "contacts": 119,
+        "template_ligand": "NDP"
+      }
+    },
+    {
+      "pdb_id": "8CV9",
+      "comp_id": "HYO",
+      "identity_band": "70-95%",
+      "same": {
+        "template": "6TTM",
+        "identity": 0.868,
+        "rmsd": 0.215,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.515,
+        "ca_pairs": 289,
+        "template_chain": "A",
+        "mcs_atoms": 21,
+        "contacts": 122,
+        "template_ligand": "HYO"
+      },
+      "mcs": {
+        "template": "6TTM",
+        "identity": 0.868,
+        "rmsd": 0.946,
+        "mcs_atoms": 21,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.515,
+        "ca_pairs": 289,
+        "template_chain": "A",
+        "contacts": 116,
+        "template_ligand": "HYO"
+      }
+    },
+    {
+      "pdb_id": "8CVG",
+      "comp_id": "OVR",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6TTM",
+        "identity": 0.865,
+        "rmsd": 1.074,
+        "mcs_atoms": 21,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.524,
+        "ca_pairs": 290,
+        "template_chain": "A",
+        "contacts": 131,
+        "template_ligand": "HYO"
+      }
+    },
+    {
+      "pdb_id": "8DE5",
+      "comp_id": "J0M",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6LGJ",
+        "identity": 0.719,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8DQD",
+      "comp_id": "UD2",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4XSO",
+        "identity": 0.359,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8DVW",
+      "comp_id": "UD2",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4XSO",
+        "identity": 0.359,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8EBB",
+      "comp_id": "TAR",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8EVX",
+      "comp_id": "DS0",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4C5A",
+        "identity": 0.375,
+        "rmsd": 0.467,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.898,
+        "ca_pairs": 246,
+        "template_chain": "B",
+        "mcs_atoms": 11,
+        "contacts": 100,
+        "template_ligand": "DS0"
+      },
+      "mcs": {
+        "template": "1IOV",
+        "identity": 0.375,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8FIC",
+      "comp_id": "NE4",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "1EGY",
+        "identity": 0.369,
+        "rmsd": 6.871,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.474,
+        "ca_pairs": 262,
+        "template_chain": "A",
+        "contacts": 168,
+        "template_ligand": "HEM"
+      }
+    },
+    {
+      "pdb_id": "8FID",
+      "comp_id": "NE4",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "1EGY",
+        "identity": 0.369,
+        "rmsd": 6.868,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.424,
+        "ca_pairs": 267,
+        "template_chain": "A",
+        "contacts": 169,
+        "template_ligand": "HEM"
+      }
+    },
+    {
+      "pdb_id": "8FIO",
+      "comp_id": "NAR",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2RH8",
+        "identity": 0.49,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8FMF",
+      "comp_id": "Y4F",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8FTR",
+      "comp_id": "MTA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Z2Y",
+        "identity": 0.323,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8FTV",
+      "comp_id": "Y9E",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Z2Y",
+        "identity": 0.323,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8FXU",
+      "comp_id": "YDQ",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "1GLG",
+        "identity": 0.495,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8FZ8",
+      "comp_id": "OCA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2BVJ",
+        "identity": 0.396,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8GM3",
+      "comp_id": "HEB",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7RED",
+        "identity": 0.487,
+        "rmsd": 7.762,
+        "mcs_atoms": 39,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.793,
+        "ca_pairs": 111,
+        "template_chain": "A",
+        "contacts": 339,
+        "template_ligand": "HEM"
+      }
+    },
+    {
+      "pdb_id": "8GYA",
+      "comp_id": "SFG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2PX2",
+        "identity": 0.319,
+        "rmsd": 4.829,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.12,
+        "ca_pairs": 42,
+        "template_chain": "B",
+        "contacts": 257,
+        "template_ligand": "SAH"
+      }
+    },
+    {
+      "pdb_id": "8H4J",
+      "comp_id": "1IE",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6DXP",
+        "identity": 0.932,
+        "rmsd": 30.61,
+        "mcs_atoms": 10,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.397,
+        "ca_pairs": 192,
+        "template_chain": "A",
+        "contacts": 103,
+        "template_ligand": "FMN"
+      }
+    },
+    {
+      "pdb_id": "8H7I",
+      "comp_id": "WYN",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6QUP",
+        "identity": 0.734,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8H7M",
+      "comp_id": "WYS",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6QUP",
+        "identity": 0.734,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8HAP",
+      "comp_id": "NA7",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3PQA",
+        "identity": 0.415,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8HJL",
+      "comp_id": "POG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6LG0",
+        "identity": 0.392,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8ID0",
+      "comp_id": "7P6",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "1R9D",
+        "identity": 0.398,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IOF",
+      "comp_id": "87I",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5A0U",
+        "identity": 0.388,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IQ5",
+      "comp_id": "BCN",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8IS8",
+      "comp_id": "GST",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5IYS",
+        "identity": 0.408,
+        "rmsd": 5.64,
+        "mcs_atoms": 19,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.003,
+        "ca_pairs": 235,
+        "template_chain": "A",
+        "contacts": 84,
+        "template_ligand": "FPS"
+      }
+    },
+    {
+      "pdb_id": "8IVH",
+      "comp_id": "R4O",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Q34",
+        "identity": 0.348,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IVP",
+      "comp_id": "FUD",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7DBE",
+        "identity": 0.567,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IW3",
+      "comp_id": "CIE",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Q34",
+        "identity": 0.348,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IW6",
+      "comp_id": "1SM",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Q34",
+        "identity": 0.348,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8IYB",
+      "comp_id": "FER",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5X6S",
+        "identity": 0.435,
+        "rmsd": 12.961,
+        "mcs_atoms": 7,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.918,
+        "ca_pairs": 238,
+        "template_chain": "B",
+        "contacts": 118,
+        "template_ligand": "NAG"
+      }
+    },
+    {
+      "pdb_id": "8J2X",
+      "comp_id": "BLA",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8J6H",
+      "comp_id": "NOS",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6RMD",
+        "identity": 0.334,
+        "rmsd": 42.444,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.198,
+        "ca_pairs": 84,
+        "template_chain": "A",
+        "contacts": 283,
+        "template_ligand": "ATP"
+      }
+    },
+    {
+      "pdb_id": "8J7G",
+      "comp_id": "60G",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Q34",
+        "identity": 0.348,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8J7I",
+      "comp_id": "1SM",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4Q34",
+        "identity": 0.348,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8JBR",
+      "comp_id": "PNS",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "5ISX",
+        "identity": 0.424,
+        "rmsd": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      },
+      "mcs": {
+        "template": "4D4G",
+        "identity": 0.469,
+        "rmsd": null,
+        "mcs_atoms": 6,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 0.743,
+        "ca_pairs": 77,
+        "template_chain": "A",
+        "contacts": 138,
+        "template_ligand": "ANP"
+      }
+    },
+    {
+      "pdb_id": "8JI6",
+      "comp_id": "TRP",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8JNO",
+      "comp_id": "E8T",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2Y46",
+        "identity": 0.472,
+        "rmsd": 7.879,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.191,
+        "ca_pairs": 283,
+        "template_chain": "B",
+        "contacts": 271,
+        "template_ligand": "HEM"
+      }
+    },
+    {
+      "pdb_id": "8JOO",
+      "comp_id": "EIA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2Y46",
+        "identity": 0.472,
+        "rmsd": 11.648,
+        "mcs_atoms": 16,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.219,
+        "ca_pairs": 274,
+        "template_chain": "B",
+        "contacts": 561,
+        "template_ligand": "MIV"
+      }
+    },
+    {
+      "pdb_id": "8JSC",
+      "comp_id": "6FA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3KD9",
+        "identity": 0.303,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8JU9",
+      "comp_id": "KDP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2O3F",
+        "identity": 0.347,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8K5I",
+      "comp_id": "AVJ",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4X8E",
+        "identity": 0.317,
+        "rmsd": 0.559,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.166,
+        "ca_pairs": 235,
+        "template_chain": "B",
+        "mcs_atoms": 14,
+        "contacts": 70,
+        "template_ligand": "AVJ"
+      },
+      "mcs": {
+        "template": "6S07",
+        "identity": 0.321,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8KAR",
+      "comp_id": "AKG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "6YEI",
+        "identity": 0.45,
+        "rmsd": 0.506,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.07,
+        "ca_pairs": 395,
+        "template_chain": "F",
+        "mcs_atoms": 10,
+        "contacts": 98,
+        "template_ligand": "AKG"
+      },
+      "mcs": {
+        "template": "1V9L",
+        "identity": 0.475,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8KI0",
+      "comp_id": "MQP",
+      "identity_band": "70-95%",
+      "same": {
+        "template": "7EMO",
+        "identity": 0.795,
+        "rmsd": 0.602,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.488,
+        "ca_pairs": 175,
+        "template_chain": "A",
+        "mcs_atoms": 49,
+        "contacts": 384,
+        "template_ligand": "MQP"
+      },
+      "mcs": {
+        "template": "3W8M",
+        "identity": 0.795,
+        "rmsd": null,
+        "mcs_atoms": 15,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 0.626,
+        "ca_pairs": 176,
+        "template_chain": "A",
+        "contacts": 435,
+        "template_ligand": "YOM"
+      }
+    },
+    {
+      "pdb_id": "8KIH",
+      "comp_id": "FGG",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8OO2",
+      "comp_id": "AV8",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5MRU",
+        "identity": 0.43,
+        "rmsd": 1.975,
+        "mcs_atoms": 29,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 1.682,
+        "ca_pairs": 110,
+        "template_chain": "A",
+        "contacts": 139,
+        "template_ligand": "TDC"
+      }
+    },
+    {
+      "pdb_id": "8OVV",
+      "comp_id": "BNG",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8P37",
+      "comp_id": "XMP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "3TSD",
+        "identity": 0.35,
+        "rmsd": 2.614,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.176,
+        "ca_pairs": 50,
+        "template_chain": "A",
+        "mcs_atoms": 24,
+        "contacts": 216,
+        "template_ligand": "XMP"
+      },
+      "mcs": {
+        "template": "5AHL",
+        "identity": 0.309,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8P4Q",
+      "comp_id": "XMP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "정답 리간드를 못 읽음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "정답 리간드를 못 읽음"
+      }
+    },
+    {
+      "pdb_id": "8PAK",
+      "comp_id": "PG6",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6IJ1",
+        "identity": 0.337,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8PB6",
+      "comp_id": "XPN",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2H00",
+        "identity": 0.378,
+        "rmsd": 11.721,
+        "mcs_atoms": 6,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.842,
+        "ca_pairs": 165,
+        "template_chain": "C",
+        "contacts": 208,
+        "template_ligand": "SAH"
+      }
+    },
+    {
+      "pdb_id": "8PB7",
+      "comp_id": "SFG",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "2H00",
+        "identity": 0.378,
+        "rmsd": 3.77,
+        "mcs_atoms": 18,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.837,
+        "ca_pairs": 165,
+        "template_chain": "C",
+        "contacts": 264,
+        "template_ligand": "SAH"
+      }
+    },
+    {
+      "pdb_id": "8PN5",
+      "comp_id": "A2G",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6BT9",
+        "identity": 0.42,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8PNH",
+      "comp_id": "TSA",
+      "identity_band": "50-70%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6WUP",
+        "identity": 0.645,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8PNS",
+      "comp_id": "CO8",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6IJC",
+        "identity": 0.479,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8PNX",
+      "comp_id": "PMP",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "6Q1S",
+        "identity": 0.458,
+        "rmsd": 0.656,
+        "success": true,
+        "reason": null,
+        "ca_rmsd": 0.974,
+        "ca_pairs": 255,
+        "template_chain": "C",
+        "mcs_atoms": 16,
+        "contacts": 170,
+        "template_ligand": "PMP"
+      },
+      "mcs": {
+        "template": "6Q1Q",
+        "identity": 0.458,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8POR",
+      "comp_id": "EYT",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "4K47",
+        "identity": 0.39,
+        "rmsd": 4.228,
+        "mcs_atoms": 32,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.671,
+        "ca_pairs": 119,
+        "template_chain": "A",
+        "contacts": 345,
+        "template_ligand": "WMP"
+      }
+    },
+    {
+      "pdb_id": "8PU1",
+      "comp_id": "APC",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8QB6",
+      "comp_id": "GC2",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6JE8",
+        "identity": 0.301,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8QC0",
+      "comp_id": "RIB",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "7O62",
+        "identity": 0.383,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8QCH",
+      "comp_id": "EIF",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "6IJM",
+        "identity": 0.378,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8QD4",
+      "comp_id": "PMS",
+      "identity_band": "30-50%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "3C6V",
+        "identity": 0.525,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "쓸 만한 중첩 없음(Cα 짝 부족 또는 RMSD 과다)"
+      }
+    },
+    {
+      "pdb_id": "8QFR",
+      "comp_id": "LW8",
+      "identity_band": "<30%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "닮은 컷오프 이전 구조 없음"
+      }
+    },
+    {
+      "pdb_id": "8QJM",
+      "comp_id": "C5P",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "7QTB",
+        "identity": 0.337,
+        "rmsd": 9.371,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.781,
+        "ca_pairs": 95,
+        "template_chain": "A",
+        "mcs_atoms": 21,
+        "contacts": 156,
+        "template_ligand": "C5P"
+      },
+      "mcs": {
+        "template": "5FB9",
+        "identity": 0.337,
+        "rmsd": 22.719,
+        "mcs_atoms": 9,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.784,
+        "ca_pairs": 73,
+        "template_chain": "B",
+        "contacts": 35,
+        "template_ligand": "NAG"
+      }
+    },
+    {
+      "pdb_id": "8QJQ",
+      "comp_id": "C5P",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "7QTB",
+        "identity": 0.337,
+        "rmsd": 9.355,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.878,
+        "ca_pairs": 98,
+        "template_chain": "A",
+        "mcs_atoms": 21,
+        "contacts": 146,
+        "template_ligand": "C5P"
+      },
+      "mcs": {
+        "template": "5FB9",
+        "identity": 0.337,
+        "rmsd": 22.753,
+        "mcs_atoms": 9,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 0.761,
+        "ca_pairs": 73,
+        "template_chain": "B",
+        "contacts": 29,
+        "template_ligand": "NAG"
+      }
+    },
+    {
+      "pdb_id": "8QK9",
+      "comp_id": "VQ9",
+      "identity_band": "70-95%",
+      "same": {
+        "template": null,
+        "identity": null,
+        "rmsd": null,
+        "success": false,
+        "reason": "같은 리간드를 가진 컷오프 이전 구조 없음"
+      },
+      "mcs": {
+        "template": "5WLY",
+        "identity": 0.947,
+        "rmsd": null,
+        "mcs_atoms": null,
+        "success": false,
+        "reason": "공통 부분구조가 6원자 미만"
+      }
+    },
+    {
+      "pdb_id": "8QLE",
+      "comp_id": "LFA",
+      "identity_band": "30-50%",
+      "same": {
+        "template": "4XTL",
+        "identity": 0.355,
+        "rmsd": 17.053,
+        "success": false,
+        "reason": null,
+        "ca_rmsd": 1.309,
+        "ca_pairs": 215,
+        "template_chain": "A",
+        "mcs_atoms": 11,
+        "contacts": 52,
+        "template_ligand": "LFA"
+      },
+      "mcs": {
+        "template": "5G2C",
+        "identity": 0.368,
+        "rmsd": null,
+        "mcs_atoms": 9,
+        "success": false,
+        "reason": "RMSD 계산 실패(원자 대응 불일치)",
+        "ca_rmsd": 1.128,
+        "ca_pairs": 231,
+        "template_chain": "A",
+        "contacts": 247,
+        "template_ligand": "RET"
+      }
+    }
+  ],
+  "limits": "템플릿이 없거나 포즈를 못 만든 경우는 실패로 센다(예측 모델은 언제나 무언가를 내놓기 때문). RMSD 는 RDKit 대칭 보정값이며 정렬 없이 좌표 그대로 비교한다."
+}
