@@ -117,3 +117,8 @@ s1-conf-batch27  d44bd542-2b33-484d-815e-e83f9fbb597f   1  (4사슬, job19 분�
 #   더 자주 걸린다. 대응: 15분 간격 예약으로 한 턴에 최대 2건만 올린다.
 # job19 는 9VMB 와 9XOH 를 따로 올리도록 쪼갰다(9XOH 리간드가 Fe 포르피린이라
 #   거절될 경우 9VMB 까지 같이 막히지 않게).
+s1-conf-batch28  64225d74-35c5-4aa2-983d-cd5d57b61e6e   1  (4사슬, 9PAE_A1CHF — 두 번 거절됐다가 받아짐)
+s1-conf-batch29  78c124cc-8196-4d7d-b16b-ed0df8300126   1  (6사슬, 8S4H_RBR — 한 번 거절됐다가 받아짐)
+# 누적 217건. 남은 6건: 9DRF_DTP · 9DSZ_DTP · 9DT6_C5P · 9VON_CC9 · 9XOH_MQP · 9C5D_XPE.
+# 9PAE·8S4H 가 그대로 받아졌다 → internal error 는 입력이 아니라 제출 횟수 제한이
+#   맞다. 거절 횟수를 '입력이 나쁘다'의 근거로 쓰지 말 것.
