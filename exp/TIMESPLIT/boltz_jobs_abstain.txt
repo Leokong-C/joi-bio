@@ -106,3 +106,14 @@ s1-conf-batch25  45804568-8b25-40b4-b36c-880ff6b9c3e1   1  (4사슬, job17: 9PDH
 #   제출 빈도/서비스 쪽 문제로 본다. curieus_list_jobs 로 확인한 결과 실패한 호출이
 #   잡을 만들어 두지는 않았다(중복 없음). 앞으로 한 번에 한 건씩, 간격을 두고 올린다.
 # s1-conf-batch19 (8GIC_D4P·8KGB_GST) 는 status=error. 분모 223 에 남긴 채 '성공 아님'.
+s1-conf-batch26  d40b8807-08c1-49c8-84bc-9551f9022c05   1  (4사슬, job18: 9QMF_A1I7G)
+s1-conf-batch27  d44bd542-2b33-484d-815e-e83f9fbb597f   1  (4사슬, job19 분할: 9VMB_A1ESX)
+# 누적 215건. 남은 8건: 9PAE_A1CHF · 9XOH_MQP · 8S4H_RBR(6사슬) ·
+#   9DRF_DTP · 9DSZ_DTP · 9DT6_C5P · 9VON_CC9(8사슬) · 9C5D_XPE(X 잔기).
+# 제출 한도의 정체: 2분 간격을 둬도 **연속 두 건 받아진 뒤 그 다음부터 internal error**
+#   가 난다(19:00 batch26 ok → 19:03 batch27 ok → 19:05 9XOH 실패 → 19:08 8S4H 실패).
+#   quota 는 내내 active 6 / limit 10, can_submit true 였으므로 동시 실행 한도가 아니라
+#   시간당·구간당 제출 횟수 제한으로 보인다. 분할 제출(한 잡 1건)로 잡 수가 늘어난 탓에
+#   더 자주 걸린다. 대응: 15분 간격 예약으로 한 턴에 최대 2건만 올린다.
+# job19 는 9VMB 와 9XOH 를 따로 올리도록 쪼갰다(9XOH 리간드가 Fe 포르피린이라
+#   거절될 경우 9VMB 까지 같이 막히지 않게).
