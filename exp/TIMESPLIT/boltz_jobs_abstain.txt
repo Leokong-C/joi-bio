@@ -122,3 +122,7 @@ s1-conf-batch29  78c124cc-8196-4d7d-b16b-ed0df8300126   1  (6사슬, 8S4H_RBR �
 # 누적 217건. 남은 6건: 9DRF_DTP · 9DSZ_DTP · 9DT6_C5P · 9VON_CC9 · 9XOH_MQP · 9C5D_XPE.
 # 9PAE·8S4H 가 그대로 받아졌다 → internal error 는 입력이 아니라 제출 횟수 제한이
 #   맞다. 거절 횟수를 '입력이 나쁘다'의 근거로 쓰지 말 것.
+s1-conf-batch30  76804134-67c3-4049-b27c-cdbd56b43351   1  (8사슬, 9DRF_DTP)
+# 누적 218건. 남은 5건: 9DSZ_DTP · 9DT6_C5P · 9VON_CC9 · 9XOH_MQP · 9C5D_XPE.
+# 9DRF·9DSZ·9DT6 은 단백질 8사슬이 완전히 같고 리간드만 다르다(DTP·DTP·C5P).
+#   한 잡에 묶을 수도 있었지만 2건이면 3,488잔기라 2,500 상한을 넘어 따로 올린다.
