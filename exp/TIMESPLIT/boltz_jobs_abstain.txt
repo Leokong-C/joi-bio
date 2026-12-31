@@ -69,3 +69,8 @@ s1-conf-batch06  ddceed85-24b1-49d6-b82e-3ecfc8670a10  18  (2사슬)
 s1-conf-batch07  be7ecc18-59df-4f88-92ee-b73cb2ee2ae9   1  (3사슬 8S39_8G0)
 s1-conf-batch08  8186dd91-2233-4494-ae94-a2572ee1888a   1  (3사슬 8UDV_WIQ)
 s1-conf-batch09  b20b950c-3d57-4687-9a59-4072249ca4dc   1  (3사슬 9HT5_NTA)
+s1-conf-batch10 4287f0c9-4731-4062-8c2f-f3ed0ccec398 20 (1사슬, bconf2 job01)
+s1-conf-batch11 4e59b1e9-e38f-4ca2-813c-0668d2e8385c 20 (1사슬, bconf2 job02)
+s1-conf-batch12  6d59f7e3-c2b1-4d3f-afc2-05ce87f691d0   1  (1사슬, bconf2 job03)
+s1-conf-batch13  31a638d5-a000-4ce9-b48c-7d19293c131e  16  (2사슬, bconf2 job04)
+# 남은 bconf2 job05~job24 (83건)은 한도 비는 대로. 사슬 3개 이상은 한 잡에 최대 3건·2,500잔기로 시도한다.
