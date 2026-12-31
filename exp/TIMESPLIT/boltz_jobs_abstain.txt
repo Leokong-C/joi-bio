@@ -87,3 +87,13 @@ s1-conf-batch21  736aac7a-ef31-4051-9405-e307f67301a3   2  (4사슬)
 # 9C5D_XPE 는 서열에 X(미지 잔기)가 많아 batch21 에서 일부러 빼고 따로 올린다.
 #   거절되면 분모 223 에 남긴 채 '성공 아님'으로 센다(출처를 기록할 것).
 # 누적 205건. 남은 18건: bconf2 job12 의 9C5D_XPE + job13~24.
+s1-conf-batch22  cf35cea6-5d8a-42ef-a110-780e795f49e3   3  (4사슬, job13: 9DT5_1CS·9DVH_GHP·9I9E_A1I1S)
+s1-conf-batch23  f9e5a06b-108f-4ec6-baca-daa98cbe9498   2  (4사슬, job14: 9IGC_A1I35·9J7S_PHE)
+s1-conf-batch24  f5bf3a84-d443-4f85-90fa-0749d86a2bd3   2  (4사슬, job15: 9L5X_TCL·9OEW_LYS)
+# 누적 212건. 남은 11건: job16(9PAE_A1CHF) job17(9PDH_ADN) job18(9QMF_A1I7G)
+#   job19(9VMB_A1ESX·9XOH_MQP) job20(8S4H_RBR) job21(9DRF_DTP) job22(9DSZ_DTP)
+#   job23(9DT6_C5P) job24(9VON_CC9) + 9C5D_XPE.
+# 2026-12-31 18:30Z 무렵 제출이 두 번 연속 internal error 로 막혔다(job16·job17,
+#   서로 다른 입력이라 페이로드 문제가 아니다). quota 는 active 6 / limit 10,
+#   can_submit true 였다. 같은 호출을 반복하지 않고 약 35분 뒤 재시도한다.
+#   세 번째도 막히면 성주에게 한 줄로 알린다.
