@@ -126,3 +126,6 @@ s1-conf-batch30  76804134-67c3-4049-b27c-cdbd56b43351   1  (8사슬, 9DRF_DTP)
 # 누적 218건. 남은 5건: 9DSZ_DTP · 9DT6_C5P · 9VON_CC9 · 9XOH_MQP · 9C5D_XPE.
 # 9DRF·9DSZ·9DT6 은 단백질 8사슬이 완전히 같고 리간드만 다르다(DTP·DTP·C5P).
 #   한 잡에 묶을 수도 있었지만 2건이면 3,488잔기라 2,500 상한을 넘어 따로 올린다.
+s1-conf-batch31  7f748126-44f2-48ca-b92e-29c90ff0ff09   1  (8사슬, 9DSZ_DTP)
+s1-conf-batch32  f034a5d6-9785-4507-bbd1-75c710479e82   1  (8사슬, 9DT6_C5P)
+# 누적 220건. 남은 3건: 9VON_CC9(8사슬) · 9XOH_MQP(Fe 포르피린) · 9C5D_XPE(X 잔기).
