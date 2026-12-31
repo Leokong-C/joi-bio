@@ -1,6 +1,7 @@
 {
  "rule": "사본 포함 총 잔기 수 2,000 초과 제외 (docs/s1-abstain-2.md 사전 등록)",
- "n_excluded": 19,
+ "n_total": 246,
+ "n_excluded": 23,
  "excluded": [
   {
    "key": "8S3B_A1H40",
@@ -91,6 +92,26 @@
    "key": "9DB6_DAN",
    "chains": 4,
    "residues": 2160
+  },
+  {
+   "key": "9OER_A1CA1",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OES_LYS",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OEU_LYS",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OEV_LYS",
+   "chains": 8,
+   "residues": 2064
   },
   {
    "key": "9HBN_ICS",
