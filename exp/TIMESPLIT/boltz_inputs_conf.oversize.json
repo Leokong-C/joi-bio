@@ -1,0 +1,122 @@
+{
+ "rule": "사본 포함 총 잔기 수 2,000 초과 제외 (docs/s1-abstain-2.md 사전 등록)",
+ "n_total": 246,
+ "n_excluded": 23,
+ "excluded": [
+  {
+   "key": "8S3B_A1H40",
+   "chains": 12,
+   "residues": 4968
+  },
+  {
+   "key": "8J6N_TVJ",
+   "chains": 12,
+   "residues": 4704
+  },
+  {
+   "key": "9IHB_V55",
+   "chains": 8,
+   "residues": 3736
+  },
+  {
+   "key": "8Y0L_NOJ",
+   "chains": 4,
+   "residues": 3444
+  },
+  {
+   "key": "8Y0M_NOJ",
+   "chains": 4,
+   "residues": 3444
+  },
+  {
+   "key": "9AUV_VOA",
+   "chains": 8,
+   "residues": 3160
+  },
+  {
+   "key": "9AUW_VP4",
+   "chains": 8,
+   "residues": 3160
+  },
+  {
+   "key": "9AUX_A1AG0",
+   "chains": 8,
+   "residues": 3160
+  },
+  {
+   "key": "9C4M_A1AUF",
+   "chains": 8,
+   "residues": 3160
+  },
+  {
+   "key": "8R05_VSZ",
+   "chains": 14,
+   "residues": 2912
+  },
+  {
+   "key": "8R04_VSZ",
+   "chains": 14,
+   "residues": 2828
+  },
+  {
+   "key": "9IF3_A1I15",
+   "chains": 8,
+   "residues": 2792
+  },
+  {
+   "key": "8OWM_U5C",
+   "chains": 6,
+   "residues": 2484
+  },
+  {
+   "key": "8S3A_PDC",
+   "chains": 6,
+   "residues": 2484
+  },
+  {
+   "key": "8S3D_8GL",
+   "chains": 6,
+   "residues": 2484
+  },
+  {
+   "key": "8R4U_XW3",
+   "chains": 8,
+   "residues": 2372
+  },
+  {
+   "key": "8OFV_SLB",
+   "chains": 12,
+   "residues": 2268
+  },
+  {
+   "key": "9DB6_DAN",
+   "chains": 4,
+   "residues": 2160
+  },
+  {
+   "key": "9OER_A1CA1",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OES_LYS",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OEU_LYS",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9OEV_LYS",
+   "chains": 8,
+   "residues": 2064
+  },
+  {
+   "key": "9HBN_ICS",
+   "chains": 4,
+   "residues": 2052
+  }
+ ]
+}

@@ -485,7 +485,15 @@ def mcs_transplant(query_comp: str, tpl_mol, cache: Path, min_mcs: int = 6):
     if res.canceled or res.numAtoms < min_mcs:
         return None, int(res.numAtoms or 0)
     patt = Chem.MolFromSmarts(res.smartsString)
-    mq, mt = q.GetSubstructMatch(patt), tpl_mol.GetSubstructMatch(patt)
+    if patt is None:
+        return None, int(res.numAtoms)
+    # 템플릿 분자가 sanitize 되지 않은 채로 오면 RDKit 이 부분구조 탐색에서
+    # RuntimeError("Pre-condition Violation") 를 던지고 실행 전체가 죽는다.
+    # 한 건의 이상 구조 때문에 150건 집계를 날릴 이유가 없으므로 그 건만 버린다.
+    try:
+        mq, mt = q.GetSubstructMatch(patt), tpl_mol.GetSubstructMatch(patt)
+    except (RuntimeError, ValueError):
+        return None, int(res.numAtoms)
     if not mq or not mt or len(mq) != len(mt):
         return None, int(res.numAtoms)
     pred = Chem.Mol(q)

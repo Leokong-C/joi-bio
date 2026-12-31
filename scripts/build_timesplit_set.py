@@ -75,13 +75,13 @@ def _nodes(cutoff: str, until: str, max_res: float) -> list[dict]:
 
 
 def search_entries(cutoff: str, until: str, max_res: float, rows: int,
-                   nodes: list[dict] | None = None) -> dict:
+                   nodes: list[dict] | None = None, start: int = 0) -> dict:
     """컷오프 이후 공개된 단백질 X선 복합체 entry 를 센다."""
     nodes = nodes if nodes is not None else _nodes(cutoff, until, max_res)
     payload = {
         "query": {"type": "group", "logical_operator": "and", "nodes": nodes},
         "return_type": "entry",
-        "request_options": {"paginate": {"start": 0, "rows": rows},
+        "request_options": {"paginate": {"start": start, "rows": rows},
                             "results_content_type": ["experimental"]},
     }
     out = _post(RCSB_SEARCH, payload)
@@ -214,8 +214,17 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=150,
                     help="리간드·동일성 필터를 실제로 적용해 볼 표본 크기 (0=전수)")
     ap.add_argument("--rows", type=int, default=5000, help="검색에서 받아올 entry 수")
+    ap.add_argument("--start", type=int, default=0,
+                    help="검색 결과에서 건너뛸 개수 (앞선 측정이 안 건드린 구간에서 뽑을 때)")
     ap.add_argument("--seed", type=int, default=1023)
+    ap.add_argument("--band", action="append", default=[],
+                    help="이 동일성 구간만 남긴다(예: 70-95%). 여러 번 줄 수 있다. "
+                         "고신뢰(pLDDT) 비율이 높은 구간만 모아 비용을 아끼려는 용도.")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="이미 쓴 평가 집합 jsonl (pdb_id 를 후보에서 뺀다). 여러 번 줄 수 있다")
     ap.add_argument("--out-dir", default="exp/TIMESPLIT")
+    ap.add_argument("--tag", default="",
+                    help="출력 파일 이름에 붙일 꼬리표 (예: v2 → timesplit_kept_boltz-2_v2.jsonl)")
     ap.add_argument("--diagnose", action="store_true",
                     help="조건을 하나씩 더해 가며 건수만 센다(0 의 원인 찾기)")
     args = ap.parse_args()
@@ -256,15 +265,34 @@ def main() -> int:
             print(f"    [진단] {label}: {n}")
         return 0
 
-    hits = search_entries(cutoff, args.until, args.max_res, args.rows)
+    # start 를 옮기면 앞선 측정이 건드리지 않은 구간에서 뽑을 수 있다. 같은
+    # 구간을 다시 뽑으면 이미 유지된 건이 빠져 유지율이 떨어진다(실측 6.5% → 2.6%).
+    hits = search_entries(cutoff, args.until, args.max_res, args.rows,
+                          start=args.start)
     total = int(hits.get("total_count", 0))
     ids = [r["identifier"] for r in hits.get("result_set", [])]
     print(f"[1] 컷오프 이후 단백질 X선 복합체 entry {total:,}개 (받아온 ID {len(ids):,})")
+
+    # 이미 쓴 평가 집합을 빼고 뽑는다. 같은 집합에서 고른 문턱을 같은 집합에서
+    # 다시 재면 그건 재측정이 아니다 — 겹치지 않는 집합이어야 검증이 된다.
+    if args.exclude:
+        used = set()
+        for path in args.exclude:
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    used.add(json.loads(line)["pdb_id"].upper())
+        before = len(ids)
+        ids = [i for i in ids if i.upper() not in used]
+        print(f"[1b] 기존 평가 집합 {len(used)}건 제외 → 후보 {before:,} → {len(ids):,}")
 
     pool = ids if args.sample in (0, None) or args.sample >= len(ids) else random.sample(ids, args.sample)
     print(f"[2] 표본 {len(pool)}개에 리간드·동일성 필터 적용")
 
     kept, dropped_ligand, dropped_identity, unknown = [], 0, 0, 0
+    dropped_band = 0
     bands: dict[str, int] = {}
     for i, pid in enumerate(pool, 1):
         r = _get(DATA_ENTRY.format(pdb_id=pid))
@@ -323,6 +351,11 @@ def main() -> int:
                 "30-50%" if best_identity < 0.50 else
                 "50-70%" if best_identity < 0.70 else "70-95%")
         bands[band] = bands.get(band, 0) + 1
+        # 구간 지정이 있으면 그 구간만 남긴다. 구간은 동일성 조회를 다 한 뒤에야
+        # 정해지므로 비용은 줄지 않고, 줄어드는 것은 뒤따르는 예측 비용(CU)이다.
+        if args.band and band not in args.band:
+            dropped_band += 1
+            continue
         kept.append({"pdb_id": pid, "release": (ej.get("rcsb_accession_info") or {}).get("initial_release_date"),
                      "resolution": (info.get("resolution_combined") or [None])[0],
                      "max_identity_to_earlier": round(best_identity, 3),
@@ -331,7 +364,8 @@ def main() -> int:
                      "ligands": ligs})
         if i % 25 == 0:
             print(f"    {i}/{len(pool)} — 유지 {len(kept)} · 리간드 탈락 {dropped_ligand} "
-                  f"· 동일성 탈락 {dropped_identity} · 판정불가 {unknown}", flush=True)
+                  f"· 동일성 탈락 {dropped_identity} · 구간 밖 {dropped_band} "
+                  f"· 판정불가 {unknown}", flush=True)
 
     checked = len(pool) - unknown
     rate = len(kept) / checked if checked else 0.0
@@ -345,6 +379,8 @@ def main() -> int:
         "sample": {"n": len(pool), "checked": checked, "kept": len(kept),
                    "dropped_no_real_ligand": dropped_ligand,
                    "dropped_identity_95_to_earlier": dropped_identity,
+                   "dropped_outside_band": dropped_band,
+                   "band_filter": args.band or None,
                    "undetermined": unknown},
         "identity_bands": bands,
         "keep_rate": round(rate, 4),
@@ -356,9 +392,10 @@ def main() -> int:
     }
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"timesplit_stats_{args.model}.json").write_text(
+    suffix = f"_{args.tag}" if args.tag else ""
+    (out_dir / f"timesplit_stats_{args.model}{suffix}.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
-    with (out_dir / f"timesplit_kept_{args.model}.jsonl").open("w") as fh:
+    with (out_dir / f"timesplit_kept_{args.model}{suffix}.jsonl").open("w") as fh:
         for row in kept:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
