@@ -74,3 +74,6 @@ s1-conf-batch11 4e59b1e9-e38f-4ca2-813c-0668d2e8385c 20 (1사슬, bconf2 job02)
 s1-conf-batch12  6d59f7e3-c2b1-4d3f-afc2-05ce87f691d0   1  (1사슬, bconf2 job03)
 s1-conf-batch13  31a638d5-a000-4ce9-b48c-7d19293c131e  16  (2사슬, bconf2 job04)
 # 남은 bconf2 job05~job24 (83건)은 한도 비는 대로. 사슬 3개 이상은 한 잡에 최대 3건·2,500잔기로 시도한다.
+s1-conf-batch14  0437cb5c-912e-4959-aece-d69a66fe9ac8  16  (2사슬, bconf2 job05)
+s1-conf-batch15  15a3c97b-a89f-4ed6-9833-394c17b37665  17  (2사슬, bconf2 job06)
+# 누적 193건 제출. 남은 30건은 bconf2 job07~24(사슬 3개 이상 묶음).
