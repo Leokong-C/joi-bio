@@ -6,12 +6,10 @@
 exp/TIMESPLIT/pred/<KEY>.pdb 로 쓴다. 같은 키를 여러 번 읽었으면 줄 수가 가장
 많은(=잘리지 않은) 것을 택한다.
 """
-import json, re, sys
+import argparse, json, re, sys
 from pathlib import Path
 
 SRC = Path("/tmp/claude-tool-results")
-OUT = Path("exp/TIMESPLIT/pred")
-OUT.mkdir(parents=True, exist_ok=True)
 
 
 def payloads(p: Path):
@@ -33,6 +31,12 @@ def payloads(p: Path):
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out-dir", default="exp/TIMESPLIT/pred",
+                    help="예측 PDB 를 쓸 폴더 (기본: S1′ 의 exp/TIMESPLIT/pred)")
+    args = ap.parse_args()
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     best: dict[str, tuple[int, str]] = {}
     for p in sorted(SRC.rglob("*")):
         if not p.is_file():
@@ -64,7 +68,7 @@ def main() -> int:
         n = len(kept)
         if not content.endswith("\n"):
             content += "\n"
-        (OUT / f"{key}.pdb").write_text(content)
+        (out / f"{key}.pdb").write_text(content)
         has_lig = any(l.startswith("HETATM") for l in content.splitlines())
         print(f"{key}\t{n} 줄\t리간드 {'있음' if has_lig else '없음'}")
     print(f"총 {len(best)}건", file=sys.stderr)
