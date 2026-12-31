@@ -97,3 +97,12 @@ s1-conf-batch24  f5bf3a84-d443-4f85-90fa-0749d86a2bd3   2  (4사슬, job15: 9L5X
 #   서로 다른 입력이라 페이로드 문제가 아니다). quota 는 active 6 / limit 10,
 #   can_submit true 였다. 같은 호출을 반복하지 않고 약 35분 뒤 재시도한다.
 #   세 번째도 막히면 성주에게 한 줄로 알린다.
+s1-conf-batch25  45804568-8b25-40b4-b36c-880ff6b9c3e1   1  (4사슬, job17: 9PDH_ADN)
+# 누적 213건. 남은 10건: job16(9PAE_A1CHF) job18(9QMF_A1I7G) job19(9VMB_A1ESX·9XOH_MQP)
+#   job20(8S4H_RBR) job21(9DRF_DTP) job22(9DSZ_DTP) job23(9DT6_C5P) job24(9VON_CC9) + 9C5D_XPE.
+# 제출 실패 양상(18:30~18:50Z): 한 건 받아진 뒤 곧바로 올린 다음 건이 internal error.
+#   서로 다른 입력 세 건(9PAE 두 번, 9QMF 한 번)이 모두 같은 오류였고,
+#   curieus_validate_job_inputs 는 9PAE 입력을 ok 로 통과시켰다 → 페이로드가 아니라
+#   제출 빈도/서비스 쪽 문제로 본다. curieus_list_jobs 로 확인한 결과 실패한 호출이
+#   잡을 만들어 두지는 않았다(중복 없음). 앞으로 한 번에 한 건씩, 간격을 두고 올린다.
+# s1-conf-batch19 (8GIC_D4P·8KGB_GST) 는 status=error. 분모 223 에 남긴 채 '성공 아님'.
