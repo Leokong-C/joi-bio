@@ -81,3 +81,9 @@ s1-conf-batch16  66f85c35-c331-4c33-920f-c1a2b97d49d1   3  (3사슬 3건 묶음 
 s1-conf-batch17  6850be85-8104-44a1-a5fa-4bbbc7a2b680   2  (3사슬)
 s1-conf-batch18  1e16b372-f62a-4077-8378-54c66e096a67   1  (3사슬 9UOW_GPJ)
 # 누적 199건. 남은 24건은 bconf2 job10~24(4·6·8사슬).
+s1-conf-batch19  663c2775-01bf-4b2f-b94b-cd941f9d7ba1   2  (4사슬)
+s1-conf-batch20  027deb07-9cc1-4e72-89e2-9b77472f9242   2  (4사슬)
+s1-conf-batch21  736aac7a-ef31-4051-9405-e307f67301a3   2  (4사슬)
+# 9C5D_XPE 는 서열에 X(미지 잔기)가 많아 batch21 에서 일부러 빼고 따로 올린다.
+#   거절되면 분모 223 에 남긴 채 '성공 아님'으로 센다(출처를 기록할 것).
+# 누적 205건. 남은 18건: bconf2 job12 의 9C5D_XPE + job13~24.
