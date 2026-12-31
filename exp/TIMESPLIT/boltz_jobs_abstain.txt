@@ -129,3 +129,5 @@ s1-conf-batch30  76804134-67c3-4049-b27c-cdbd56b43351   1  (8사슬, 9DRF_DTP)
 s1-conf-batch31  7f748126-44f2-48ca-b92e-29c90ff0ff09   1  (8사슬, 9DSZ_DTP)
 s1-conf-batch32  f034a5d6-9785-4507-bbd1-75c710479e82   1  (8사슬, 9DT6_C5P)
 # 누적 220건. 남은 3건: 9VON_CC9(8사슬) · 9XOH_MQP(Fe 포르피린) · 9C5D_XPE(X 잔기).
+s1-conf-batch33  2f828750-ca28-44e9-89ad-19963d5cc790   1  (8사슬, 9VON_CC9)
+# 누적 221건. 남은 2건: 9XOH_MQP(Fe 포르피린, 두 번째 거절) · 9C5D_XPE(X 잔기, 미제출).
