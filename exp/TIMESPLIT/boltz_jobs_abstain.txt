@@ -149,3 +149,7 @@ s1-conf-batch35  97f42bf3-7038-4e05-baa6-faaf5449f07a   1  (4사슬, 9C5D_XPE �
 #   51건은 분모의 23%라 '성공 아님'으로 묻기엔 너무 크므로 그대로 재제출한다.
 #   재제출도 같은 오류로 끝나면 더 작게 쪼개 본다.
 s1-conf-batch36  87f91e74-d03e-4bed-9e06-ecd104c17053  20  (batch01 재제출, /tmp/bconf/job01.json)
+s1-conf-batch37  e3ec3ae1-01e4-496c-90ad-ad763c2529e1  20  (batch02 재제출, /tmp/bconf/job02.json)
+s1-conf-batch38  604de186-8e1c-4830-8fd2-a6e8e7719b5e   9  (batch03 재제출, /tmp/bconf/job03.json)
+# batch36 은 19분째 running — MSA 전처리를 넘겼다는 뜻이라 재제출이 통하는 듯하다.
+# 남은 재제출 1건: batch19 분(8GIC_D4P·8KGB_GST, /tmp/bconf2/job10.json) → batch39.
