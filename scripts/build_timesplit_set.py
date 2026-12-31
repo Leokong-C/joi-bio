@@ -217,6 +217,9 @@ def main() -> int:
     ap.add_argument("--start", type=int, default=0,
                     help="검색 결과에서 건너뛸 개수 (앞선 측정이 안 건드린 구간에서 뽑을 때)")
     ap.add_argument("--seed", type=int, default=1023)
+    ap.add_argument("--band", action="append", default=[],
+                    help="이 동일성 구간만 남긴다(예: 70-95%). 여러 번 줄 수 있다. "
+                         "고신뢰(pLDDT) 비율이 높은 구간만 모아 비용을 아끼려는 용도.")
     ap.add_argument("--exclude", action="append", default=[],
                     help="이미 쓴 평가 집합 jsonl (pdb_id 를 후보에서 뺀다). 여러 번 줄 수 있다")
     ap.add_argument("--out-dir", default="exp/TIMESPLIT")
@@ -289,6 +292,7 @@ def main() -> int:
     print(f"[2] 표본 {len(pool)}개에 리간드·동일성 필터 적용")
 
     kept, dropped_ligand, dropped_identity, unknown = [], 0, 0, 0
+    dropped_band = 0
     bands: dict[str, int] = {}
     for i, pid in enumerate(pool, 1):
         r = _get(DATA_ENTRY.format(pdb_id=pid))
@@ -347,6 +351,11 @@ def main() -> int:
                 "30-50%" if best_identity < 0.50 else
                 "50-70%" if best_identity < 0.70 else "70-95%")
         bands[band] = bands.get(band, 0) + 1
+        # 구간 지정이 있으면 그 구간만 남긴다. 구간은 동일성 조회를 다 한 뒤에야
+        # 정해지므로 비용은 줄지 않고, 줄어드는 것은 뒤따르는 예측 비용(CU)이다.
+        if args.band and band not in args.band:
+            dropped_band += 1
+            continue
         kept.append({"pdb_id": pid, "release": (ej.get("rcsb_accession_info") or {}).get("initial_release_date"),
                      "resolution": (info.get("resolution_combined") or [None])[0],
                      "max_identity_to_earlier": round(best_identity, 3),
@@ -355,7 +364,8 @@ def main() -> int:
                      "ligands": ligs})
         if i % 25 == 0:
             print(f"    {i}/{len(pool)} — 유지 {len(kept)} · 리간드 탈락 {dropped_ligand} "
-                  f"· 동일성 탈락 {dropped_identity} · 판정불가 {unknown}", flush=True)
+                  f"· 동일성 탈락 {dropped_identity} · 구간 밖 {dropped_band} "
+                  f"· 판정불가 {unknown}", flush=True)
 
     checked = len(pool) - unknown
     rate = len(kept) / checked if checked else 0.0
@@ -369,6 +379,8 @@ def main() -> int:
         "sample": {"n": len(pool), "checked": checked, "kept": len(kept),
                    "dropped_no_real_ligand": dropped_ligand,
                    "dropped_identity_95_to_earlier": dropped_identity,
+                   "dropped_outside_band": dropped_band,
+                   "band_filter": args.band or None,
                    "undetermined": unknown},
         "identity_bands": bands,
         "keep_rate": round(rate, 4),

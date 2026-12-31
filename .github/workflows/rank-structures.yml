@@ -89,18 +89,23 @@ jobs:
           set -o pipefail
           # seed 입력은 "시드" 또는 "시드,start" 로 받는다. workflow_dispatch 입력이
           # 10개로 막혀 있어 start 를 따로 둘 수 없다.
-          SEED="${{ inputs.seed }}"
-          START="${SEED#*,}"
-          SEED="${SEED%%,*}"
-          [ "$START" = "$SEED" ] && START=0
-          echo "[*] seed=$SEED start=$START"
+          RAW="${{ inputs.seed }}"
+          SEED="${RAW%%,*}"
+          REST="${RAW#*,}"
+          [ "$REST" = "$RAW" ] && REST=""
+          START="${REST%%,*}"
+          BAND="${REST#*,}"
+          [ "$BAND" = "$START" ] && BAND=""
+          [ -z "$START" ] && START=0
+          echo "[*] seed=$SEED start=$START band=${BAND:-전체}"
           python -u scripts/build_timesplit_set.py \
             --model "${{ inputs.model }}" \
             --sample "${{ inputs.sample }}" \
             --seed "$SEED" \
             --start "$START" \
             ${{ inputs.tag != '' && format('--tag {0}', inputs.tag) || '' }} \
-            ${{ inputs.exclude_used == 'true' && '--exclude exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl --exclude exp/TIMESPLIT/timesplit_kept_boltz-2_v2.jsonl' || '' }} \
+            ${{ inputs.exclude_used == 'true' && '--exclude exp/TIMESPLIT/timesplit_kept_boltz-2.jsonl --exclude exp/TIMESPLIT/timesplit_kept_boltz-2_v2.jsonl --exclude exp/TIMESPLIT/timesplit_kept_boltz-2_v3.jsonl --exclude exp/TIMESPLIT/timesplit_kept_boltz-2_abstain.jsonl' || '' }} \
+            ${BAND:+--band "$BAND"} \
             ${{ inputs.drug_like == 'true' && '--drug-like' || '' }} \
             ${{ inputs.diagnose == 'true' && '--diagnose' || '' }} \
             --out-dir out 2>&1 | tee logs/timesplit.log
