@@ -48,7 +48,9 @@ def main() -> int:
                 d = json.loads(text)
             except json.JSONDecodeError:
                 continue
-            fn, content = d.get("file", ""), d.get("content", "")
+            # MCP 응답의 본문 키가 버전에 따라 content 또는 text 다(2026-12-31 에 text 로 바뀐 것을 확인).
+            fn = d.get("file", "")
+            content = d.get("content") or d.get("text") or ""
             m = re.match(r"([0-9A-Za-z]+_[0-9A-Za-z]+)/Boltz2_model_0", fn)
             if not m or not content:
                 continue
